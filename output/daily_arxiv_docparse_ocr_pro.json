@@ -1,33 +1,26 @@
 {
   "meta": {
-    "report_date": "2026-11-28",
-    "generated_at_utc": "2026-11-28 08:53:27",
+    "report_date": "2026-11-29",
+    "generated_at_utc": "2026-11-29 08:41:48",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
     "count": 0
   },
   "synthesis": {
-    "executive_summary": "今日无新增论文情报，无法形成基于论文的结论。建议检查数据源或论文清单是否为空，并在获取有效论文后重新生成日报。",
-    "trend_summary": "无可用论文数据，无法判断当日研究趋势。",
-    "common_innovations": [
-      "无论文数据，无法归纳共性创新点。"
-    ],
+    "executive_summary": "今日无新增论文情报，无法基于具体论文给出综合结论。以下日报结论仅反映当前输入为空的状态，不包含对任何具体研究工作的评价。",
+    "trend_summary": "由于论文清单为空，无法识别当日研究趋势。建议在获取有效论文列表后重新生成日报，以确保趋势判断有据可依。",
+    "common_innovations": [],
     "future_directions": [
-      "在获取有效论文清单后，优先统计文档解析中版面分析、表格识别与公式识别的任务分布，明确下一步实验方向。",
-      "针对论文中高频出现的数据集与评测协议做横向对比，确定可复用的基准与指标缺口。",
-      "若后续论文涉及端到端文档解析模型，重点梳理其预处理、视觉编码与解码输出格式的差异，形成工程选型依据。"
+      "建议下一阶段优先补充近期 OCR 与文档解析论文清单，覆盖文本识别、版面分析、表格解析和多模态文档理解等子方向后再进行趋势归纳。",
+      "在数据层面，可围绕真实场景退化文档（低分辨率、倾斜、遮挡、手写混排）构建评测集，用于检验现有解析流程的鲁棒性。",
+      "在工程层面，可针对端到端文档解析中版面分析与文字识别的错误传播问题，设计可量化的级联误差分析实验。",
+      "可探索将大模型用于文档结构恢复与后处理纠错，但需设定与轻量模型对比的推理成本与准确率基线。"
     ],
     "engineering_takeaways": [
-      "当前没有可落地的论文结论，暂不建议调整现有 OCR/文档解析流水线。",
-      "待论文数据恢复后，优先评估新方法在真实文档（扫描件、表格、多栏）上的鲁棒性与推理成本。"
+      "当前无新论文可转化为工程结论，建议维持既有解析流水线不变，待有具体论文后再评估替换或升级方案。"
     ],
-    "watchlist": [
-      {
-        "title": "数据源有效性检查",
-        "watch_reason": "论文清单为空，需确认情报采集链路是否正常，避免后续日报持续缺失。"
-      }
-    ]
+    "watchlist": []
   },
   "papers": []
 }
