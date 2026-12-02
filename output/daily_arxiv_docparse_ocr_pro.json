@@ -1,324 +1,120 @@
 {
   "meta": {
-    "report_date": "2026-12-01",
-    "generated_at_utc": "2026-12-01 17:21:09",
+    "report_date": "2026-12-02",
+    "generated_at_utc": "2026-12-02 22:41:20",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 6
+    "count": 2
   },
   "synthesis": {
-    "executive_summary": "本期六篇论文显示，OCR 与文档解析的研究重心正从“识别得更准”转向“在大模型前更省、更稳地筛出证据”：SieveVL 用亚十亿参数的非自回归筛选器完成重排序、区域定位与视觉 token 剪枝，AdaNav 用文档树导航替代嵌入检索以减少送入 VLM 的页面数，两者都在冻结大模型前插入轻量证据筛选层；PRISM 以脚本无关的几何表示提升多语言表格结构识别的跨脚本泛化；长度外推分析则提示注意力架构本身对长文档证据排序有独立影响。工程上可优先关注筛选层与树式导航的组合，但需把版面解析与 OCR 的误差传播作为鲁棒性设计的核心约束。",
-    "trend_summary": "文档理解系统的研究焦点正从单模型识别能力转向大模型前的证据筛选与上下文预算控制：SieveVL 与 AdaNav 分别以重排序定位和树导航减少送入冻结阅读器的视觉 token，体现“小模型筛选、大模型阅读”的分工趋势。多语言表格解析方面，PRISM 尝试用脚本无关的几何表示替代文本线索依赖。同时，关于长度外推的机制分析表明注意力架构与位置编码对长程证据排序的影响可解耦，为长文档模型选型提供依据。整体看，证据稀疏化、多语言版面几何建模与长上下文证据排序是本周期三条主线。",
+    "executive_summary": "今日两篇论文分别从评估与工程应用两个方向推进：第一篇指出多模态大模型视觉token剪枝评估存在证据保留盲区，提出以OCR/场景图/物体标注对齐证据token并用等量恢复实验建立因果关联，对OCR密集与文档理解推理加速的选型评估有直接参考价值；第二篇展示通用LLM加Neo4j从口语化医疗日记抽取结构化记录的完整流水线，强调固定字段模板与原文逐字引用保证可回溯，但缺少准确率量化与标注对照。",
+    "trend_summary": "当前OCR/文档解析研究正从单一精度指标转向过程可解释与证据可追溯：评估侧关注剪枝后问题相关证据（含OCR证据）是否被保留，应用侧关注抽取结果能否回溯到原文并结构化入库。",
     "common_innovations": [
-      "在冻结的大模型阅读器前插入轻量筛选/导航层以削减视觉 token 与页面输入，SieveVL 与 AdaNav 路径不同但目标一致",
-      "以非自回归前向或树式遍历替代自回归引用与全页输入，强调降低延迟与调用成本",
-      "解耦子任务：SieveVL 用支持头与双线性指针头分离重排序与区域定位，PRISM 解耦物理与逻辑结构识别",
-      "把版面的几何/空间表示作为核心信号，而非仅依赖文本线索，以提升跨语言与跨脚本泛化",
-      "重视数据与评测的筛选协议（PlaySyn 的 OCR/质量门槛、PRISM 的多语言基准）对结论可信度的作用"
+      "引入外部结构化标注（OCR、场景图、物体标注或原文引用）作为对齐和验证抽取结果的依据。",
+      "采用可回溯设计：剪枝评估通过恢复实验定位证据丢失，信息抽取通过逐字引用原文句子支持人工核验。",
+      "将通用大模型能力与轻量工程组件（token剪枝、Neo4j图数据库）结合以降低部署与使用成本。"
     ],
     "future_directions": [
-      "把 SieveVL 的固定六条带剪枝改为由版面布局与内容密度自适应决定的候选区域生成，并在跨栏与不规则版面上评测区域定位精度",
-      "在 OCR 噪声、缺失布局框与低质量扫描条件下系统评估重排序器与指针头的定位鲁棒性，给出误差传播上界",
-      "设计 AdaNav 文档树导航与嵌入检索的混合回退策略，用路由置信度决定何时回退到稠密检索，避免单一导航路径失效",
-      "将 PRISM 的脚本无关几何中心表示与少量文本线索结合，在纯几何歧义表格与低资源脚本上验证混合表示收益",
-      "把物理结构识别与逻辑结构整合推进到端到端联合训练，减少解耦流水线在复杂表格上的误差累积",
-      "基于长度外推分析中“证据排序与熵稳定性可解耦”的结论，为长文档检索型 OCR 问答模型建立以证据排序为目标的架构选型准则",
-      "构建统一的文档证据筛选评测协议，同时报告阅读器准确率、视觉 token 削减比例与端到端延迟，便于比较不同筛选层方案",
-      "把符号化规则引擎作为 OCR 输出的结构化校验层，在受监管场景中与大模型做置信度路由，量化规则与神经方法的互补收益"
+      "将证据保留指标扩展到文档解析任务，按OCR文本块、表格单元格和版面区域构建证据单元，量化剪枝或压缩对问题相关证据的保留率。",
+      "设计面向OCR密集场景的剪枝评估协议：在固定token预算下分别恢复OCR证据token与版面/背景token，比较性能回升幅度以分离证据丢失贡献。",
+      "研究推理链与多跳视觉证据的保留评估方法，弥补现有工作主要覆盖单跳问题相关证据的不足。",
+      "将逐字引用的可追溯机制与OCR置信度、抽取置信度结合，自动标记低置信记录供人工复核，而不仅依赖人工回溯。",
+      "在文档解析抽取流水线中引入可量化的准确率/召回率评估与人工标注对照集，补齐当前仅做少量案例展示的验证缺口。",
+      "探索将结构化抽取结果写入图数据库后进行一致性校验与冲突检测，形成从OCR解析到知识图谱的可审计闭环。"
     ],
     "engineering_takeaways": [
-      "可将 SieveVL 类亚十亿筛选器作为大 VLM 阅读器前的部署组件，直接降低视觉 token 成本，但需先评估目标版面上六条带剪枝的覆盖率",
-      "长文档问答系统可用文档树导航替代全页输入以减少页面数，但树构建依赖版面解析，应记录解析置信度并设置回退机制",
-      "多语言文档数字化优先采用脚本无关的表格结构识别方案，对非拉丁语种表格重建收益明确，同时保留少量文本线索处理几何歧义",
-      "图像编辑数据流水线中的 OCR 质量门槛可作为文档类数据工程的通用筛选步骤，但应把 OCR 一致性从筛选门槛升级为训练信号",
-      "长上下文模型选型不能只看位置编码，需在目标文档长度上实测证据排序准确率，架构差异可能比位置编码影响更大",
-      "对受监管文本处理场景，可评估确定性符号化抽取作为低延迟、可审计的后处理层，并与大模型输出做交叉校验"
+      "视觉token剪枝上线评估除聚合准确率外，应补充证据保留指标，避免OCR密集和文档理解场景被准确率掩盖证据丢失风险。",
+      "剪枝方法选型可用等token数证据/非证据恢复对照做快速验证，成本低于全量人工评测。",
+      "通用LLM加固定字段模板与逐字引用可低成本构建口语化医疗文本的结构化流水线，但需补充准确率与一致性量化评估。",
+      "按段落边界分块并约束JSON输出可提升LLM抽取的结构一致性，结果通过MERGE写入Neo4j便于查询与可视化。"
     ],
     "watchlist": [
       {
-        "title": "SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation",
-        "watch_reason": "亚十亿筛选器同时做重排序、区域定位与 token 剪枝，部署价值高；但剪枝粒度固定且隐藏测试集排名第 5，需跟踪其自适应剪枝与 OCR 噪声鲁棒性后续工作"
+        "title": "Beyond Accuracy: Evaluating Evidence Preservation under Visual Token Pruning in MLLMs",
+        "watch_reason": "证据保留评估协议依赖场景图、OCR与物体标注质量，且未覆盖多跳推理链，其指标在文档解析场景的可迁移性值得持续跟踪。"
       },
       {
-        "title": "AdaNav: Query-Adaptive Multi-Granularity Navigation for Long Document Understanding",
-        "watch_reason": "文档树导航减少页面输入的路径可落地，但多智能体路由带来调用开销，且解析误差会向上传播；关注其与嵌入检索的混合回退比较"
-      },
-      {
-        "title": "PRISM: Pan-Script Table Structure Recognition by Invariant Spatial Modeling",
-        "watch_reason": "多语言表格基准 CUSTARD 与 TRIFLE 规模仍小，脚本无关几何表示在低资源脚本与真实扫描表格上的极限待验证"
-      },
-      {
-        "title": "Explaining Length Extrapolation Across Attention Architectures",
-        "watch_reason": "结论仅为机制分析而非方法，真实长文档证据排序上的可迁移性需验证，但它可能改变长文档模型的架构选型逻辑"
+        "title": "From Treatment Diary of Frozen Shoulder to Knowledge Graph: LLM-Based Information Extraction",
+        "watch_reason": "流水线仅基于单一个体小规模数据且未报告抽取准确率与召回率，后续是否补充标注对照与泛化验证决定其工程可复用程度。"
       }
     ]
   },
   "papers": [
     {
-      "title": "SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation",
-      "summary": "Multimodal retrieval-augmented generation (MRAG) degrades when coarse retrievers pass visually similar distractors, redundant pages, and unpruned forms to strong readers. Existing 2B-8B rerankers perform coarse ordering only without calibration, while visual citation frameworks restrict scope to documents or couple grounding to heavy autoregressive decoding. We propose SieveVL-0.8B, a unified 0.873B evidence sieve (23.68M trainable parameters across unfrozen visual.merger, language-model LoRA, a Yes-No-initialized support head, and a bilinear pointer head) that executes candidate reranking, intra-page region localization, and hierarchical six-strip pruning in decoupled, non-autoregressive forward passes before a frozen 27B reader. Trained under a six-stratum listwise-citation objective with stripped image titles, one frozen SieveVL-0.8B (Main) checkpoint reaches 58.98% 27B accuracy on MRAG-Bench (+1.85 pp over CLIP, 95% CI [+0.07, +3.67]; ahead of a 2.44 times larger ACL 2026 canonical selector and an 8B reranker in point accuracy at 1.51-3.13 times lower latency, reversing CLIP's no-gold distraction drop by +3.02 pp) and outperforms the 2B baseline on 5/6 metrics across all 374 Visual-RAG Section 5.1 pools (62.57% Hit@5; 19.09% Recall@10), cuts 50.9%-84.5% of reader visual tokens across XFUND, MP-DocVQA, and zero-shot English FUNSD given OCR/layout boxes (96.43% Band Hit@1; 0.0% wrong-field recovery), and attains 0.8755 ANLS and 81.83% isolated answer-page accuracy on the 5,019-question ICDAR RRC MP-DocVQA hidden test server (2026-11-26 snapshot, numerically placing #5). Furthermore, its null-anchored listwise calibration variant (Null-Cal) enables zero-tuning $τ=0$ abstention on MRAG-Bench (57.58% accuracy, -12.5% visual tokens) and reaches 0.8714 Top-2 ANLS on MP-DocVQA val.",
-      "link": "https://arxiv.org/abs/2611.40413v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.40413v1",
+      "title": "Beyond Accuracy: Evaluating Evidence Preservation under Visual Token Pruning in MLLMs",
+      "summary": "Multimodal large language models (MLLMs) achieve strong performance across vision--language tasks, but processing hundreds of visual tokens incurs substantial inference cost. Visual token pruning reduces this overhead, yet current evaluations mainly focus on aggregate accuracy and efficiency. This leaves an important question unanswered: does pruning preserve question-relevant visual evidence associated with correct prediction? We study this from an evidence-centric perspective by aligning retained tokens with scene-graph, OCR, and object annotations. Using token-count-matched restoration of dropped evidence and non-evidence tokens, we test whether evidence loss contributes to pruning-induced errors. Across multiple pruning methods, token budgets, and MLLMs, restoring evidence yields substantially greater recovery than restoring the same number of non-evidence tokens, while similar task accuracy can conceal markedly different evidence-preservation behavior. Our findings highlight evidence preservation as an important complementary criterion for evaluating visual token pruning.",
+      "link": "https://arxiv.org/abs/2612.01178v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.01178v1",
       "authors": [
-        "Haoyue Peng",
-        "Yuan Liu",
-        "Fanliang Hu",
-        "Lei Huang",
-        "Wenli Cai"
+        "Kahyeon Kim",
+        "Byeonggeuk Lim",
+        "YoungBin Kim"
       ],
-      "published": "2026-11-30T04:30:07Z",
-      "updated": "2026-11-30T04:30:07Z",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "arxiv_id": "2611.40413v1",
-      "score": 17,
-      "topic_tags": [
-        "多模态RAG",
-        "证据重排序",
-        "区域定位",
-        "文档理解",
-        "视觉token剪枝"
-      ],
-      "zh_summary": "提出 SieveVL-0.8B，一个 0.873B 参数的多模态证据筛选器，包含候选重排序、页内区域定位与分层六条带剪枝，在冻结 27B 阅读器前以非自回归前向完成。采用六层 listwise-citation 目标训练，在 MRAG-Bench 上以 58.98% 的 27B 准确率超过 CLIP、2.44 倍大的规范选择器和 8B 重排器，并大幅削减阅读器视觉 token。",
-      "novelty": "将重排序、区域定位与分层剪枝统一到亚十亿级非自回归证据筛选中，并以支持头与双线性指针头解耦三项子任务。",
-      "innovation_points": [
-        "亚十亿参数统一证据筛选架构：支持头负责 Yes-No 校准、双线性指针头负责区域定位",
-        "列表式引用（listwise-citation）六层分层训练目标，兼顾候选排序与页内区域引用",
-        "分层六条带剪枝机制，在冻结大阅读器前动态裁剪视觉 token",
-        "非自回归、解耦的前向范式，相比自回归引用框架显著降低延迟"
-      ],
-      "limitations": "['评测主要依赖 MRAG-Bench 与少量文档 QA 数据集，跨领域泛化证据有限', '分层六条带剪枝粒度固定，可能不适应非规则版面或跨栏内容', '依赖 OCR/布局框输入，OCR 错误会传导至区域定位', '隐藏测试集排名第 5，与更强基线仍有差距']",
-      "improvement_directions": [
-        "将条带剪枝改为内容/布局自适应的可变粒度候选生成",
-        "在 OCR 噪声与缺失框条件下评估指针头定位鲁棒性",
-        "扩展到更多语言与真实扫描文档的多模态 RAG 基准",
-        "探索与强阅读器端到端联合校准，而非完全冻结解耦"
-      ],
-      "engineering_value": "可直接作为大 VLM 阅读器前的轻量筛选层，显著降低视觉 token 成本并提升证据精度，具备部署价值。",
-      "why_relevant": "涉及文档页级检索、区域定位与 OCR/布局框驱动的视觉 token 剪枝，与 OCR 文档解析下游流程紧密相关。"
-    },
-    {
-      "title": "AdaNav: Query-Adaptive Multi-Granularity Navigation for Long Document Understanding",
-      "summary": "Long document understanding remains challenging for Vision-Language Models (VLMs) due to the need to locate relevant information across dozens of pages with diverse content types like text, tables, and figures. Existing embedding-based retrieval methods can miss relevant pages when the query-evidence relation is compositional. Embedding-free approaches avoid this by feeding all pages to VLMs, but incur high inference cost. Neither exploits the inherent hierarchical structure of documents for efficient navigation. In this paper, we propose AdaNav, an adaptive tree-based navigation framework for visual question answering in long documents. AdaNav constructs a multimodal document tree that hierarchically organizes sections, pages, and visual elements, enabling structured navigation without embedding retrieval models. We design the navigator to adapt the retrieval granularity to the question ensuring that content queries navigate from sections to pages in a coarse-to-fine manner. To support this, we build a multi-agent system with a question router and specialized navigators that differ in their action spaces, enabling traversal of the multimodal tree at the appropriate granularity. Experiments on MMLongBench-Doc demonstrate that AdaNav outperforms existing open-source VLM-based agent systems by over 5% accuracy without requiring embedding models. Compared to embedding-free approaches, AdaNav retrieves fewer pages through tree-structured navigation. Our results show that heterogeneous tree representations with query-adaptive navigation offer an effective alternative to both paradigms for multimodal long document understanding.",
-      "link": "https://arxiv.org/abs/2611.41129v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.41129v1",
-      "authors": [
-        "Yiming Xu",
-        "Eric López",
-        "Artemis Llabrés",
-        "Maximiliano Hormazábal",
-        "Ernest Valveny",
-        "Dimosthenis Karatzas"
-      ],
-      "published": "2026-11-30T13:05:50Z",
-      "updated": "2026-11-30T13:05:50Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "arxiv_id": "2611.41129v1",
-      "score": 15,
-      "topic_tags": [
-        "长文档理解",
-        "文档树导航",
-        "多模态智能体",
-        "视觉问答",
-        "查询自适应检索"
-      ],
-      "zh_summary": "提出 AdaNav，一种基于多模态文档树的查询自适应导航框架，用于长文档视觉问答。框架分层组织章节、页面与视觉元素，通过问题路由与不同动作空间的专用导航器实现由粗到细的检索粒度自适应，无需嵌入检索模型。在 MMLongBench-Doc 上比现有开源 VLM 智能体系统高 5% 以上。",
-      "novelty": "以异构多模态文档树替代嵌入检索与全页输入，并让检索粒度随问题类型自适应。",
-      "innovation_points": [
-        "多模态文档树：层次化组织章节、页面与视觉元素，支持结构化导航",
-        "查询自适应导航：问题路由决定从章节到页面的粗到细检索粒度",
-        "多智能体系统：问题路由器与不同动作空间的专用导航器协同",
-        "无需嵌入检索模型即可减少送入 VLM 的页面数"
-      ],
-      "limitations": "['文档树构建依赖可靠的版面解析与元素识别，解析错误会向上传播', '多智能体路由与导航带来额外调用开销与延迟', '仅在 MMLongBench-Doc 上验证，基准覆盖有限', '未与嵌入检索方法做系统的混合比较']",
-      "improvement_directions": [
-        "引入版面解析置信度，使树构建对 OCR/元素识别误差更鲁棒",
-        "设计树导航与嵌入检索的混合回退策略",
-        "扩展到表格、图表密集及跨页推理的长文档基准",
-        "优化导航动作空间与路由，降低多轮调用成本"
-      ],
-      "engineering_value": "为长文档 QA 提供可落地的树式导航替代方案，减少全页输入成本，适合文档智能体系统集成。",
-      "why_relevant": "核心依赖文档版面层级结构与视觉元素组织，直接关联 OCR/版面解析后的长文档检索与理解。"
-    },
-    {
-      "title": "PRISM: Pan-Script Table Structure Recognition by Invariant Spatial Modeling",
-      "summary": "Table Structure Recognition (TSR) is a fundamental task in document intelligence, underpinning downstream applications such as Table Reconstruction (TR) and Complex Table Reasoning (CTR). Existing TSR methods are largely English-centric and often rely on script-specific textual cues, limiting their generalization to non-Latin languages. We present PRISM, a decoupled multilingual TSR pipeline that integrates physical and logical structures to generate faithful table reconstructions, enabling robust multilingual TR and CTR. At its core, PRISM employs SPECTRUM, a script-agnostic Physical TSR model. SPECTRUM learns geometry-centric representations through masking-based augmentation and substantially improves cross-script generalization without requiring multilingual supervision. We demonstrate that the improved TSR achieved by PRISM consistently translates to downstream gains in both TR and CTR. To facilitate comprehensive evaluation, we introduce two first-of-their-kind multilingual benchmarks: CUSTARD (1,215 TSR-annotated tables in 12 non-Latin languages) and TRIFLE (364 diverse non-Latin tables for TR and CTR). Extensive experiments show that PRISM improves multilingual TSR by 4.9 p.p., yielding downstream gains of 3.5 p.p. in TR and 2.8 p.p. in CTR while maintaining competitive performance on standard English benchmarks. We release our code, models, and benchmark at https://github.com/JahanviRajputTIH/PRISM.git.",
-      "link": "https://arxiv.org/abs/2611.39900v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.39900v1",
-      "authors": [
-        "Jahanvi Rajput",
-        "Dhruv Kudale",
-        "Nitin Singh Patel",
-        "Saikiran Kasturi",
-        "Ganesh Ramakrishnan"
-      ],
-      "published": "2026-11-29T17:21:24Z",
-      "updated": "2026-11-29T17:21:24Z",
-      "categories": [
-        "cs.CV",
-        "cs.CL"
-      ],
-      "arxiv_id": "2611.39900v1",
-      "score": 15,
-      "topic_tags": [
-        "表格结构识别",
-        "多语言文档解析",
-        "表格重建",
-        "几何表示学习",
-        "基准数据集"
-      ],
-      "zh_summary": "提出 PRISM，解耦的多语言表格结构识别流水线，核心 SPECTRUM 为脚本无关的物理 TSR 模型，通过掩码增强学习几何中心表示，无需多语言监督即可提升跨脚本泛化。发布 CUSTARD 与 TRIFLE 两个多语言基准，多语言 TSR 提升 4.9 个百分点，表格重建提升 3.5、复杂表格推理提升 2.8 个百分点。",
-      "novelty": "以脚本无关的几何中心表示替代文本线索依赖，实现无需多语言监督的跨脚本表格结构识别。",
-      "innovation_points": [
-        "SPECTRUM：脚本无关物理 TSR 模型，通过掩码增强学习几何中心表示",
-        "物理与逻辑结构解耦整合的流水线，支撑表格重建与复杂表格推理",
-        "CUSTARD 与 TRIFLE 两个首个多语言非拉丁表格基准",
-        "无需多语言监督即提升跨脚本泛化"
-      ],
-      "limitations": "['物理结构识别与逻辑结构整合解耦，端到端误差可能累积', '非拉丁语言基准规模仍有限（1,215 与 364 表）', '掩码增强对极端低资源脚本的效果未充分验证', '英语基准上仅保持竞争力，未显著超越专用方法']",
-      "improvement_directions": [
-        "将物理与逻辑结构识别向端到端联合建模推进",
-        "扩展更多脚本与真实扫描表格，检验几何表示的极限",
-        "结合少量文本线索的混合表示以处理纯几何歧义表格",
-        "将脚本无关表示迁移到表格问答与文档解析下游"
-      ],
-      "engineering_value": "可直接提升多语言文档中表格解析与重建的鲁棒性，对非拉丁语种文档数字化有明确工程价值。",
-      "why_relevant": "表格结构识别是 OCR 文档解析的核心子任务，多语言泛化与基准发布对解析流水线有直接意义。"
-    },
-    {
-      "title": "Explaining Length Extrapolation Across Attention Architectures",
-      "summary": "Long-context modeling supports document understanding and long-horizon interaction. Selective access to the key-value cache offers one way to process very long contexts, with recent methods enabling retrieval far beyond the training window. However, poor length generalization in attention limits the context length over which models can reliably retrieve information. Although prior work has improved extrapolation through positional encoding, attention scaling, and sparse retrieval, some methods remain limited in range. What enables some attention architectures to retrieve evidence reliably far beyond the training window remains unclear. Through controlled comparisons of positional encodings and attention architectures, we jointly analyze positional generalization, attention entropy stability, and evidence retrieval accuracy to explain the observed extrapolation gaps. First, our probes suggest that a model without explicit positional encoding can still overfit to absolute-position patterns learned within the training window. Second, we find that architectures using the same positional encoding can maintain similarly stable attention entropy yet differ sharply in how highly they rank the required evidence. Third, our comparisons within a single architecture show that changing the positional encoding affects both entropy drift and evidence ranking at longer lengths. These findings explain how positional generalization, attention stability, and evidence selection jointly support reliable retrieval far beyond the training window.",
-      "link": "https://arxiv.org/abs/2611.40623v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.40623v1",
-      "authors": [
-        "Xinying Hu",
-        "Xiang Hu",
-        "Xinyu Wei",
-        "Kewei Tu"
-      ],
-      "published": "2026-11-30T07:50:53Z",
-      "updated": "2026-11-30T07:50:53Z",
-      "categories": [
-        "cs.CL"
-      ],
-      "arxiv_id": "2611.40623v1",
-      "score": 10,
-      "topic_tags": [
-        "长度外推",
-        "位置编码",
-        "注意力架构",
-        "长上下文检索",
-        "机制分析"
-      ],
-      "zh_summary": "通过受控比较位置编码与注意力架构，联合分析位置泛化、注意力熵稳定性与证据检索准确率，解释长上下文外推差距。发现无显式位置编码的模型仍会过拟合训练窗内的绝对位置模式；相同位置编码的架构可保持相近熵稳定性却在证据排序上差异显著；单一架构内改变位置编码会同时影响熵漂移与长程证据排序。",
-      "novelty": "将位置泛化、注意力熵稳定性与证据排序三者联合归因，系统解释注意力架构长度外推差异。",
-      "innovation_points": [
-        "位置泛化、注意力熵稳定性与证据检索准确率的联合受控分析框架",
-        "揭示无显式位置编码模型仍过拟合绝对位置模式",
-        "证明熵稳定性与证据排序能力可解耦，架构本身影响显著",
-        "在单一架构内建立位置编码与长程证据排序的因果联系"
-      ],
-      "limitations": "['分析以探针与受控实验为主，未提出新的外推方法', '结论主要基于合成或受控检索任务，真实长文档场景验证不足', '仅覆盖有限的位置编码与注意力架构组合', '未给出可直接应用的训练或推理改进方案']",
-      "improvement_directions": [
-        "基于证据排序而非仅熵稳定性设计新的注意力外推目标",
-        "将分析结论用于长文档检索型 OCR 问答模型的架构选型",
-        "在真实长文档基准上验证位置泛化与证据排序的关联",
-        "探索架构层面与位置编码层面的联合外推改进"
-      ],
-      "engineering_value": "为长文档解析与检索模型在架构与位置编码选择上提供可解释依据，降低长上下文部署风险。",
-      "why_relevant": "长上下文证据检索是文档理解与 OCR 下游问答的关键能力，分析结论可指导解析系统架构选择。"
-    },
-    {
-      "title": "PlaySyn: Mining Creative Patterns for Image Editing Data and Evaluation",
-      "summary": "Creative image editing has two failure modes: an output can satisfy every instruction and still look dull, or look striking and lose the person's identity. Existing editing datasets mostly cover atomic operations, so they rarely capture recurring creative patterns. We build PlaySyn-100K, 105,724 reference-guided samples from patterns mined from about 1.5M real edits. For each pattern, we record a CreativeDNA (visual hook, contrast, story, required edits, and reference roles) and turn it into a CreativeBrief that fixes what must change and what must be preserved. We instantiate each brief with new references, generate candidates, and keep only those that pass fidelity, identity, anatomy, OCR, and quality checks. PlayBench adds 2,050 frozen tasks with Pointwise hard gates and position-randomized Pairwise comparison. On PlayBench, MOSS-Image-Edit-PlaySyn and Qwen-Image-2.1-PlaySyn-LoRA are both preferred over Qwen-Image-2.1 for image quality and interestingness. Mining real edits for reusable patterns, rather than using the raw interactions as training pairs, is therefore a useful source of supervision for creative editing.",
-      "link": "https://arxiv.org/abs/2611.40655v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.40655v1",
-      "authors": [
-        "Yuxiang Jiang",
-        "Cong Guo",
-        "Ke Lin",
-        "Youzheng Wu",
-        "Xiaodong He"
-      ],
-      "published": "2026-11-30T08:18:33Z",
-      "updated": "2026-11-30T08:18:33Z",
+      "published": "2026-12-01T07:30:03Z",
+      "updated": "2026-12-01T07:30:03Z",
       "categories": [
         "cs.CV"
       ],
-      "arxiv_id": "2611.40655v1",
-      "score": 6,
+      "arxiv_id": "2612.01178v1",
+      "score": 9,
       "topic_tags": [
-        "图像编辑数据",
-        "创意模式挖掘",
-        "数据筛选",
-        "OCR质量校验",
-        "评测基准"
+        "视觉token剪枝",
+        "多模态大模型评估",
+        "证据保留",
+        "OCR证据对齐",
+        "推理效率"
       ],
-      "zh_summary": "构建 PlaySyn-100K，从约 150 万真实编辑中挖掘创意模式，为每个模式记录 CreativeDNA 并转化为固定的 CreativeBrief，经新参考实例化与保真、身份、解剖、OCR 与质量筛选。提出 PlayBench 评测集，含 2,050 个冻结任务与点式硬门槛及位置随机化成对比较。",
-      "novelty": "从真实编辑交互中挖掘可复用创意模式而非直接使用原始配对作为监督，并用含 OCR 校验的筛选流水线保证数据质量。",
+      "zh_summary": "本文关注多模态大模型（MLLM）视觉token剪枝评估中仅看重整体准确率与效率、忽视问题相关视觉证据是否被保留的问题。作者以证据为中心，将剪枝后保留的token与场景图、OCR和物体标注对齐，并通过在相同token数量下分别恢复被丢弃的证据token与非证据token，检验证据丢失是否导致剪枝引发的错误。实验覆盖多种剪枝方法、token预算和MLLM，结果表明恢复证据token带来的性能回升显著大于恢复等量非证据token；相似的任务准确率可能掩盖截然不同的证据保留行为。作者据此提出证据保留应作为评估视觉token剪枝的重要补充指标。",
+      "novelty": "提出以证据保留为核心的可解释评估视角，用外部结构化标注（场景图、OCR、物体标注）定位问题相关证据token，并通过等token数恢复实验将证据丢失与剪枝错误建立因果性关联，而非仅报告聚合准确率。",
       "innovation_points": [
-        "从约 150 万真实编辑中挖掘可复用创意模式的数据构建范式",
-        "CreativeDNA 与 CreativeBrief 的结构化模式表示，明确可变与需保留内容",
-        "含 OCR、保真、身份与解剖检查的多重数据筛选流水线",
-        "PlayBench：点式硬门槛与位置随机化成对比较的评测协议"
+        "评估范式从聚合准确率转向证据保留，定义可量化的证据对齐与恢复实验协议",
+        "利用场景图、OCR和物体标注构建问题相关证据token的定位方法",
+        "设计token数量匹配的证据/非证据恢复对照，隔离证据丢失对剪枝误差的贡献",
+        "揭示准确率相近的剪枝方法在证据保留上存在显著差异，为评估指标补充提供依据"
       ],
-      "limitations": "['模式挖掘与筛选流程复杂，复现与扩展成本较高', 'OCR 检查仅作为质量门槛，未深入分析文字编辑一致性问题', '评测偏重创意与趣味性，对信息保真与文档场景覆盖有限', '依赖特定生成模型基线，结论迁移性待验证']",
-      "improvement_directions": [
-        "将模式挖掘思想迁移到文档图像编辑与版面重排数据构建",
-        "加强 OCR 一致性作为训练信号而非仅筛选门槛",
-        "扩展评测到文字密集、表格与表单编辑场景",
-        "研究模式表示对数据效率与泛化的定量影响"
-      ],
-      "engineering_value": "提供可复用的创意编辑数据挖掘与质量筛选流程，OCR 校验环节对图像编辑数据工程有借鉴意义。",
-      "why_relevant": "数据构建与评测中显式引入 OCR 检查，与 OCR 在生成数据质量保障中的作用相关。"
+      "limitations": "证据定位依赖场景图、OCR与物体标注的质量和覆盖范围；实验主要针对问题相关证据，对推理链、多跳视觉证据及生成式任务的证据保留讨论有限；恢复实验为干预式分析，未直接给出可部署的剪枝算法。",
+      "improvement_directions": null,
+      "engineering_value": "为视觉token剪枝的选型与上线评估提供可操作的补充指标，帮助工程团队避免被聚合准确率掩盖的证据丢失风险，尤其适用于OCR密集、文档理解和细粒度定位类MLLM推理加速场景。",
+      "why_relevant": "论文直接涉及OCR标注作为证据定位来源之一，并讨论视觉token剪枝对文本/证据保留的影响，与OCR文档理解中的视觉压缩评估高度相关。"
     },
     {
-      "title": "Wowool: High-Throughput Deterministic Symbolic NLP with Multi-Language C-ABI and Project Panama FFM Interoperability",
-      "summary": "Modern natural language processing often relies on large language models. Their cost, latency, and nondeterministic outputs can limit their use in regulated settings. This paper presents Wowool, a deterministic symbolic language processing engine. It describes the engine architecture, including its C++ core, shared memory blackboard, finite state transducers, and declarative rule language. It also describes integrations for Python and Java, including the Java foreign function and memory interface. The paper outlines a reproducible benchmarking protocol and discusses using Wowool for information extraction and alongside generative models. The system is designed to run on standard processors and to support local processing of sensitive text. The paper also discusses its use of open computational standards and proprietary components.",
-      "link": "https://arxiv.org/abs/2611.40042v1",
-      "pdf_url": "https://arxiv.org/pdf/2611.40042v1",
+      "title": "From Treatment Diary of Frozen Shoulder to Knowledge Graph: LLM-Based Information Extraction",
+      "summary": "Taking a ten-year treatment diary of frozen shoulder written by the third author as the data source, this paper uses a large language model(LLM) to perform information extraction and construct a frozen shoulder knowledge graph. Each extracted record takes a fixed four-field form (thing, disease, effect, record), in which 'thing' denotes drugs, foods, behaviors and other factors acting on the disease, 'disease' is confined to frozen shoulder and triceps brachii soreness, and 'effect' is confined to effective, ineffective and aggravating; each record quotes the corresponding original sentence verbatim so that it can be traced back manually. The 4232-character diary is split at paragraph boundaries into 6 chunks, each of which is sent to the cloud-based Doubao LLM to output a JSON array; the whole extraction takes 43 s and yields 127 records. The records are then written into the Neo4j graph database with MERGE statements, forming a knowledge graph of 103 nodes and 127 relationships. The results show that a colloquial treatment diary can be converted, through information extraction with a general-purpose LLM, into a visualizable and queryable knowledge graph.",
+      "link": "https://arxiv.org/abs/2612.01462v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.01462v1",
       "authors": [
-        "Rik Doclo",
-        "Carolina Rubio De Hita",
-        "Philippe Forest",
-        "Djamel Grine"
+        "Leye Zhang",
+        "Shijiao Tang",
+        "Hongjun Zhang"
       ],
-      "published": "2026-11-29T20:17:07Z",
-      "updated": "2026-11-29T20:17:07Z",
+      "published": "2026-12-01T10:15:53Z",
+      "updated": "2026-12-01T10:15:53Z",
       "categories": [
-        "cs.CL"
+        "cs.CL",
+        "cs.AI"
       ],
-      "arxiv_id": "2611.40042v1",
+      "arxiv_id": "2612.01462v1",
       "score": 6,
       "topic_tags": [
-        "符号化NLP",
         "信息抽取",
-        "有限状态转换器",
-        "跨语言互操作",
-        "确定性处理"
+        "知识图谱",
+        "LLM应用",
+        "医疗文本结构化",
+        "Neo4j"
       ],
-      "zh_summary": "介绍 Wowool，一个确定性符号化语言处理引擎，包含 C++ 核心、共享内存黑板、有限状态转换器与声明式规则语言，并提供 Python 与 Java（含 Project Panama FFM）集成。论文给出可复现基准协议，讨论其在信息抽取及与生成模型协同中的使用，面向标准处理器与敏感文本本地处理。",
-      "novelty": "以确定性符号化引擎提供高吞吐、可本地部署的语言处理，并通过 C-ABI 与 Project Panama 实现跨语言互操作。",
+      "zh_summary": "本文以第三人称撰写的十年肩周炎治疗日记为数据源，使用通用大模型进行信息抽取并构建肩周炎知识图谱。抽取记录采用固定四字段形式（事物、疾病、效果、记录），其中事物指药物、食物、行为等作用于疾病的因素，疾病限定为肩周炎与肱三头肌酸痛，效果限定为有效、无效和加重，每条记录逐字引用原文句子以便人工回溯。4232字日记按段落边界切分为6块，逐块送入云端豆包大模型输出JSON数组，整体抽取耗时43秒，得到127条记录；随后通过MERGE语句写入Neo4j图数据库，形成含103个节点、127条关系的知识图谱。结果表明，口语化治疗日记可经通用大模型信息抽取转化为可视化、可查询的知识图谱。",
+      "novelty": "将口语化、非结构化的个人长期治疗日记作为数据源，采用固定四字段模板与原文逐字引用机制，结合通用大模型与Neo4j构建可追溯的肩周炎知识图谱。",
       "innovation_points": [
-        "确定性符号化 NLP 引擎架构：C++ 核心、共享内存黑板与有限状态转换器",
-        "声明式规则语言驱动的信息抽取流水线",
-        "多语言 C-ABI 与 Java Project Panama FFM 互操作集成",
-        "强调可复现的基准测试协议与本地敏感文本处理"
+        "面向口语化治疗日记设计固定的四字段抽取模式（事物、疾病、效果、记录）",
+        "要求每条记录逐字引用原文句子，保证抽取结果可人工回溯与核验",
+        "采用按段落边界分块加JSON数组输出的LLM抽取流程，兼顾效率与结构一致性",
+        "将抽取结果通过MERGE写入Neo4j，形成节点与关系的可视化知识图谱"
       ],
-      "limitations": "['符号化规则方法对开放域与口语化文本覆盖有限', '与生成模型的协同仅作讨论，缺乏系统实验', '基准协议细节与跨系统对比有限', '依赖专有组件，开源可复现性受限']",
-      "improvement_directions": [
-        "将符号化抽取结果作为 OCR/文档解析后处理的结构化校验层",
-        "设计规则引擎与大模型混合的置信度路由机制",
-        "在文档信息抽取基准上与神经方法做系统对比",
-        "扩展规则语言对多语言文档版面的表达能力"
-      ],
-      "engineering_value": "为受监管场景提供低延迟、确定性的信息抽取替代方案，适合与 OCR 输出结合做结构化后处理。",
-      "why_relevant": "信息抽取引擎可作为 OCR 文档解析后的确定性结构化处理组件，与解析流水线互补。"
+      "limitations": "数据仅来自单一个体十年日记，规模小、代表性有限；疾病与效果类别预先限定，泛化到其他病种需重新设计模式；依赖云端通用LLM，未评估抽取准确率、召回率与一致性；缺少对抽取错误的系统量化与人工标注对照。",
+      "improvement_directions": null,
+      "engineering_value": "展示了通用LLM加图数据库的低成本知识图谱构建流水线，对个人健康记录、病历文本等口语化医疗文本的结构化与可查询化具有直接工程参考价值。",
+      "why_relevant": "论文涉及从日记文本中进行信息抽取并保留原文引用，属于OCR/文档解析下游的文本结构化与知识图谱构建环节，与文档智能情报相关。"
     }
   ]
 }
