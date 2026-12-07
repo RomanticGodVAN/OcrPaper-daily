@@ -1,29 +1,44 @@
 {
   "meta": {
-    "report_date": "2026-12-06",
-    "generated_at_utc": "2026-12-06 08:50:04",
+    "report_date": "2026-12-07",
+    "generated_at_utc": "2026-12-07 09:47:16",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
     "count": 0
   },
   "synthesis": {
-    "executive_summary": "今日无新增论文输入，无法形成基于具体论文的结论性判断。日报结论仅作为流程性占位，不包含对研究趋势、工程落地或未来方向的推断。",
-    "trend_summary": "因论文清单为空，本日无可识别的趋势信号。",
+    "executive_summary": "今日无新增论文情报，无法形成基于具体论文的结论。以下日报仅提供团队在无新论文输入时的检查框架与待办方向，不构成对当日研究进展的判断。",
+    "trend_summary": "由于论文清单为空，无法识别当日 OCR / 文档解析的研究趋势。建议团队在连续多日无新论文时，主动检索 arXiv cs.CV/cs.CL 与 ACL/ICDAR 相关最新收录，避免趋势判断断档。",
     "common_innovations": [
-      "今日无新论文，无法归纳共性创新点。"
+      "无新论文输入，无法归纳本日常见创新点。",
+      "建议在下一份日报前补充论文清单，以便对比多篇工作中的共同技术选择（如视觉编码器、文本解码策略、版面建模方式）。"
     ],
     "future_directions": [
-      "待有论文输入后，优先梳理表格结构识别与版面分析联合建模的近期进展，形成可对比的技术路线图。",
-      "后续应跟踪端到端文档解析中文本检测、识别与阅读顺序恢复的联合优化方案，并明确各自评测口径。",
-      "建议下一批论文中重点筛选面向低资源语言与复杂版面的 OCR 鲁棒性研究，补齐跨域泛化能力的证据。",
-      "值得整理文档理解中多模态大模型与传统 OCR 流水线在关键信息抽取任务上的精度与延迟对比。"
+      "在无新论文日，优先检查团队现有文档解析流水线中表格单元格级识别与跨行跨列合并的失败样本，并建立回归测试集。",
+      "针对扫描件低质量场景（倾斜、模糊、印章遮挡），整理当前模型在公开基准与业务数据上的错误分布，确定下一阶段数据增强或预处理方向。",
+      "评估端到端文档解析模型与模块化流水线（检测-识别-版面-关系抽取）在中文票据和合同上的速度-精度权衡，形成选型报告。",
+      "建立多页文档跨页引用与阅读顺序还原的内部评测子集，用于后续论文方法复现时的快速对比。"
     ],
     "engineering_takeaways": [
-      "今日无新论文，不产出工程选型建议。",
-      "建议在下一轮输入前先明确团队对 OCR 延迟、精度与部署成本的评估标准，以便快速筛选论文。"
+      "情报为空时不应编造论文结论，日报应明确标注无输入并转入内部技术债盘点。",
+      "维护一个可自动触发的论文检索与去重脚本，避免因人工遗漏导致日报断档。",
+      "对现有 OCR 服务保留可追溯的版本快照，以便新论文方法出现时快速做 A/B 对比。"
     ],
-    "watchlist": []
+    "watchlist": [
+      {
+        "title": "arXiv cs.CV 最新收录（OCR / 文档理解相关）",
+        "watch_reason": "需在下一份日报前补齐论文输入，重点关注文档图像预训练与端到端解析方向。"
+      },
+      {
+        "title": "ICDAR 与 ACL 相关 workshop 的录用列表更新",
+        "watch_reason": "会议周期内可能出现影响版面分析与文档问答的技术路线变化。"
+      },
+      {
+        "title": "团队内部表格识别错误样本库",
+        "watch_reason": "无新论文时最可控的改进来源，直接对应工程落地中的高频失败模式。"
+      }
+    ]
   },
   "papers": []
 }
