@@ -1,322 +1,193 @@
 {
   "meta": {
-    "report_date": "2026-12-09",
-    "generated_at_utc": "2026-12-09 12:43:34",
+    "report_date": "2026-12-10",
+    "generated_at_utc": "2026-12-10 15:20:58",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 10
+    "count": 5
   },
   "synthesis": {
-    "executive_summary": "今日12篇论文中，与OCR/文档解析直接相关的核心工作集中在三条线：文档安全（SECURERESUME对简历解析做多层防御，注入召回85.83%、假阳性0%）、复杂版式合成与可验证优化（Stockmark-OCR用渲染即标注与可验证DPO/DAPO在日文复杂文档上取得93.58 Overall）、以及细粒度文本理解基准与训练（FineRich的FRBench覆盖90种任务组合）。此外，HalluciText揭示扩散修复中的文本幻觉并给出免训练测试时干预，YoJo展示OCR作为第二读者的多源级联校核；OmniDeBERTa明确将OCR任务排除在评估之外，提示单塔多模态嵌入在文字密集图像上仍是空白。多奖励优化（Harmony）与信息抽取（双尺度图学习、schema化LLM抽取）提供可复用的训练与抽取组件。",
-    "trend_summary": "本期趋势可概括为四点：一是数据合成从“造数据”走向“按失败模式造数据并用可验证奖励闭环优化”，Stockmark-OCR与FineRich分别以渲染即标注+可验证偏好/策略优化、HTML合成+两阶段训练形成完整范式；二是安全从附加过滤升级为覆盖输入容器、隐藏内容、提示注入、PII与输出护栏的全流程架构；三是OCR与生成模型的边界在模糊，OCR置信度被同时用作幻觉检测信号（HalluciText）与级联验证判据（YoJo）；四是评估走向细粒度组合覆盖（FRBench的90种组合），而多模态嵌入模型（OmniDeBERTa）仍回避OCR任务，说明文字密集理解尚未被通用嵌入架构消化。",
+    "executive_summary": "今日五篇论文中，与 OCR/文档解析直接相关的主要有三类工作：一是面向 OCR 前处理的 CzurDoc 两阶段多任务流水线，在 Wild-OmniDocBench 上提升多个测试 OCR 系统整体得分（Small 模型口径，OmniDocBench v1.5 协议下配合 PaddleOCR-VL-1.8 达 91.81），可作为可插拔预处理模块；二是 UniTabBank 大规模多语言、多版式、多格式表格检测数据集（55,443 页、82,114 个表格实例），配套 YOLO 基线 UniTabDet 在九个基准中的八个上领先，补齐了表格检测训练与评测资源；三是一项预注册实验证伪了“版面复杂度可预测文本抽取损失”的直觉性路由信号，MSRI 闭式评分与人类评分均不能预测损失（Spearman rho 分别为 -0.22 与 -0.06），提示流水线调度应直接以抽取损失为监督目标，而不是依赖版面复杂度代理。另两篇为领域信息抽取应用（白质纤维束文献元分析、手术风险计算器输入判定），其中词表引导与 IE 增强 RAG 的范式可迁移到文档解析中的术语标准化与结构化决策场景。",
+    "trend_summary": "文档解析研究正从“单点模型”转向“流水线级工程优化”：一方面，预处理（矫正与增强）被重新作为提升 OCR 下游得分的杠杆，并以多任务与教师蒸馏整合主观质量监督；另一方面，数据资源建设强调多语言、多版式、多格式的真实场景覆盖，表格检测的规模化基准正在补齐。同时，出现了对流水线调度假设的严格检验（预注册实验），表明“先做什么、用什么工具做”的路由决策需要以任务损失而非人工直觉为监督信号。",
     "common_innovations": [
-      "以可验证信号替代人工标注构建训练监督：Stockmark-OCR用原生数字PDF文本层做DPO/DAPO奖励，FineRich用源图像到HTML的可追溯合成标注。",
-      "按模型失败模式定向生成训练数据，Stockmark-OCR显式惩罚漏文本、文本吞入图形、局部重复、跨页顺序错误等日文排版典型错误。",
-      "将OCR置信度作为下游决策信号：HalluciText用于加权CFG与VLM引导的测试时纠正，YoJo用于级联采纳/转交/未知判定。",
-      "免训练、模型无关的测试时干预：HalluciText仅操作噪声预测或潜在表示，YoJo以固定问题-选项概率替代训练专用检测器。",
-      "多层安全护栏贯穿文档解析流水线：SECURERESUME结合容器验证、隐藏内容检测、语言感知注入筛查、PII脱敏与提取后护栏。",
-      "轻量化离线方案：IntentSum用247M模型+GUI动作引导OCR差分实现1.014秒/轨迹的离线意图摘要。",
-      "用本体/受控词表约束LLM抽取：白质纤维束元分析框架将Uberon、SNOMED CT与TractSeg术语统一后约束抽取，F1提升至多18%。"
+      "将预处理的前置知识（几何、光照、遮挡）统一为多任务预测，并用统一坐标变换在原始分辨率采样，降低高分辨率处理成本。",
+      "用任务专用教师模型将人类审阅的序数质量标签蒸馏到学生模型，把主观质量评价转化为可训练监督。",
+      "以多语言、多版式、多类型、多格式四个维度系统构建数据集，并用强基线检测器验证数据价值而非仅做数据发布。",
+      "以预注册实验和替代基线对比，严谨检验“代理信号有效”这一常见工程假设，避免无依据的路由策略。",
+      "把领域本体/词表注入 LLM 抽取流程，提升术语标准化与抽取一致性。"
     ],
     "future_directions": [
-      "在Stockmark-OCR的渲染即标注合成上做跨语言扩展：将竖排、注音、跨页等日文模板抽象为可配置的排版参数，验证中文古籍、阿拉伯文右到左文本与韩文混排，并量化真实扫描件与合成页之间的域差距。",
-      "把可验证偏好/策略优化从原生数字PDF推广到扫描件：先用高质量OCR模型为扫描页生成伪文本层并附置信度，仅在置信度高的区域启用可验证奖励，评估伪标签噪声对DPO/DAPO收敛的影响。",
-      "对SECURERESUME做攻击面补全：针对伪装文本仅69.39%的阻断率，构造同色/透明/零宽字符、PDF注释层、嵌入图像文字的对抗集，并把隐藏内容检测做成可复用的文档预处理组件。",
-      "建立文本幻觉的统一评估协议：在HalluciText的OCR置信度代理之外，加入字符级与词级幻觉标注，覆盖文档扫描、老照片、低分辨率截图三类退化，并测量V-TTG的推理开销与精度增益比。",
-      "在FRBench的90种任务组合上做消融驱动的训练配方研究：分离前缀引导OPSD与多任务GRPO各自的贡献，考察合成34K数据与真实标注混合比例对泛化的影响。",
-      "填补OmniDeBERTa明确排除的OCR任务空白：在文档与场景文字密集图像上评估单主干编码器的细粒度文字表征，并研究离散码蒸馏能否迁移到文字检测与识别。",
-      "将YoJo的多源级联验证模式产品化：把决策模型读数、独立OCR读数与实测车速的一致性校验抽象为可插拔规则，扩展到车道数、转向限制等属性，并评估本地化离线推断替代在线API的可行性。",
-      "把IntentSum的动作引导OCR差分推广到文档工作流：在表单填写、PDF批注等场景中只对变更区域做OCR，测量差分策略相对全页OCR的延迟与精度收益。",
-      "为文档解析构建奖励空间层面的多目标优化：以Harmony的无权重支配体积方法同时优化文本召回、阅读顺序与幻觉率，避免在漏检与误检之间人工调权重。"
+      "构建以实际抽取损失（如与参考解析器的序列或结构差异）为回归目标的轻量路由器，替代版面复杂度代理，并在多抽取器上验证其跨工具可迁移性。",
+      "研究用 OCR 识别置信度或下游 OCR 任务损失替代固定质量代理，对预处理（矫正/增强）教师模型做端到端蒸馏优化。",
+      "将表格检测数据集扩展到表格结构识别与单元格级抽取，测量检测到结构的级联误差，并补充标注一致性与难例分层统计。",
+      "在 CzurDoc 类预处理流水线上专门评估拍照畸变、手指遮挡与低质量扫描三类难例的增益来源，并报告与未预处理基线相比的逐样本差异。",
+      "探索外观增强模式的可学习路由机制（如基于输入图像质量预测最优渲染目标），替代手工模式条件化。",
+      "将文档预处理扩展到连续拍摄或视频流场景，验证几何矫正与手指掩码预测的时序一致性，并研究轻量帧间复用策略。",
+      "构建“先廉价抽取、按需抽样校验页面”的损失估计方法，用少量页面的人工/参考校验估计全文抽取质量，降低路由信号获取成本。",
+      "把领域词表引导的 LLM 抽取扩展到全文表格、图注等多模态文档区域，并研究词表对未登录术语的覆盖与鲁棒性。",
+      "在多个 OCR 引擎与多种文档类型上系统评估预处理增益的迁移性，并公开失败案例分析，形成可复现的预处理评测协议。"
     ],
     "engineering_takeaways": [
-      "处理不可信上传文档（简历、合同）的系统应参照SECURERESUME把安全控制放在解析前后两侧，并接受约14%的注入漏检，配套人工复核而非宣称完全拦截。",
-      "日文或复杂多栏竖排文档的OCR可直接评估Stockmark-OCR的0.8B端到端模型，其合成流水线能显著降低标注成本，但扫描件场景需自行补充训练与验证。",
-      "图像修复或文档增强产品应接入HalluciText式的OCR置信度检查，至少在输出前对低置信文本区域做标记，避免生成看似清晰但错误的文字。",
-      "有原生数字PDF文本层的场景应优先利用其为训练监督做偏好优化，这比纯人工转录便宜且可规模化。",
-      "需要离线隐私保护的GUI或文档意图理解可参考IntentSum的轻量路线（247M、约1秒/轨迹），不要默认上7B多模态模型。",
-      "地图、票据等需要校核的属性抽取可复用YoJo的级联思路：高置信模型读数+独立OCR读数做交叉验证，仅在高一致时提出修正并保留人工确认环节。",
-      "多目标生成任务（如同时要求文本准确与图像质量）可试点Harmony的无权重多奖励优化，减少权重调参工作量，但需先验证奖励数量增加后的计算开销。",
-      "搭建细粒度文本理解能力评估时，可直接采用FRBench的6图像类型×3粒度×5任务域组合框架，避免只测单一文档问答任务导致的乐观偏差。"
+      "CzurDoc 可作为 OCR 前处理模块插入现有流水线，统一坐标变换方案能在低分辨率预测、原始分辨率采样之间取得成本平衡，适合作为默认预处理候选。",
+      "在接入预处理前，应先用自有文档集做 A/B 测试：摘要仅报告 Small 模型与内部 PSNR/SSIM 评估，大模型规模与大规模主观质量尚未验证。",
+      "不要采用“版面复杂度高就走 OCR/VLM”的直觉路由规则，预注册实验显示该信号与抽取损失无关（rho 为 -0.22 与 -0.06），直接测量抽取损失更可靠。",
+      "UniTabBank 可用于训练和选型表格检测前端，但需注意其方法创新有限，部署前应在自有拍照畸变与低质量扫描样本上复测。",
+      "若需术语敏感的结构化抽取，可采用词表/本体引导的 LLM 抽取范式；注意两阶段 IE+RAG 方案存在误差级联，需做阶段级监控。",
+      "预处理与路由模块的评估应以 OCR 系统整体得分为主指标，而非仅看图像质量指标（PSNR/SSIM），后者与下游识别收益不一定一致。"
     ],
     "watchlist": [
       {
-        "title": "Securing LLM-Based Resume Parsing Systems from Adversarial Document Threats",
-        "watch_reason": "首个覆盖容器验证到输出护栏的简历解析多层防御架构，但注入召回85.83%、伪装文本阻断仅69.39%，漏检率与假阳性对生产可用性的影响需持续跟踪后续版本。"
+        "title": "CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement",
+        "watch_reason": "是目前少见的将几何矫正、遮挡分割与外观增强统一为两阶段多任务流水线并直接报告 OCR 系统级增益的工作，工程可插拔性强；但大模型规模表现与大规模主观质量评估缺失，需跟踪后续版本。"
       },
       {
-        "title": "Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimization for Complex Japanese Documents",
-        "watch_reason": "0.8B模型在复杂日文文档上取得93.58 Overall，渲染即标注+可验证优化的组合具备可迁移性；需关注其扫描件适用性与跨语言扩展的实际效果。"
+        "title": "UniTabBank: A Large Scale Multi-Lingual, Multi-Layout, Multi-Type, Multi-Format Dataset for Table Detection",
+        "watch_reason": "补齐了表格检测的多语言、多格式真实场景数据缺口，配套 UniTabDet 基线在八个基准领先；需关注其向表格结构识别扩展的后续工作及标注一致性公开情况。"
       },
       {
-        "title": "HalluciText: Mitigating Text Hallucinations in Diffusion-Based Image Restoration",
-        "watch_reason": "文本幻觉是文档修复类产品的信任隐患，其免训练测试时干预若开源易集成；需验证OCR置信度在低质量字体与退化条件下的可靠性。"
+        "title": "Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and Large Language Models",
+        "watch_reason": "以预注册实验证伪常见路由假设，直接影响流水线调度设计；其 MSRI 评分与后续“直接以抽取损失为监督”的路由研究值得跟踪。"
       },
       {
-        "title": "FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis",
-        "watch_reason": "FRBench的90种任务组合可作为细粒度文本理解的评估基线，HTML合成流水线可能成为低成本数据来源；需关注合成与真实分布的差距。"
-      },
-      {
-        "title": "OmniDeBERTa: Replacing Modality Towers with One Efficient Encoder that Embeds, Decides and Writes across Text, Images and Speech",
-        "watch_reason": "单主干多模态嵌入在参数效率上有明显优势，但明确排除了OCR任务；其在文字密集图像上的能力空白是文档检索系统的潜在风险点，值得跟踪后续补充评估。"
-      },
-      {
-        "title": "YoJo: Low-Cost Verification and Correction of Road Map Attributes from Driving Video",
-        "watch_reason": "OCR作为第二读者的级联校核模式可迁移到票据、路牌等属性抽取场景，零训练部署成本低；但实验仅四次自采驾驶，规模化鲁棒性待验证。"
+        "title": "Information-Extraction Enhanced Retrieval-Augmented Generation for Input-Query Determination of Surgical Risk Calculation Tools",
+        "watch_reason": "两阶段 IE+RAG 的误差级联与跨机构泛化问题对文档结构化决策场景有普遍参考价值，适合作为领域文档解析流水线的设计参照。"
       }
     ]
   },
   "papers": [
     {
-      "title": "Securing LLM-Based Resume Parsing Systems from Adversarial Document Threats",
-      "summary": "Resume parsing systems increasingly combine local text extraction, optical character recognition (OCR), vision models, and large language models (LLMs) to transform heterogeneous documents into structured candidate profiles. This capability creates an untrusted-document boundary: an uploaded resume can contain instructions directed at an LLM, machine-readable text concealed from human reviewers, Unicode and encoding evasions, multilingual adversarial content, or sensitive personal data. We present SECURERESUME, a finalized multi-layer architecture that places container validation, hidden-content analysis, normalized prompt-injection screening, language-aware controls, personally identifiable information (PII) redaction, and post-extraction guardrails around the generative model. The system accepts PDF, Word, text, rich-text, and image inputs; supports native-text, OCR, and vision routing; and defines security policies for 14 languages. On 120 prompt-injected and 67 clean resumes, the final evaluation reports 85.83% injection recall, 100% precision, a 14.17% false-negative rate, and a 0% false-positive rate. Hidden-content blocking reaches 69.39% for camouflaged text and 86.84% for small-font text, while PII recall is 100% for email, 99.53% for phone numbers, and 98.68% for LinkedIn identifiers. In the 161-document field-accuracy evaluation, the security gate passes 157 resumes and blocks four: two with detected hidden keywords and two false-positive alarms. The security-enabled configuration achieves 87.64% field accuracy, 92.08% precision, and a 7.52% hallucination rate, compared with 87.45%, 91.18%, and 8.45%, respectively, with controls disabled. The results demonstrate that representation-aware, defense-in-depth controls can materially reduce adversarial-document risk while retaining high structured-extraction precision.",
-      "link": "https://arxiv.org/abs/2612.13226v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.13226v1",
+      "title": "CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement",
+      "summary": "CzurDoc is a two-stage multitask, multimode system for document preprocessing, designed to assist downstream optical character recognition (OCR) and provide page images for reading and retention. DocPriorNet jointly predicts inverse UV coordinates, illumination, finger segmentation masks and image-level appearance classes from 512x512 inputs. A common coordinate transform aligns these priors with RGB sampled from the original image. CMUNet combines shared low-level processing, mode conditioning at all scales and sparse mixture-of-experts modules to support different rendering objectives. Task-specific teachers provide supervision; geometry and appearance teachers undergo pretraining and refinement with frozen quality proxies fitted to human-reviewed ordinal labels before their outputs are distilled to students. On Wild-OmniDocBench, using CzurDoc improves the overall scores of all tested OCR systems under the reported evaluation protocols. In particular, PaddleOCR-VL-1.8 with CzurDoc achieves an overall score of 91.81 under the OmniDocBench v1.5 evaluation protocol, ranking first among the publicly reported methods compared under this protocol. Internal PSNR and SSIM measure fidelity to teacher references, while selected RealDAE examples assess appearance qualitatively on unseen data. These complementary evaluations distinguish recognition benefits from rendering quality. This report describes the architecture, inference and training of the released Small model.",
+      "link": "https://arxiv.org/abs/2612.14922v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.14922v1",
       "authors": [
-        "Sai Yashwant",
-        "Siddhartha Jain",
-        "Shreyash Gupta",
-        "Aswin Samayapurathan",
-        "Shubham"
+        "Tianyu Huang",
+        "Haowei Li",
+        "Kaikai Pang",
+        "Nannan Teng",
+        "Zhiwei Wang",
+        "Chunyu Xi",
+        "Kang Zhou",
+        "Baozhu Zou"
       ],
-      "published": "2026-12-08T14:07:50Z",
-      "updated": "2026-12-08T14:07:50Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.13226v1",
-      "score": 27,
-      "topic_tags": [
-        "文档安全",
-        "提示注入",
-        "OCR安全",
-        "简历解析",
-        "PII脱敏",
-        "多层防御"
-      ],
-      "zh_summary": "该论文提出SECURERESUME，一个多层架构，用于保护基于LLM的简历解析系统免受对抗性文档威胁。系统结合容器验证、隐藏内容分析、规范化提示注入筛查、语言感知控制、PII脱敏和提取后护栏。在120份注入简历和67份干净简历上评估，注入召回率85.83%，精度100%，假阴性率14.17%，假阳性率0%。隐藏内容阻断率：伪装文本69.39%，小字体文本86.84%。PII召回率：邮箱100%，电话99.53%，LinkedIn标识符98.68%。在161份文档的字段准确率评估中，安全配置达到87.64%字段准确率，92.08%精度，7.52%幻觉率。",
-      "novelty": "针对简历解析场景，系统性地整合了文档容器验证、隐藏内容检测、提示注入筛查、PII脱敏和提取后护栏，形成多层防御架构，并定义了14种语言的安全策略。",
-      "innovation_points": [
-        "提出多层防御架构，覆盖从文档输入到结构化输出的全流程安全威胁。",
-        "设计隐藏内容分析模块，检测人类不可见但机器可读的文本（如伪装文本、小字体文本）。",
-        "实现语言感知的提示注入筛查，支持14种语言，处理多语言对抗内容。",
-        "集成PII脱敏与提取后护栏，在生成模型前后均设置安全控制。",
-        "构建包含注入和干净简历的评估数据集，量化安全与效用权衡。"
-      ],
-      "limitations": "注入召回率为85.83%，存在14.17%的漏检；隐藏内容阻断率对伪装文本仅69.39%，仍有提升空间；评估数据集规模有限（120+67份），可能未覆盖所有攻击变体；假阳性报警在161份文档中出现2例，可能影响正常简历处理。",
-      "improvement_directions": null,
-      "engineering_value": "为简历解析系统提供了可部署的安全框架，尤其适用于招聘平台和HR系统处理不可信上传文档，能有效降低提示注入和隐私泄露风险，平衡安全性与解析准确率。",
-      "why_relevant": "论文直接涉及OCR与LLM结合的文档解析系统安全，讨论了OCR提取文本后的提示注入、隐藏内容等威胁，与OCR研究中的文档安全与鲁棒性高度相关。"
-    },
-    {
-      "title": "Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimization for Complex Japanese Documents",
-      "summary": "We present Stockmark-OCR, a 0.8B-parameter end-to-end structured OCR model for complex Japanese documents. Mixed vertical and horizontal writing, non-local reading orders induced by multi-column layouts and two-page spreads, a very large mixed character set, and handwriting make Japanese documents a weak spot of existing document parsing models. We address this with two methods. The first is failure-driven render-as-annotation synthesis: a data engine describes pages as code and renders them, so that block classes, bounding boxes, reading order, and text are all taken directly from the rendering process. This natively covers vertical typesetting, tate-chu-yoko, warichu, furigana, two-page spreads, and synthetic handwriting; what to synthesize is decided by the model's failure patterns, and a difficulty grading supports curriculum learning on about 600K synthetic pages. The second is verifiable preference and policy optimization: using the text layer of born-digital PDFs as a verifiable reference, which removes the need for human transcription of real pages, we first perform Verifiable Preference Optimization with DPO on on-policy preference data, correcting the model's greedy decoding path with its own good samples, and then Verifiable Policy Optimization with DAPO, optimizing online a composite verifiable reward that explicitly encodes typical failures of Japanese documents such as missed text, text swallowed into figures, local repetition, and spread-order errors. Stockmark-OCR achieves an Overall score of 93.58 and a text edit distance of 0.0579 on OmniDocBench-JASyn, both the best among all compared models. It obtains the lowest CER (0.0628) on the real vertical-document benchmark VJRODa, and a 1-CER of 0.8849 on JaWildText handwriting OCR, the highest among end-to-end document parsing models with up to 3B parameters.",
-      "link": "https://arxiv.org/abs/2612.12515v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.12515v1",
-      "authors": [
-        "Shi Chen",
-        "Hayato Aida",
-        "Makoto Morinaga",
-        "Kosuke Arima"
-      ],
-      "published": "2026-12-08T05:42:10Z",
-      "updated": "2026-12-08T05:42:10Z",
-      "categories": [
-        "cs.CL"
-      ],
-      "arxiv_id": "2612.12515v1",
-      "score": 27,
-      "topic_tags": [
-        "日文OCR",
-        "数据合成",
-        "偏好优化",
-        "策略优化",
-        "复杂版式",
-        "端到端OCR"
-      ],
-      "zh_summary": "本文提出Stockmark-OCR，一个0.8B参数的端到端结构化OCR模型，针对复杂日文文档。方法包括：1）失败驱动的渲染即标注合成数据引擎，通过代码描述页面并渲染，直接获得块类别、边界框、阅读顺序和文本，原生覆盖竖排、横排混排、多栏、跨页、注音、合成手写等，根据模型失败模式决定合成内容，支持约60万合成页的课程学习；2）可验证偏好与策略优化，利用原生数字PDF的文本层作为可验证参考，先进行DPO的验证偏好优化，再用DAPO进行验证策略优化，优化复合可验证奖励，显式编码漏文本、文本吞入图形、局部重复、跨页顺序错误等典型失败。在OmniDocBench-JASyn上Overall得分93.58，文本编辑距离0.0579。",
-      "novelty": "针对日文文档的复杂排版特性，提出失败驱动的渲染即标注合成数据方法，并结合可验证偏好与策略优化，无需人工转录真实页面。",
-      "innovation_points": [
-        "提出渲染即标注的数据合成引擎，将页面描述为代码并渲染，自动生成块类别、边界框、阅读顺序和文本标注，覆盖竖排、注音、跨页等复杂版式。",
-        "设计失败驱动的合成策略，根据模型当前失败模式决定合成内容，并引入难度分级支持课程学习。",
-        "利用原生数字PDF文本层作为可验证参考，实现无需人工标注的偏好优化。",
-        "提出可验证策略优化，使用DAPO在线优化复合可验证奖励，显式惩罚日文文档典型错误（漏文本、文本吞入图形、局部重复、跨页顺序错误）。",
-        "在DPO阶段使用同策略偏好数据，用模型自身好样本纠正贪心解码路径。"
-      ],
-      "limitations": "模型参数量0.8B，可能限制对极复杂版式的泛化能力；合成数据与真实文档存在域差距，尽管使用了真实PDF文本层进行偏好优化；仅针对日文文档评估，跨语言泛化性未知；依赖原生数字PDF文本层，对扫描版文档的适用性受限。",
-      "improvement_directions": null,
-      "engineering_value": "为日文文档OCR提供了高精度端到端解决方案，合成数据流水线可显著降低标注成本，可验证优化方法易于集成到现有训练流程，适用于金融、行政等日文文档处理场景。",
-      "why_relevant": "论文聚焦OCR模型架构、数据合成和训练范式，直接涉及复杂文档解析，与OCR研究核心方向高度相关。"
-    },
-    {
-      "title": "HalluciText: Mitigating Text Hallucinations in Diffusion-Based Image Restoration",
-      "summary": "Diffusion-based image restoration models produce visually compelling results but systematically hallucinate text, generating characters that appear sharp and legible yet are factually incorrect. As text fidelity emerges as a key requirement for real-world image restoration, this failure mode poses a fundamental barrier to wide deployments of diffusion-based models: a model that replaces degraded-but-faithful text with sharp-but-wrong text misleads users and erodes trust. Recent text-aware models mitigate this by feeding text extracted from intermediate outputs or low-resolution (LR) images into the prompt, but they provide no mechanism to detect or correct the hallucinations that still commonly arise. In this work, we present a systematic study on how to improve text restoration during denoising, demonstrating that standard global conditioning alone is inadequate and that optical character recognition (OCR) confidence scores reliably predict word-level correctness. Grounded in these findings, we propose HalluciText, a training-free framework consisting of two complementary interventions: (i) Confidence-Weighted Classifier-Free Guidance (CW-CFG), which concentrates guidance energy on text regions weighted by OCR confidence to improve text recall; and (ii) VLM-Guided Test-Time Guidance (V-TTG), which leverages a vision-language model (VLM) to identify hallucinated regions and corrects them towards a faithful reference, improving text precision. Both operate solely on the noise prediction or latent representation, making them agnostic to the diffusion backbone and text spotting model. We demonstrate the effectiveness of HalluciText on state-of-the-art (SOTA) text-aware models, achieving up to 4.42 points of improvement in end-to-end text recognition F1 on several datasets without degrading image quality.",
-      "link": "https://arxiv.org/abs/2612.12446v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.12446v1",
-      "authors": [
-        "Zhiming Hu",
-        "Angela Ye",
-        "Ran Zhang",
-        "Tristan Ty Aumentado-Armstrong",
-        "Samrudhdhi B. Rangrej",
-        "Faraz Ali",
-        "Dong Huo",
-        "Konstantinos Derpanis",
-        "Alex Levinshtein",
-        "Iqbal Mohomed"
-      ],
-      "published": "2026-12-08T04:17:33Z",
-      "updated": "2026-12-08T04:17:33Z",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.12446v1",
-      "score": 18,
-      "topic_tags": [
-        "文本幻觉",
-        "扩散模型",
-        "图像修复",
-        "OCR置信度",
-        "测试时引导",
-        "VLM"
-      ],
-      "zh_summary": "本文研究扩散模型图像修复中的文本幻觉问题，即模型生成看似清晰但事实错误的文字。通过系统研究发现全局条件不足，OCR置信度能可靠预测词级正确性。提出HalluciText，一种免训练框架，包含两个干预：1）置信度加权无分类器引导（CW-CFG），根据OCR置信度将引导能量集中在文本区域，提高文本召回；2）VLM引导的测试时引导（V-TTG），利用视觉语言模型识别幻觉区域并向忠实参考纠正，提高文本精度。两者仅操作噪声预测或潜在表示，与扩散骨干和文本检测器无关。",
-      "novelty": "首次系统研究扩散图像修复中的文本幻觉，并提出基于OCR置信度和VLM的免训练测试时干预方法，无需重新训练模型。",
-      "innovation_points": [
-        "揭示扩散修复模型中文本幻觉的系统性失败模式，并证明OCR置信度可预测词级正确性。",
-        "提出置信度加权无分类器引导（CW-CFG），将引导能量按OCR置信度加权聚焦于文本区域，提升文本召回。",
-        "提出VLM引导的测试时引导（V-TTG），利用VLM检测幻觉区域并引导修正，提升文本精度。",
-        "方法免训练、模型无关，仅作用于噪声预测或潜在表示，易于集成到现有扩散修复流程。"
-      ],
-      "limitations": "依赖OCR置信度作为正确性代理，可能在某些字体或退化条件下不准确；VLM引导增加推理开销；未在极端退化或低分辨率文本上充分评估；可能无法纠正完全缺失的文本区域。",
-      "improvement_directions": null,
-      "engineering_value": "为图像修复产品提供即插即用的文本保真度提升方案，尤其适用于文档扫描、老照片修复等场景，能显著减少误导性文字生成，增强用户信任。",
-      "why_relevant": "论文涉及OCR置信度在扩散模型文本生成质量评估中的应用，以及文本幻觉检测与纠正，与OCR在生成式模型中的质量保障相关。"
-    },
-    {
-      "title": "IntentSum: User Intent Summarization from GUI Trajectories with Lightweight Text Models",
-      "summary": "Summarizing user intent from historical GUI interactions is a key capability for building personalized user memory, enabling applications such as proactive recommendation and personalized assistance. But existing approaches often rely on computationally expensive multimodal models. Yet, many GUI trajectories contain useful intent cues in textual UI elements, while user actions help identify the most relevant information. Thus we introduce \\textbf{IntentSum}, which combines local optical character recognition (OCR) with a small text encoder--decoder to infer the goal fully offline. Its action-guided OCR differencing records newly visible or updated text after an interaction on the same page. With only 247M parameters, FLAN-T5-base (247M) achieves an average relative BiFact F1 improvement of 4.1\\% over larger baselines. End-to-end inference takes 1.014 seconds per trajectory on a single RTX A6000, making IntentSum 2.5$\\times$ faster than the 7B baseline. The source code is available at: https://github.com/marlcplhra/IntentSum.",
-      "link": "https://arxiv.org/abs/2612.13160v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.13160v1",
-      "authors": [
-        "Yirui Zhan",
-        "Ji Deng",
-        "Jun Gao"
-      ],
-      "published": "2026-12-08T13:24:55Z",
-      "updated": "2026-12-08T13:24:55Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.13160v1",
-      "score": 16,
-      "topic_tags": [
-        "GUI理解",
-        "用户意图",
-        "OCR差分",
-        "轻量模型",
-        "离线推理"
-      ],
-      "zh_summary": "本文提出IntentSum，利用本地OCR和小型文本编码器-解码器从GUI交互轨迹中离线推断用户意图。动作引导的OCR差分记录交互后新出现或更新的文本。FLAN-T5-base（247M参数）平均相对BiFact F1比更大基线提升4.1%，端到端推理每轨迹1.014秒（RTX A6000），比7B基线快2.5倍。",
-      "novelty": "结合本地OCR与轻量文本模型实现完全离线的用户意图摘要，避免使用计算昂贵的多模态大模型。",
-      "innovation_points": [
-        "提出动作引导的OCR差分方法，仅提取交互后新出现或更新的文本，减少冗余信息。",
-        "使用247M参数的FLAN-T5-base实现高效意图摘要，性能超过更大基线。",
-        "设计完全离线的端到端流程，保护用户隐私且降低计算成本。"
-      ],
-      "limitations": "仅利用文本UI元素，忽略视觉布局和图像信息；OCR误差可能传播到意图摘要；评估可能局限于特定GUI环境；未处理动态或非文本交互（如拖拽）。",
-      "improvement_directions": null,
-      "engineering_value": "为个性化助手和推荐系统提供低成本的离线意图理解方案，适合部署在边缘设备，保护隐私的同时实现实时响应。",
-      "why_relevant": "论文使用OCR作为GUI文本提取的核心组件，并研究OCR结果的下游应用，与OCR在用户界面理解中的角色相关。"
-    },
-    {
-      "title": "FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis",
-      "summary": "Fine-grained Text-rich Image Understanding (Fine-grained TIU) is challenging for multimodal large language models (MLLMs) to accurately perceive and understand textual details from their long visual contexts. However, existing benchmarks remain limited in scope and cannot comprehensively evaluate these capabilities. In this paper, we introduce FRBench, a holistic benchmark that systematically covers all 90 combinations of six image types, three granularity levels, and five task domains, enabling a thorough evaluation for fine-grained TIU. To construct high-quality data, we develop a versatile HTML-based synthesis pipeline that renders diverse text-rich images and derives source-traceable TIU annotations. Specifically, we convert source images into HTML and edit evidence region related to the query to increase local information density. Using this pipeline, we further automatically build a 34K training set and propose FineRich, a novel two-stage training method for fine-grained TIU, which includes: 1) a prefix-guided region-to-image OPSD stage that first strengthens basic fine-grained text recognition; and 2) a multi-task GRPO training stage further specializes the model across diverse TIU tasks. Experiments show that FineRich achieves leading performance on FRBench while improving performance on other fine-grained TIU and general OCR benchmarks, demonstrating strong fine-grained capabilities and remarkable generalization. Our code is available at https://github.com/inclusionAI/FineRich.",
-      "link": "https://arxiv.org/abs/2612.11339v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.11339v1",
-      "authors": [
-        "Beibei Zhang",
-        "Zongyi Li",
-        "Jun Lan",
-        "Zhiheng Li",
-        "Huijia Zhu",
-        "Weiqiang Wang"
-      ],
-      "published": "2026-12-07T15:50:56Z",
-      "updated": "2026-12-07T15:50:56Z",
+      "published": "2026-12-09T12:57:08Z",
+      "updated": "2026-12-09T12:57:08Z",
       "categories": [
         "cs.CV"
       ],
-      "arxiv_id": "2612.11339v1",
-      "score": 14,
+      "arxiv_id": "2612.14922v1",
+      "score": 20,
       "topic_tags": [
-        "细粒度文本理解",
-        "多模态大模型",
-        "HTML合成",
-        "基准构建",
-        "GRPO",
-        "OCR"
+        "文档矫正",
+        "文档增强",
+        "多任务学习",
+        "混合专家",
+        "知识蒸馏",
+        "OCR预处理"
       ],
-      "zh_summary": "本文提出FRBench，一个全面基准，覆盖6种图像类型、3个粒度级别和5个任务域的所有90种组合，用于评估细粒度文本丰富图像理解。开发了基于HTML的合成流水线，将源图像转换为HTML并编辑查询相关证据区域以增加局部信息密度，自动构建34K训练集。提出FineRich两阶段训练方法：1）前缀引导的区域到图像OPSD阶段，增强基础细粒度文本识别；2）多任务GRPO训练阶段，使模型专精于多样TIU任务。实验表明FineRich在FRBench上领先，并在其他细粒度TIU和通用OCR基准上提升，展现强泛化能力。",
-      "novelty": "构建了全面覆盖细粒度文本图像理解组合的基准FRBench，并提出基于HTML合成的数据构建流水线和两阶段训练方法FineRich。",
+      "zh_summary": "提出CzurDoc两阶段多任务、多模式文档预处理流水线，面向OCR下游任务与页面留存：DocPriorNet从512x512输入联合预测逆UV坐标、光照、手指分割掩码与图像级外观类别，经统一坐标变换与原始RGB对齐；CMUNet通过共享低层处理、全尺度模式条件化与稀疏MoE模块支持不同渲染目标；采用任务专用教师监督，几何与外观教师在冻结质量代理上预训练并精调后蒸馏给学生模型。在Wild-OmniDocBench上提升所有测试OCR系统整体得分，PaddleOCR-VL-1.8配合该方案在OmniDocBench v1.5协议下取得91.81分。",
+      "novelty": "将文档几何矫正与外观增强统一为多任务、多模式的两阶段流水线，并以教师蒸馏方式引入人类审阅的序数质量标签作为监督信号。",
       "innovation_points": [
-        "设计FRBench基准，系统覆盖6种图像类型、3种粒度、5种任务域的90种组合，全面评估细粒度TIU。",
-        "提出基于HTML的合成流水线，将源图像转换为HTML并编辑证据区域，生成源可追溯的TIU标注。",
-        "自动构建34K训练集，支持大规模训练。",
-        "提出两阶段训练方法：前缀引导的区域到图像OPSD增强文本识别，多任务GRPO专精多样TIU任务。"
+        "DocPriorNet多任务联合预测逆UV坐标、光照、手指掩码与外观类别，实现几何与内容先验的统一建模",
+        "统一坐标变换将低分辨率预测先验对齐到原始分辨率RGB采样，降低高分辨率处理成本",
+        "CMUNet采用全尺度模式条件化与稀疏混合专家，支持按渲染目标切换增强模式",
+        "教师模型以冻结质量代理拟合人类审阅序数标签，再蒸馏至学生模型，将主观质量评价转化为可训练监督"
       ],
-      "limitations": "合成数据与真实图像可能存在分布差异；基准虽全面但任务定义可能仍有限；两阶段训练增加计算成本；未充分评估极端长文本或复杂布局。",
-      "improvement_directions": null,
-      "engineering_value": "为多模态大模型的细粒度文本理解提供标准化评估和训练方案，可提升文档问答、图表理解等应用的准确性，合成流水线降低标注成本。",
-      "why_relevant": "论文聚焦文本丰富图像的理解与OCR能力增强，涉及OCR基准构建和训练方法，与OCR在MLLM中的集成和评估密切相关。"
+      "limitations": "摘要仅报告Small模型，未给出大模型规模下的表现；外观质量主要依赖内部PSNR/SSIM与少量RealDAE样例定性评估，缺乏大规模主观评测；OmniDocBench协议下排名为公开报告方法中的比较，未覆盖全部商用系统。",
+      "improvement_directions": [
+        "将手指掩码与几何矫正的联合预测扩展至视频流或连续拍摄场景，验证时序一致性",
+        "探索以OCR识别置信度或下游任务损失作为教师蒸馏的端到端优化目标，替代固定质量代理",
+        "在更多OCR引擎与更多文档类型上系统评估预处理增益的迁移性，并报告失败案例分析",
+        "将外观模式条件化与生成式文档增强结合，研究模式选择的可学习路由机制"
+      ],
+      "engineering_value": "可作为OCR前处理模块直接插入现有流水线，提升多种OCR系统在野生文档上的整体得分，具备明确的部署价值与模型小型化路径。",
+      "why_relevant": "直接面向文档矫正与增强以服务下游OCR，属于OCR预处理环节的方法与工程贡献。"
     },
     {
-      "title": "Harmony without Uniformity: Towards Weight-Free Multi-Reward Reinforcement Learning",
-      "summary": "Rewards can harmonize without uniformity. Multi-reward Reinforcement Learning (RL) has become an essential post-training stage for frontier models. A common assumption behind current methods is that rewards can be exchanged through weights, converting a multi-reward learning problem into a single-reward one by a weighted summation of (normalized) rewards. While simple, we challenge such an assumption behind. First, rewards resist uniformity, as their entanglement complicates optimal weighting. Second, harmony is not a trade, demanding simultaneous improvement across all rewards. Third, uniformity breaks harmony, as it allows easily optimized rewards to dominate. In this work, we propose a weight-free multi-reward RL method, Harmony. Rather than combining rewards into scalar, Harmony judges each sample by the region of reward space it dominates, and trains the policy to enlarge this dominance volume. The rewards are never made uniform, yet they move in harmony. Requiring no weights, Harmony is bounded by the weakest reward, dynamically emphasizing the rewards on which each sample ranks lowest among its peers in each iteration. Furthermore, we empower Harmony with a Lagrangian constraint without hand-set weights to meet real-world scenarios that have detailed reward requirements, such as OCR in image generation. Experiments across various text-to-image tasks and RL algorithms demonstrate that Harmony outperforms strong baselines and can steer a reward toward a specified target when required. Experiments on language models further show its generalization ability. Code is available at https://github.com/ma-xu/Harmony.",
-      "link": "https://arxiv.org/abs/2612.11922v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.11922v1",
+      "title": "UniTabBank: A Large Scale Multi-Lingual, Multi-Layout, Multi-Type, Multi-Format Dataset for Table Detection",
+      "summary": "Tables play a key role in conveying structured data across documents. Accurate table detection is crucial for downstream tasks such as structure recognition and information extraction. However, current datasets lack diversity in format, language, and layout, limiting their generalization to real-world scenarios. This underscores the need for well-annotated datasets that are multilingual, layout diverse, document agnostic, and format rich. To address these limitations, we introduce UniTabBank, a large-scale and diverse table detection dataset designed to reflect realistic use cases. UniTabBank is characterized by five key attributes: (i) Multi-Lingual: supporting 28 languages, including Arabic, English, and Hindi; (ii) Multi-Layout: encompassing both single-column and multi-column documents; (iii) Multi-Type: covering a wide range of document genres, such as annual reports, books, newspapers, and magazines; (iv) Multi-Format: comprising scanned documents, photographed pages, and PDFs; and (v) Scale and Annotation Quality: consisting of 55,443 document page images with 82,114 accurately annotated table instances, providing both scale and annotation precision. Additionally, we introduce UniTabDet, a YOLO-based model for table detection, which outperforms state-of-the-art methods on eight out of nine table detection benchmarks. Cross-benchmark evaluation highlights the strong generalization capability of UniTabBank compared to existing benchmarks. The dataset and models are publicly available.",
+      "link": "https://arxiv.org/abs/2612.14386v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.14386v1",
       "authors": [
-        "Xu Ma",
-        "Yitian Zhang",
-        "Xiaohang Zhan",
-        "Yilin Wang",
-        "Ding Liu",
-        "Yuqian Zhou",
-        "Difan Liu",
-        "Yiqun Mei",
-        "Zihan Wang",
-        "Songtao Xu",
-        "Yun Fu"
+        "Ajoy Mondal",
+        "Saumya Mundra",
+        "Avijit Dasgupta",
+        "C. V. Jawahar"
       ],
-      "published": "2026-12-07T19:00:38Z",
-      "updated": "2026-12-07T19:00:38Z",
+      "published": "2026-12-09T05:43:58Z",
+      "updated": "2026-12-09T05:43:58Z",
       "categories": [
-        "cs.CV",
-        "cs.LG"
+        "cs.CV"
       ],
-      "arxiv_id": "2612.11922v1",
-      "score": 9,
+      "arxiv_id": "2612.14386v1",
+      "score": 19,
       "topic_tags": [
-        "多奖励强化学习",
-        "无权重优化",
-        "奖励空间",
-        "OCR奖励",
-        "文本到图像"
+        "表格检测",
+        "数据集构建",
+        "多语言文档",
+        "文档解析",
+        "目标检测"
       ],
-      "zh_summary": "本文挑战多奖励强化学习中通过加权求和统一奖励的常见假设，提出无权重多奖励RL方法Harmony。Harmony根据样本在奖励空间中所支配的区域判断，训练策略扩大支配体积，无需权重，受最弱奖励约束，动态强调每个样本在同伴中排名最低的奖励。引入拉格朗日约束以满足特定奖励要求（如图像生成中的OCR）。在文本到图像任务和语言模型上验证，Harmony优于强基线，并能将奖励导向指定目标。",
-      "novelty": "提出无权重多奖励RL方法，通过奖励空间支配体积优化实现奖励和谐，避免权重调参和奖励间的权衡。",
+      "zh_summary": "构建UniTabBank大规模表格检测数据集，具备多语言（28种）、多版式（单栏/多栏）、多类型（年报、书籍、报纸、杂志等）、多格式（扫描、拍照、PDF）与规模标注质量五方面特性，含55,443页图像与82,114个表格实例；并提出基于YOLO的UniTabDet模型，在九个表格检测基准中的八个上优于现有方法，跨基准评估显示更强泛化能力。",
+      "novelty": "以多语言、多版式、多类型、多格式四维多样性构建大规模表格检测数据集，并配套强基线检测器验证数据价值。",
       "innovation_points": [
-        "挑战奖励可交换的假设，提出基于奖励空间支配区域的多奖励优化框架。",
-        "设计无权重训练目标，受最弱奖励约束，动态强调每个样本表现最差的奖励。",
-        "引入拉格朗日约束，无需手动设置权重即可满足特定奖励要求（如OCR精度）。",
-        "在文本到图像和语言模型任务上验证方法的通用性和有效性。"
+        "数据集设计维度明确：28种语言、单双栏版式、多文档类型、扫描/拍照/PDF多格式",
+        "规模与标注质量兼顾：5.5万余页图像与8.2万余个精确标注表格实例",
+        "提出YOLO-based UniTabDet检测器作为配套基线，在八个基准上取得领先",
+        "通过跨基准评估系统验证数据集的泛化增益"
       ],
-      "limitations": "支配体积的计算可能随奖励数量增加而复杂；理论保证可能依赖奖励的连续性；未在超大规模模型上验证；拉格朗日约束的收敛性需进一步分析。",
-      "improvement_directions": null,
-      "engineering_value": "为需要多目标优化的生成任务（如图像生成中同时保证文本准确性和美观性）提供无需权重调参的训练方案，简化工程部署，尤其适用于OCR质量作为关键奖励的场景。",
-      "why_relevant": "论文明确涉及OCR作为图像生成中的奖励约束，与OCR在生成模型质量优化中的应用相关。"
+      "limitations": "方法层面以YOLO基线为主，架构创新有限；标注质量仅以准确标注描述，缺少标注一致性统计；未报告表格结构识别等下游任务的端到端影响。",
+      "improvement_directions": [
+        "补充标注一致性度量与难例分层统计，支撑检测器误差分析",
+        "将数据集扩展至表格结构识别与单元格级抽取任务，验证检测到结构的级联增益",
+        "研究针对拍照畸变与低质量扫描的检测鲁棒性增强方法",
+        "探索多语言版面先验与检测器的联合建模，提升跨语言零样本迁移"
+      ],
+      "engineering_value": "为表格检测提供覆盖真实场景的大规模训练与评测资源，可直接用于训练和选型文档解析前端检测模型。",
+      "why_relevant": "表格检测是文档解析与OCR流水线的关键前置环节，该数据集与基线对OCR系统表格处理有直接支撑作用。"
+    },
+    {
+      "title": "Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and Large Language Models",
+      "summary": "A document pipeline can save on inference by routing each PDF. If its text extracts cleanly, plain text extraction and a small language model (SLM) can handle it; if not, it goes to OCR, a vision-language model (VLM) or a larger model. The routing signal has to be computed before inference and cost little next to the inference it saves. A natural choice is how structurally complex a document looks. We test whether that signal predicts whether cheap text extraction will lose content. We build a five-tier rubric on which annotators judge, from the visible layout alone, how hard a document will be for automated extraction, and double-annotate 90 born-digital PDFs from five document families (weighted Cohen's kappa = 0.56 on a first independent pass). MSRI (Multimodal Structural Richness Index), a closed-form layout score computed with pdfplumber in a median 0.8 s per document on a CPU, reaches leave-one-out kappa = 0.38, statistically tied with XGBoost (0.33) and a raw layout-box count (0.37); a 3B zero-shot VLM scores 0.06 and runs about 280 times slower on a 139-page filing. In a pre-registered experiment we then measure how much text pdfplumber loses against a Docling reference checked on 30 sampled pages. Neither MSRI nor the human ratings predict it. Spearman's rho with 4-gram sequence loss is -0.22 for MSRI (95% CI -0.43 to -0.003; the upper bound reaches zero after a disclosed markup correction) and -0.06 for the human tiers. SEC 10-K filings, rated among the most complex, lose 2.5% to 7.4% of their word sequence; arXiv papers lose a median of 51%, mostly because on 32 of 47 the extractor drops the spaces between words, a failure found at every complexity tier. Since text lost at extraction never reaches the model, we argue that a router should choose the extraction path from a direct quality signal before it chooses between small and large language models.",
+      "link": "https://arxiv.org/abs/2612.14284v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.14284v1",
+      "authors": [
+        "Riddhiman Sherlekar"
+      ],
+      "published": "2026-12-09T04:09:54Z",
+      "updated": "2026-12-09T04:09:54Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.IR"
+      ],
+      "arxiv_id": "2612.14284v1",
+      "score": 19,
+      "topic_tags": [
+        "文档路由",
+        "文本抽取",
+        "版面分析",
+        "预注册实验",
+        "成本优化"
+      ],
+      "zh_summary": "检验文档处理路由信号假设：仅凭版面结构复杂度能否预测廉价文本抽取的内容损失。构建五级评分细则，双标注90份五类原生数字PDF（加权Cohen kappa=0.56）；提出基于pdfplumber的闭式版面评分MSRI（中位0.8秒/文档），其留一kappa=0.38，与XGBoost（0.33）和原始布局框计数（0.37）统计相当，3B零样本VLM仅0.06且约慢280倍。预注册实验以Docling为参考测量pdfplumber文本损失，发现MSRI与人类评分均不能预测损失（4-gram序列损失Spearman rho分别为-0.22与-0.06）。",
+      "novelty": "以预注册实验方式证伪“版面复杂度可预测抽取损失”这一直觉性路由信号，并给出低成本闭式评分基线与多方法对比。",
+      "innovation_points": [
+        "构建可见版面五级难度评分细则并开展双标注一致性评估",
+        "提出MSRI闭式版面评分，在CPU上以毫秒级成本近似人类判断",
+        "将零样本VLM、XGBoost与布局框计数纳入同一信号有效性比较框架",
+        "采用预注册实验与Docling参考校验，严格测量抽取损失并检验相关性"
+      ],
+      "limitations": "标注一致性中等（kappa=0.56），样本仅90份PDF；参考真值依赖Docling且仅30页人工校验；结论限于所测文档族与抽取工具，外推需谨慎。",
+      "improvement_directions": [
+        "构建直接以抽取损失为监督目标的路由信号，替代版面复杂度代理",
+        "在更广文档族与更多抽取器上复现实验，检验结论稳健性",
+        "结合VLM轻量特征与文本统计量构建混合路由评分，并优化其延迟成本",
+        "研究以抽样校验页面估计全文损失的方法，降低路由信号获取成本"
+      ],
+      "engineering_value": "为文档处理流水线中“廉价抽取还是走OCR/VLM”的调度决策提供实证依据，避免基于版面复杂度的无效路由策略。",
+      "why_relevant": "直接讨论何时需要触发OCR与视觉语言模型的文档解析路由问题，与OCR系统部署成本优化密切相关。"
     },
     {
       "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
@@ -339,159 +210,84 @@
       "arxiv_id": "2612.13658v1",
       "score": 6,
       "topic_tags": [
-        "LLM信息抽取",
-        "本体与受控词表",
+        "信息抽取",
+        "大语言模型",
+        "本体与词表",
         "文献元分析",
-        "神经影像",
-        "schema抽取"
+        "生物医学文本"
       ],
-      "zh_summary": "针对脑白质纤维束文献快速增长且缺乏标准化报告、阻碍自动信息抽取的问题，作者构建了基于模式（schema）、由大语言模型驱动的白质信息抽取框架，其核心是融合脑图谱、TractSeg 等处理流程以及 Uberon、SNOMED CT 等生物医学本体，构建统一的纤维束词表。在手工标注的 PubMed 痴呆症文献数据集上评估，该框架在五个大语言模型中的四个上把纤维束抽取 F1 提升至多 18%（所有 q < 0.001），表明词表引导的大模型抽取可支撑白质研究的大规模元分析。",
-      "novelty": "把生物医学本体与影像处理流程的术语统一成受控词表，并用它约束大语言模型完成白质纤维束的文献信息抽取，形成可复用的模式化抽取框架。",
+      "zh_summary": "面向白质纤维束文献的自动化元分析，构建基于模式的LLM驱动抽取框架，融合来自图谱、TractSeg等流水线与Uberon、SNOMED CT本体的统一纤维束词表；在人工标注的痴呆主题PubMed文章数据集上评估，四个（共五个）LLM的纤维束抽取F1提升最多18%（均q<0.001），表明词表引导的LLM抽取可扩展白质研究综合。",
+      "novelty": "将生物医学本体与图谱词表引入LLM抽取流程，以标准化模式解决白质纤维束文献报告不一致问题。",
       "innovation_points": [
-        "构建融合脑图谱、TractSeg 等流程与 Uberon/SNOMED CT 本体的统一纤维束词表，缓解术语异质性",
-        "设计基于 schema 的大语言模型抽取框架，将受控词表作为先验约束引入抽取过程",
-        "针对白质文献元分析任务定义标准化抽取字段，并建立人工标注评估集"
+        "构建跨图谱、处理流水线与生物医学本体的统一纤维束词表",
+        "提出模式驱动的LLM抽取框架，用于白质纤维束文献的自动化元分析",
+        "在人工标注数据集上以统计显著性验证词表引导对多个LLM的抽取增益"
       ],
-      "limitations": "评估仅限 PubMed 痴呆症相关文献与纤维束这一狭窄字段，未覆盖其他脑区、疾病或更丰富的实验参数；依赖人工标注数据，且对本体覆盖范围之外的术语可能失效。",
+      "limitations": "评估仅限痴呆主题的PubMed文章子集；未覆盖全文复杂表格与图注中的纤维束信息；词表覆盖度与跨主题泛化能力未系统检验。",
       "improvement_directions": [
-        "把受控词表扩展到更多影像模态、疾病域与实验条件字段，并评估跨域迁移",
-        "研究词表未登录术语的自动发现与本体增量更新机制",
-        "探索该模式化抽取框架与其他文献抽取任务的统一 schema 复用"
+        "将抽取扩展至全文、表格与图注等多模态文档区域，提升元分析信息覆盖",
+        "构建可迭代更新的本体词表维护机制，并评估对未登录纤维束名称的抽取鲁棒性",
+        "研究抽取结果的不确定性校准，以支持下游元分析的质量加权",
+        "在更多神经科学主题与期刊格式上验证跨领域迁移"
       ],
-      "engineering_value": "可作为神经影像文献元分析的数据整理流水线组件，降低人工编码成本，并为构建领域文献数据库提供可配置的抽取模板。",
-      "why_relevant": "该工作关注文档结构化抽取中的术语标准化与 schema 约束，其词表引导的抽取思路可迁移到 OCR 后处理与领域文档信息抽取任务。"
+      "engineering_value": "为特定领域文献信息抽取提供可复用的词表引导LLM范式，可迁移至其他需要标准化术语的文档解析场景。",
+      "why_relevant": "涉及从科学文献中自动抽取结构化信息，属于文档信息抽取与领域知识标准化方法，与OCR后处理及结构化解析相关。"
     },
     {
-      "title": "Bridging Local and Global Knowledge Gap: An LLM Augmented Dual-Scale Graph Learning Framework for Joint Information Extraction",
-      "summary": "Joint Information Extraction (IE) serves as a pivotal step in automated Knowledge Graph construction. Current joint IE methods focus on constructing dependency graphs with identified entities and triggers to capture cross-instance or cross-task dependencies, thereby facilitating accurate extraction of information. However, existing graph-based prediction models employ fully connected graphs to model interactions, neglecting positional awareness and global semantics, which leads to the loss of fine-grained information and inaccurate dependency modeling. To address these limitations, we propose a novel Dual-Scale Graph Learning framework that enhances instance representations at both fine-grained and coarse-grained levels. At the fine-grained level, we introduce Neural Ordinary Differential Equations to model continuous positional dynamics, generating position-sensitive node representations that inject directionality and distance-awareness into the graph structure. Concurrently, an adaptive distance decay mechanism is designed to dynamically adjust connection strengths between nodes based on relation types, enabling precise modeling of spatial dependencies at various scales. At the coarse-grained level, we construct a global information prompt library using a Large Language Model (LLM) and employ a density-adaptive fusion strategy to dynamically balance local positional information with global semantic knowledge. Extensive experiments on four benchmark datasets demonstrate that our proposed framework outperforms state-of-the-art baselines, validating the effectiveness of our framework.",
-      "link": "https://arxiv.org/abs/2612.13115v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.13115v1",
+      "title": "Information-Extraction Enhanced Retrieval-Augmented Generation for Input-Query Determination of Surgical Risk Calculation Tools",
+      "summary": "It is inefficient and expensive to have clinicians manually pull information from electronic medical records (EMRs) and decide the inputs for systems like surgical risk calculators, such as extracting relevant information from multiple EMR notes for deciding whether to input \"yes\" or \"no\" for \"hypertension history\" or \"smoking history\". Recent advances in large language models (LLMs) enable context aware extraction of relevant information from EMRs, but performance is suboptimal without task-specific fine-tuning. We propose a novel pipeline with retrieval-augmented generation (RAG) enhanced by related information extracted on the basis of named entity recognition (NER) and LLMs, for determining the input queries of surgical risk calculators automatically. The proposed methodology consists of two stages with a simple idea: the first stage identifies the scope of relevant information from a certain text, while the second stage makes decisions based on the information extracted in the first stage. Using anonymized real-world hospital data, we demonstrated the effectiveness of an information-extraction-based RAG approach that identifies input values by retrieving similar information together with examples of input values achieved precision, recall, and f1-score of 0.8258, 0.8356, and 0.8073, respectively, outperforming the best baseline that uses LLMs directly, which achieved 0.6404, 0.7009, and 0.6067.",
+      "link": "https://arxiv.org/abs/2612.14857v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.14857v1",
       "authors": [
-        "Haolong Xiang",
-        "Jiayi Wan",
-        "Xiaolong Xu",
-        "Kun Yi",
-        "Lianyong Qi",
-        "Fanzhen Liu",
-        "Wei Fan"
+        "Bo Yang",
+        "Konosuke Temmei",
+        "Shinji Takamune",
+        "Rui Sugeta",
+        "Miho Hashimoto",
+        "Akinori Kuriyama",
+        "Kengou Higashi",
+        "Toshiharu Sassa",
+        "Hideyuki Tanaka",
+        "Sumihiro Shirai",
+        "Hidehisa Soejima",
+        "Koichi Nakao",
+        "Shuhei Noyori",
+        "Junko Watanabe",
+        "Mieko Shimizu",
+        "Keiichirou Okamoto",
+        "Masahiro Kubo"
       ],
-      "published": "2026-12-08T12:59:42Z",
-      "updated": "2026-12-08T12:59:42Z",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.13115v1",
-      "score": 6,
-      "topic_tags": [
-        "联合信息抽取",
-        "图神经网络",
-        "大语言模型增强",
-        "位置建模",
-        "知识图谱"
-      ],
-      "zh_summary": "联合信息抽取是自动构建知识图谱的关键步骤，现有基于依存图的方法多用全连接图建模交互，忽略位置感知与全局语义，导致细粒度信息丢失与依赖建模不准。作者提出双尺度图学习框架：细粒度层面引入神经常微分方程建模连续位置动态，生成位置敏感节点表示，并设计自适应距离衰减机制按关系类型调整节点连接强度；粗粒度层面利用大语言模型构建全局信息提示库，并以密度自适应融合策略平衡局部位置信息与全局语义。在四个基准数据集上优于现有方法。",
-      "novelty": "将神经常微分方程用于图结构中的连续位置动态建模，并以大语言模型构建全局提示库，在双尺度上融合局部位置信息与全局语义。",
-      "innovation_points": [
-        "用神经常微分方程建模连续位置动态，为图节点表示注入方向性与距离感知",
-        "设计自适应距离衰减机制，按关系类型动态调节节点间连接强度",
-        "以大语言模型构建全局信息提示库，并提出密度自适应融合策略平衡局部与全局知识"
-      ],
-      "limitations": "框架组件较多（NeurIPS 式位置建模、提示库、融合策略），推理开销与可解释性有待评估；摘要未给出跨领域或低资源场景的验证。",
-      "improvement_directions": [
-        "评估大语言模型提示库的构建成本与更新频率对抽取性能的影响",
-        "将该位置感知图建模推广到文档级实体关系抽取与跨文档抽取",
-        "研究融合权重在不同数据集规模下的自适应与可解释性"
-      ],
-      "engineering_value": "可为知识图谱构建流水线提供抽取模块改进方案，其位置感知图表示和全局语义融合对企业级联合抽取系统有参考价值。",
-      "why_relevant": "该工作涉及文档级结构化信息抽取中的图建模，与 OCR 下游的信息抽取任务直接相关。"
-    },
-    {
-      "title": "YoJo: Low-Cost Verification and Correction of Road Map Attributes from Driving Video",
-      "summary": "Open road maps often lack the attributes that drivers and route planners rely on, such as the speed limit, or carry values that are out of date. A wrong limit misleads the speed warning of a navigation app and the free-flow travel time of an autonomous vehicle's planner alike. We present YoJo (You Only Jev Once), a low-cost and simple method that verifies and corrects these attributes from driving video with Jev, a typed decision model: it is asked a fixed set of questions with declared options and returns a probability for every option, so one call per frame answers every question. It needs a camera, a phone GPS and no training: adapting it to a new city means editing a list of questions. OCR acts as a second reader of signs, and a cascade uses the confidence to accept a reading, pass it to OCR or return unknown. Each reading is placed on an OpenStreetMap way, and where a confident reading, OCR and the driven speed agree against the map, the method proposes a correction that a person confirms before the map is edited. On four own drives in Abu Dhabi, by day and night, all 33 readings of speed-limit signs above 0.6 confidence are correct against hand labels, no other sign is read as a limit above 0.9, and above 0.9 confidence the reading agrees with an independent OCR reader on 23 of 24 readable signs. The comparison with the map found wrong speed limits on three drives, among them a street signed 80\\,km/h that the map tagged 60, and a person confirmed each before a correction was proposed. Two public driving videos serve as an additional check. The API fees of the model are 0.00014\\,USD per frame. The code and the map data are public, and the own drives will be released with them to reproduce every result.",
-      "link": "https://arxiv.org/abs/2612.13112v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.13112v1",
-      "authors": [
-        "Tiago Caldeira",
-        "Majid Khonji",
-        "Jorge Dias",
-        "Pedro U. Lima"
-      ],
-      "published": "2026-12-08T12:56:40Z",
-      "updated": "2026-12-08T12:56:40Z",
+      "published": "2026-12-09T12:06:03Z",
+      "updated": "2026-12-09T12:06:03Z",
       "categories": [
         "cs.AI",
-        "cs.RO"
+        "cs.CL"
       ],
-      "arxiv_id": "2612.13112v1",
-      "score": 6,
+      "arxiv_id": "2612.14857v1",
+      "score": 3,
       "topic_tags": [
-        "路牌OCR",
-        "多源级联验证",
-        "地图属性校核",
-        "驾驶视频",
-        "零训练推断"
+        "信息抽取",
+        "检索增强生成",
+        "命名实体识别",
+        "电子病历",
+        "临床决策支持"
       ],
-      "zh_summary": "开放道路地图常缺少限速等属性或数值过时。作者提出 YoJo，一种低成本、无需训练的方法：使用类型化决策模型 Jev 对每帧图像问一组带选项的固定问题并返回各选项概率，一次调用即可回答全部问题，仅需摄像头与手机 GPS，迁移到新城市只需修改问题列表。OCR 作为路牌的第二读者，通过级联按置信度决定采纳、转交 OCR 或返回未知；读数被匹配到 OpenStreetMap 道路，当高置信读数、OCR 与实测车速均与地图不一致时提出修正建议，并由人工确认。在阿布扎比四次昼夜驾驶中，置信度高于 0.6 的 33 个限速牌读数全部正确，高置信度读数与独立 OCR 在 24 个可读路牌中有 23 个一致，并发现三处错误限速。",
-      "novelty": "以类型化决策模型的固定问题-选项概率输出替代训练专用检测器，并将 OCR 作为第二读者与实测车速一起构成多源级联验证，实现零训练的路图属性校核。",
+      "zh_summary": "针对手术风险计算器输入查询自动判定问题，提出由命名实体识别与LLM抽取相关信息增强的RAG流水线：第一阶段从文本中界定相关信息范围，第二阶段基于抽取信息做输入值决策。在匿名真实医院数据上，精确率、召回率、F1分别为0.8258、0.8356、0.8073，优于直接使用LLM的最佳基线（0.6404、0.7009、0.6067）。",
+      "novelty": "将信息抽取与检索增强生成结合为两阶段决策流水线，用于自动确定临床风险计算器的二值输入项。",
       "innovation_points": [
-        "采用类型化决策模型按固定问题集输出选项概率，实现单次调用完成多属性判定，免除训练",
-        "设计置信度驱动的级联策略，在模型读数、OCR 读数与未知之间做决策",
-        "结合地图道路匹配与实测车速进行多源一致性校验，仅在高一致时提出人工确认的修正"
+        "两阶段设计：先基于NER与LLM界定相关文本范围，再依据抽取信息做输入决策",
+        "以抽取的相关信息增强RAG检索，结合相似信息与输入值示例进行检索",
+        "在真实匿名医院EMR数据上验证相较直接LLM基线的显著提升"
       ],
-      "limitations": "依赖模型 API，存在调用费用与延迟；实验规模较小（四次自采驾驶加两段公开视频），限速以外属性的验证不足；高置信阈值下的召回覆盖有限。",
+      "limitations": "仅评测特定临床场景与有限输入项类型；两阶段误差会级联传播，未单独分析各阶段贡献；依赖单一机构数据，跨机构泛化未验证。",
       "improvement_directions": [
-        "扩展到更多道路属性（车道数、转向限制、施工状态）并评估校核准确率",
-        "研究降低对在线 API 依赖的本地化部署与批量离线推断方案",
-        "在更大规模、多城市、多天气条件下评估级联策略的阈值鲁棒性"
+        "引入阶段级错误分析与端到端联合训练，缓解两阶段级联误差",
+        "扩展至更多风险计算器与多值/连续型输入项的判定",
+        "研究跨机构与跨电子病历系统的迁移能力及领域自适应策略",
+        "增加决策可解释性输出，支持临床复核与审计"
       ],
-      "engineering_value": "为地图数据质量维护提供了一种低部署成本、无需标注训练的校核方案，适合作为众包或车队数据的自动质检环节。",
-      "why_relevant": "该工作将 OCR 作为路牌读数的第二来源并参与置信度级联决策，是 OCR 在自动驾驶地图校验场景中的典型工程应用。"
-    },
-    {
-      "title": "OmniDeBERTa: Replacing Modality Towers with One Efficient Encoder that Embeds, Decides and Writes across Text, Images and Speech",
-      "summary": "Multimodal embedding models are usually built from separate towers, with a language model, a vision encoder and an audio encoder that together run hundreds of millions of parameters per input. We present OmniDeBERTa, a family of compact encoders in which text, images and speech pass through one DeBERTa trunk with a feed-forward expert per modality. The encoder is trained from scratch, and the only pre-trained network used in training is a multi-tower teacher, EmbeddingGemma-2, which supervises two depths of the student. A middle layer predicts discrete codes of the teacher's patch and frame features, and the top layer matches the teacher's embeddings and their neighbourhoods. Masked language modelling and cross-modal reconstruction in the same trunk let the encoder also make token-level decisions and write captions and transcripts without a decoder. With 115M active parameters, OmniDeBERTa-300M-A115M-Embedder scores 66.3 on MTEB(eng, v2), 1.2 points below the teacher's public results, reaches 91.5% of the teacher on the English non-OCR tasks of MIEB with 2.7x fewer active parameters per image, and comes within 1.2 points of it on the English speech tasks of MAEB. The 4-layer OmniDeBERTa-100M-A30M-Embedder, with 30M active parameters, keeps 96.7% of the teacher's MTEB score. OmniDeBERTa-300M-A115M-Base transcribes LibriSpeech with 3.6% and 7.3% WER on test-clean and test-other, close to Whisper small.en, and reaches 79.0 CIDEr zero-shot on NoCaps with selection among six candidates. All Embedders share the teacher's vector space and, on GPU with our fused kernels, encode images and speech 4-18x faster than the teacher.",
-      "link": "https://arxiv.org/abs/2612.11176v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.11176v1",
-      "authors": [
-        "Mykhailo Shtopko",
-        "Ihor Stepanov",
-        "Dmytro Vodianytskyi",
-        "Oleksandr Lukashov"
-      ],
-      "published": "2026-12-07T14:23:18Z",
-      "updated": "2026-12-07T14:23:18Z",
-      "categories": [
-        "cs.CL",
-        "cs.CV",
-        "cs.IR",
-        "cs.LG",
-        "cs.SD"
-      ],
-      "arxiv_id": "2612.11176v1",
-      "score": 2,
-      "topic_tags": [
-        "多模态嵌入",
-        "单主干编码器",
-        "知识蒸馏",
-        "参数高效",
-        "语音与视觉编码"
-      ],
-      "zh_summary": "多模态嵌入模型通常由语言模型、视觉编码器和音频编码器多塔组成，参数量庞大。作者提出 OmniDeBERTa，文本、图像和语音通过单一 DeBERTa 主干加每模态前馈专家处理，从零训练，仅用多塔教师模型 EmbeddingGemma-2 在两层级监督学生：中间层预测教师 patch 与帧特征的离散码，顶层匹配教师嵌入及其邻域；同一主干上的掩码语言建模与跨模态重建使其无需解码器即可做词元级决策并生成标题与转写。300M 版以 115M 激活参数在 MTEB(eng, v2) 得 66.3，MIEB 英文非 OCR 任务达教师 91.5%（每图激活参数少 2.7 倍），MAEB 英语语音任务差距 1.2 分；4 层 100M-A30M 版保留教师 96.7% 的 MTEB 分数；LibriSpeech WER 3.6%/7.3%，NoCaps 零样本 CIDEr 79.0。",
-      "novelty": "用单一 DeBERTa 主干加模态专家替代多塔架构，并通过单一多塔教师的中间层离散码预测与顶层嵌入对齐实现跨模态蒸馏。",
-      "innovation_points": [
-        "以单主干加每模态前馈专家的架构统一文本、图像与语音嵌入，显著降低激活参数",
-        "设计两级蒸馏：中层预测教师 patch/帧特征的离散码，顶层对齐嵌入与邻域结构",
-        "在同一主干内结合掩码语言建模与跨模态重建，使编码器无需解码器即可完成生成式转写与描述"
-      ],
-      "limitations": "仍略低于教师模型（MTEB 差 1.2 分、MAEB 差 1.2 分），MIEB 评估明确排除了 OCR 相关任务，对文档/场景文字密集图像的嵌入能力未验证；生成能力限于短标题与转写。",
-      "improvement_directions": [
-        "在文档与场景文字密集的多模态基准（含 OCR 相关任务）上评估并改进单主干编码器的细粒度文字表征",
-        "研究离散码蒸馏对识别类任务（文字检测与识别）的迁移效果",
-        "探索在保持单一主干的前提下扩展更长文档与更高分辨率视觉输入"
-      ],
-      "engineering_value": "为多模态检索与嵌入服务提供了参数效率更高的单塔方案，可降低部署成本，对需要统一处理文本、图像与语音的检索系统有直接参考价值。",
-      "why_relevant": "该工作涉及多模态统一编码与跨模态蒸馏，其省略 OCR 任务的评估恰恰提示 OCR 密集场景仍是单塔模型的薄弱环节，对 OCR 与多模态表征结合的研究有参照意义。"
+      "engineering_value": "为电子病历信息的自动化结构化利用提供可落地流水线，可减少人工查阅与录入成本，具备临床信息系统集成潜力。",
+      "why_relevant": "核心是从非结构化医疗文档中抽取与判定输入信息，属于文档信息抽取与LLM应用，与OCR后的结构化理解环节相关。"
     }
   ]
 }
