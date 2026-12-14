@@ -1,47 +1,27 @@
 {
   "meta": {
-    "report_date": "2026-12-13",
-    "generated_at_utc": "2026-12-13 14:24:16",
+    "report_date": "2026-12-14",
+    "generated_at_utc": "2026-12-14 15:35:27",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
     "count": 0
   },
   "synthesis": {
-    "executive_summary": "今日无新增论文，OCR与文档解析领域暂无最新研究动态。建议团队回顾近期积累的技术点，聚焦工程落地中的实际问题，如复杂版面解析、多语言支持与推理效率优化。",
-    "trend_summary": "无新论文输入，无法更新趋势。基于过往观察，文档解析正从单一文本识别转向结构化理解与多模态融合，轻量化与端到端方案持续受到关注。",
-    "common_innovations": [
-      "近期研究多采用视觉-语言联合建模以提升版面理解能力。",
-      "基于Transformer的端到端OCR方案逐渐替代传统流水线。",
-      "合成数据与自监督预训练被广泛用于缓解标注数据稀缺问题。"
-    ],
+    "executive_summary": "今日无新增论文条目，无法形成基于证据的趋势判断；以下结论仅为日报框架与待办提示，不代表对当日研究进展的实质性归纳。",
+    "trend_summary": "今日输入列表为空，暂无可观测的 OCR/文档解析研究动态；不建议据此发布趋势结论，待清单恢复后再评估近 7 日主题分布。",
+    "common_innovations": [],
     "future_directions": [
-      "研究面向真实场景的鲁棒版面分析，重点解决表格、公式与手写体混合的复杂文档。",
-      "探索轻量级多语言OCR模型，支持低资源语言与跨语种文档解析。",
-      "开发基于大语言模型的文档理解代理，实现零样本结构化信息抽取。",
-      "构建文档解析的增量学习框架，支持模型在部署后持续适应新模板与新字体。",
-      "设计端到端可微分的OCR流水线，联合优化检测、识别与结构化输出。"
+      "建立论文清单非空校验与日期回填机制，避免空缺日影响连续趋势统计。",
+      "在日报管线中保留上一有效日期的基线与对照，确保空列表日不产生误导性结论。",
+      "下一有效批次优先标注是否涉及手写/拍摄文档、多语言与复杂版式，便于后续主题聚类。"
     ],
     "engineering_takeaways": [
-      "优先评估现有OCR引擎在业务文档上的字段级准确率，而非仅关注字符准确率。",
-      "考虑引入版面分析模块处理表格与多栏排版，提升结构化输出质量。",
-      "针对高频文档类型，可尝试微调开源多模态模型以降低对规则后处理的依赖。",
-      "在部署端到端模型时，需平衡推理延迟与精度，可探索模型量化与蒸馏方案。"
+      "当论文清单为空时，流水线应输出显式空状态而非静默成功，并记录告警。",
+      "日报生成前增加字段完整性检查，区分“无数据”与“解析失败”两类状态。",
+      "保留最近一次有效批次作为回退基线，防止下游看板因空输入出现断档。"
     ],
-    "watchlist": [
-      {
-        "title": "LayoutLMv3",
-        "watch_reason": "统一文本与图像掩码的多模态预训练模型，在文档理解任务上表现突出，适合作为结构化信息抽取的基座。"
-      },
-      {
-        "title": "Donut",
-        "watch_reason": "端到端文档理解模型，无需OCR流水线，可直接从图像生成结构化输出，适合表单类文档解析。"
-      },
-      {
-        "title": "PaddleOCR",
-        "watch_reason": "开源OCR工具库持续更新，支持多语言与复杂版面，工程集成成本低，适合快速落地验证。"
-      }
-    ]
+    "watchlist": []
   },
   "papers": []
 }
