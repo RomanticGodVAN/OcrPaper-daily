@@ -1,103 +1,96 @@
 {
   "meta": {
-    "report_date": "2026-12-15",
-    "generated_at_utc": "2026-12-15 20:17:29",
+    "report_date": "2026-12-16",
+    "generated_at_utc": "2026-12-16 12:20:10",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 3
+    "count": 5
   },
   "synthesis": {
-    "executive_summary": "今日三篇论文共同指向多模态文档理解的两个工程级方向：一是用免训练智能体式编排在推理阶段管理证据与工具调用（ATOM、Agentic-DocVQA），在四个至十五个基准组合上取得约3.6%至5.0%的平均增益；二是识别解码架构的并行化改造（YoDAN），以段落级非自回归行查询在近自回归精度下实现约172倍推理加速。三者均未引入端到端重训主模型，显示出当前研究更关注推理编排、证据溯源与非自回归加速等可落地组件，而非单一模型规模扩张。",
-    "trend_summary": "文档理解正在从“检索-阅读-推理”的一体化模型，转向以记忆化证据台账为核心的推理时轨迹与工具调度；OCR/识别侧则从逐行两阶段流水线转向段落级、非自回归的行级查询并行解码。两条线交汇于同一需求：把版面区域、表格单元格、行级文本作为可追溯粒度写入统一证据结构，供上层问答与推理调用，同时控制延迟与调用预算。",
+    "executive_summary": "今日论文显示OCR与文档解析领域在数据、模型效率和安全方面均有进展：利用网页抓取数据训练模块化OCR可媲美LVLM且资源效率更高；非自回归段落识别在速度与准确率间取得新平衡；自回归文本渲染的OCR保真度可通过即插即用映射提升；多模态安全方面出现针对场景文本/OCR载荷的推理时防御框架；数字人文领域则展示了LLM驱动的结构化思想图谱构建。整体趋势是追求更高效、更鲁棒、更安全的OCR与文档理解系统。",
+    "trend_summary": "本日论文反映出三个主要趋势：一是训练数据的多样化和自动化获取（网页抓取、智能增强）成为提升模块化OCR泛化能力的关键；二是解码策略的革新（非自回归、行级查询）在保证性能的同时大幅降低推理延迟；三是多模态安全开始关注视觉文本载荷带来的指令注入风险，推理时轻量防御成为新方向。此外，文本渲染与OCR保真度的结合、领域知识图谱的构建也显示出跨任务融合的趋势。",
     "common_innovations": [
-      "均采用免训练或推理时编排思路，在不重训主模型的前提下通过动作选择、工具调度或并行解码提升系统表现",
-      "均把分散证据或文本行组织成结构化、可追溯的中间表示（统一记忆、证据台账、行级查询），以抑制长链推理中的错误传播",
-      "均强调异构文档元素的显式调度：页面选择、表格/图表工具调用、行级并行预测，而非把整页图像直接交给单一模型端到端处理",
-      "均在多基准、多backbone上报告一致增益（ATOM +3.6%~3.8%，Agentic-DocVQA平均+5.0%，YoDAN 6数据集CER 2.43%），并公开了推理开销或精度折中",
-      "均把控制机制作为一等组件：前瞻价值评估与轨迹剪枝、重复调用抑制与预算管理、行查询并行与置信度相关设计"
+      "利用网页抓取数据结合智能增强生成多样化OCR训练集，降低对人工标注的依赖。",
+      "采用非自回归或并行解码策略减少推理时间，同时利用全局上下文提升识别质量。",
+      "通过即插即用的潜在映射或路由机制，在不重训练主干模型的情况下改善特定能力（文本渲染保真度、安全性）。",
+      "将领域学者知识融入LLM流程，构建可追溯、可计算的结构化表示（思想图谱）。"
     ],
     "future_directions": [
-      "将OCR、表格结构识别与图表解析输出的置信度和版面坐标写入ATOM统一记忆或Agentic-DocVQA证据台账，实现证据级可信度加权与检索失败回滚",
-      "把页面/区域选择与动作价值判断从提示启发式改为轻量可学习路由或校准价值评估器，在不重训主MLLM的前提下降低前瞻模拟与多轮工具调用开销",
-      "将Agentic-DocVQA的证据-答案一致性检查扩展为逐条绑定版面区域与解析结果的可验证引用生成，并量化各机制在准确率-成本上的边际收益",
-      "把YoDAN的行级查询机制推广至表格、公式和复杂版面的统一非自回归识别，并加入轻量迭代修正或置信度引导重解码以缩小与自回归方法的CER差距",
-      "研究行级查询的数量自适应与行关联监督，降低对手写行检测与固定行数假设的依赖，并评测弯曲、重叠与低资源书写风格下的鲁棒性",
-      "为超长文档和跨页多跳问题设计预算自适应控制与轨迹剪枝策略，明确长链检索失败传播的检测与终止条件，并补充端到端延迟与token成本报告"
+      "研究从真实公共网站自动生成精确单词级标注的可扩展方法，并系统评估网页数据与合成数据、真实标注混合训练对OCR泛化能力的影响。",
+      "将非自回归行级查询机制扩展到整页复杂文档识别，设计自适应行查询数量与布局感知的行间关系建模策略。",
+      "探索更轻量的文本渲染映射分支，减少对扩散骨干的依赖，并研究自监督或弱监督训练以降低配对数据需求。",
+      "开发针对场景文本/OCR载荷的自适应推理时防御机制，动态更新路由方向和阈值，并全面评估对良性OCR任务效用的影响。",
+      "降低思想图谱构建对领域学者协调协议的依赖，研究半自动化协议生成与跨语言概念对齐方法。",
+      "系统评估模块化OCR在多种噪声类型（模糊、透视畸变、低分辨率）下的鲁棒性边界，并与LVLM进行更全面的资源-性能对比。"
     ],
     "engineering_takeaways": [
-      "ATOM的Retrieve/Read/Reason原子动作与统一记忆可直接作为现有多模态文档问答流水线的上层调度组件，无需重训即可在GLM/Qwen上获得约3.6%~3.8%平均准确率提升",
-      "Agentic-DocVQA的Explore/Orchestrate/Ground/Control四机制提供了可审计的证据链结构，适合企业报表分析与需答案溯源的文档检索问答，但需同步监控多轮工具调用的延迟与预算",
-      "YoDAN的段落级行查询非自回归解码适合手写表单、笔记归档等高吞吐场景，可在CER 2.43%下实现约172倍推理加速，但需接受与最强自回归方法约0.55个CER点的差距",
-      "三篇工作均显示前端OCR/版面解析信号的粒度与置信度尚未被上层记忆和证据台账充分利用，建议在工程接口中统一暴露版面坐标、行级文本框与识别置信度",
-      "部署时应把前瞻规划、工具调用轮次与预算控制纳入延迟指标评估，避免免训练框架因多次模拟或重复调用而牺牲端到端吞吐",
-      "当前评测主要集中在各自基准集合，跨backbone稳定性与极端版式（跨页表格、复杂图表、低质量扫描件）覆盖有限，上线前需做针对性的回退与剪枝策略验证"
+      "在资源受限场景下，可考虑利用网页抓取数据训练模块化OCR流水线，以较低成本获得与LVLM相当的性能。",
+      "对于需要高吞吐的手写段落识别，非自回归行级查询模型（如YoDAN）可提供172倍于自回归方法的推理速度，适合批量处理场景。",
+      "自回归视觉生成模型可通过即插即用的D2CM映射分支显著提升文本渲染OCR准确率（如从56.62%到80.10%），且只需训练轻量映射分支。",
+      "部署多模态系统时，应关注场景文本/OCR载荷带来的指令注入风险，可参考MAR框架进行无需参数更新的推理时K/V干预防御。",
+      "在数字人文等垂直领域，采用学者校准的研究协议指导LLM构建可追溯的思想图谱，可显著提升信息抽取的实体、证据和关系F1。"
     ],
     "watchlist": [
       {
-        "title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
-        "watch_reason": "免训练动作轨迹优化框架在多backbone上稳定增益，核心依赖统一记忆与前瞻价值评估，其规划开销和较弱模型上的稳定性是工程接入前的主要待验证点。"
+        "title": "Modular OCR Using Web Scraping Data",
+        "watch_reason": "展示了网页抓取数据训练模块化OCR的可行性与资源效率优势，但需进一步验证在真实公共网站上的泛化性。"
       },
       {
         "title": "YoDAN: Non-autoregressive Handwritten Paragraph Recognition with Line-level Queries",
-        "watch_reason": "非自回归行级查询在速度与精度间取得当前CTC类最佳折中，但行检测错误下的鲁棒性、行数自适应与跨书写风格泛化尚未充分说明，值得跟踪后续改进。"
+        "watch_reason": "在推理速度与准确率间取得优异折中，但需观察其扩展到整页复杂文档和自适应行查询的能力。"
       },
       {
-        "title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
-        "watch_reason": "单智能体工具编排与证据台账在15组模型-基准上平均提升5.0%，但OCR/版面解析精度对证据质量的影响、机制级消融与超长文档预算控制仍待补充。"
+        "title": "Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering",
+        "watch_reason": "即插即用提升文本渲染OCR保真度的方法成本低，但依赖外部扩散骨干，需关注轻量化与多语言扩展进展。"
+      },
+      {
+        "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+        "watch_reason": "针对场景文本/OCR载荷的推理时防御新思路，但需评估对良性OCR任务效用的影响及对演化攻击的适应性。"
       }
     ]
   },
   "papers": [
     {
-      "title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
-      "summary": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. To address this, we propose ATOM, a training-free framework for inference-time trajectory planning that reformulates MDU as an action trajectory optimization problem. To tackle information dispersion, ATOM introduces three Memory-Centric Atomic Actions (Retrieve, Read, Reason) that crystallize scattered evidence into a persistent unified memory. To mitigate propagated misguidance, we design a Visual-Semantic Lookahead Planner (VSLP). By simulating future steps in a latent belief space, VSLP evaluates intermediate actions via a hybrid value function, allowing the agent to prioritize promising trajectories and reduce further investment in low-value continuations. Extensive experiments on four benchmarks show that ATOM attains the best average accuracy under both tested backbones. Notably, average gains across the tested backbones (+3.81% on GLM and +3.62% on Qwen) indicate broad effectiveness across these backbones. The code is available at https://github.com/SuDIS-ZJU/ATOM.",
-      "link": "https://arxiv.org/abs/2612.21852v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.21852v1",
+      "title": "Modular OCR Using Web Scraping Data",
+      "summary": "This paper explores the effectiveness of traditional (modular) Optical Character Recognition (OCR) pipelines compared to Large Vision Language Models (LVLMs), particularly in terms of robustness, accuracy, and resource efficiency. We propose leveraging web-generated datasets to train OCR systems, highlighting the rich diversity of layouts, styles, and linguistic variations offered by web content. Our approach shows that web scraping with smart augmentations can generate diverse OCR training datasets for training modular OCR. Acquiring website screenshots for modular OCR training has yet to be explored and requires precise word localization for training the word detection model. This differs from many LVLMs, which are mostly trained end-to-end to extract full text. Experimental evaluations demonstrate that even though we trained our OCR pipeline on design website templates for developers rather than real public websites, we achieved competitive and even superior results with the state-of-the-art LVLM-based models and superior results in noisy and distorted scenarios, while requiring fewer computational resources for training and inference. These findings underscore the long-lasting relevance of modular OCR systems in diverse and resource-constrained settings. Although LVLMs present advantages in handling diverse and generalized tasks, their use is unnecessary for the OCR task, where modular pipelines excel in terms of efficiency and performance.",
+      "link": "https://arxiv.org/abs/2612.24110v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.24110v1",
       "authors": [
-        "Jiajun Pan",
-        "Qi Zhu",
-        "Xiaoling Gu",
-        "Jinpeng Chen",
-        "Haobo Wang",
-        "Binhui Yao",
-        "Huan Li"
+        "Guy Gisfan",
+        "Eli O. David",
+        "Nathan S. Netanyahu"
       ],
-      "published": "2026-12-14T09:46:54Z",
-      "updated": "2026-12-14T09:46:54Z",
+      "published": "2026-12-15T09:45:37Z",
+      "updated": "2026-12-15T09:45:37Z",
       "categories": [
-        "cs.AI",
-        "cs.IR"
+        "cs.CV"
       ],
-      "arxiv_id": "2612.21852v1",
-      "score": 16,
+      "arxiv_id": "2612.24110v1",
+      "score": 20,
       "topic_tags": [
-        "多模态文档理解",
-        "文档问答",
-        "轨迹规划",
-        "检索增强生成",
-        "证据记忆",
-        "免训练智能体",
-        "版面解析",
-        "长文档推理"
+        "模块化OCR",
+        "网页抓取数据",
+        "训练数据增强",
+        "单词定位",
+        "LVLM对比",
+        "资源效率"
       ],
-      "zh_summary": "该论文针对多模态文档理解（MDU）中跨越数百页密集文本与复杂版面的信息导航难题，指出当前一次性检索与迭代式RAG均存在“路径长度悖论”：跨模态推理链延长会带来信息分散与局部检索错误传播。作者提出免训练的推理时轨迹规划框架ATOM，将MDU重构为动作轨迹优化问题；通过三种以记忆为核心的原子动作（Retrieve、Read、Reason）将分散证据汇聚到持久统一记忆，并以视觉-语义前瞻规划器（VSLP）在潜在信念空间中模拟未来步骤、用混合价值函数评估中间动作，从而优先选择有希望的轨迹并减少对低价值继续路径的投入。在四个基准上，两种 backbone 均取得最优平均准确率，GLM上平均提升+3.81%、Qwen上+3.62%。",
-      "novelty": "把多模态文档理解中的长链推理失败归因于路径长度悖论，并以“推理时动作轨迹优化”而非训练新模型的方式统一组织检索、阅读与推理；提出记忆中心原子动作与潜在信念空间前瞻规划相结合的无训练推理框架。",
+      "zh_summary": "本文探讨了传统模块化OCR流水线与大型视觉语言模型（LVLM）在鲁棒性、准确性和资源效率方面的对比。作者提出利用网页生成的数据集训练OCR系统，强调网页内容提供的布局、风格和语言变化的多样性。实验表明，通过智能增强的网页抓取可以生成多样化的OCR训练数据集，用于训练模块化OCR。尽管仅在面向开发者的设计网站模板上训练，该OCR流水线仍取得了与最先进LVLM模型相当甚至更优的结果，并在噪声和扭曲场景下表现更优，同时训练和推理所需的计算资源更少。",
+      "novelty": "提出利用网页抓取数据（特别是设计网站模板）结合智能增强来训练模块化OCR流水线，并首次探索了从网站截图获取精确单词定位以训练单词检测模型的方法，区别于LVLM的端到端全文提取训练范式。",
       "innovation_points": [
-        "将MDU任务重定义为动作轨迹优化问题，强调推理阶段而非模型训练阶段的规划",
-        "提出三种记忆中心的原子动作Retrieve/Read/Reason，把分散证据固化为持久统一记忆，缓解信息分散",
-        "设计Visual-Semantic Lookahead Planner，在潜在信念空间模拟未来步骤，并以混合价值函数评估中间动作，抑制局部检索错误传播",
-        "全程免训练，可跨GLM、Qwen等不同backbone迁移，四个基准上取得一致平均增益"
+        "利用网页抓取和智能增强生成多样化OCR训练数据集，涵盖丰富的布局、样式和语言变体。",
+        "针对模块化OCR训练，提出从网站截图进行精确单词定位的方法，以训练单词检测模型。",
+        "在资源受限和噪声扭曲场景下验证了模块化OCR相对于LVLM的效率和性能优势。"
       ],
-      "limitations": "['依赖LLM/MLLM的潜在信念空间与价值函数估计，前瞻规划引入的推理开销与延迟在论文摘要中未充分量化', '评测集中于四个多模态文档基准，对超长文档、跨页表格/图表等极端版式的覆盖仍有限', '价值函数与记忆结构的具体设计可能对backbone能力敏感，在较弱模型上的稳定性有待验证', '免训练框架缺乏对动作策略的参数化学习，轨迹质量可能受启发式规则和提示设计影响']",
+      "limitations": "['训练数据仅来自设计网站模板，未在真实公共网站上广泛验证，数据分布的泛化性有待进一步评估。', '未详细说明单词定位的具体技术细节和标注成本。', '实验对比的LVLM模型范围和具体配置未完全明确。']",
       "improvement_directions": [
-        "针对VSLP的前瞻模拟引入可学习或轻量校准的价值评估器，在保持免训练主体的同时降低规划开销",
-        "将记忆中的证据以版面区域、表格单元格、图表元素为粒度建立可追溯的视觉-语义索引，便于OCR/版面解析结果直接接入",
-        "研究在更长文档与跨页跨元素推理下的轨迹剪枝策略，明确检索失败传播的检测与回滚机制",
-        "探索把ATOM的轨迹规划与OCR/版面模型联合优化，用识别置信度和版面结构信号增强动作价值判断"
+        "将网页抓取数据扩展到真实公共网站，并研究自动生成精确单词级标注的可扩展方法。",
+        "探索网页数据与合成数据、真实标注数据的混合训练策略，以进一步提升模块化OCR的泛化能力。",
+        "针对更多噪声类型（如模糊、透视畸变、低分辨率）系统评估模块化OCR的鲁棒性边界。"
       ],
-      "engineering_value": "提供了一套可直接套用于现有多模态文档问答与长文档检索产品的推理时编排范式：记忆化证据管理与前瞻剪枝可减少无效检索与长链误差，工程上无需重训模型即可在现有MLLM上获得约3%至4%的平均准确率提升，适合作为文档理解流水线的上层调度组件。",
-      "why_relevant": "该工作直接面向多页密集文本与复杂版面的文档理解，涉及检索、阅读、证据聚合与跨模态推理编排，与OCR/文档解析在版面要素定位、文本证据溯源和长文档问答上的研究目标高度相关，可作为情报追踪中的文档理解智能体方向参考。"
+      "engineering_value": "为资源受限场景下的OCR部署提供了低成本、高效率的模块化方案，并展示了利用网页数据构建训练集的可行性，对实际工程中数据获取和模型选型有参考价值。",
+      "why_relevant": "直接涉及OCR训练数据构建、模块化OCR与LVLM的对比，以及单词检测与定位，属于OCR文档解析的核心议题。"
     },
     {
       "title": "YoDAN: Non-autoregressive Handwritten Paragraph Recognition with Line-level Queries",
@@ -116,81 +109,156 @@
       "score": 10,
       "topic_tags": [
         "手写文本识别",
+        "段落识别",
         "非自回归解码",
         "行级查询",
-        "段落识别",
         "Transformer",
-        "CTC",
-        "文档解析",
-        "推理加速"
+        "推理效率"
       ],
-      "zh_summary": "该论文聚焦手写段落识别，介于传统逐行两阶段（分割+识别）流程与端到端页面级自回归识别之间。作者提出YoDAN（You Decode All-at-once Network），通过为每条文本行关联一组查询，并在单个Transformer解码阶段并行处理所有行的查询，实现非自回归的整体段落文本预测，兼顾上下文利用与推理速度。在6个数据集上平均字符错误率（CER）为2.43%，为CTC类方法中最佳；相比最准确的自回归方法DAN（1.88%）仅差0.55个CER点，但推理速度快172倍。",
-      "novelty": "以段落级非自回归识别替代传统逐行流水线与页面级自回归解码，通过行级查询（line-level queries）在单次Transformer解码中并行输出所有文本行，形成速度与精度之间的折中方案。",
+      "zh_summary": "手写文本识别传统上采用行级两阶段流水线（分割+识别），近期趋势是采用自回归解码的端到端页面级识别，但前者上下文有限，后者推理时间长。本文聚焦段落文本识别作为折中，提出YoDAN（You Decode All-at-once Network），通过非自回归预测阶段从段落图像识别全文。模型为每个文本行分配一组查询，所有行的查询在单个Transformer解码阶段一起处理，大幅减少推理时间并利用全局上下文。在6个数据集上平均字符错误率为2.43%，为CTC类方法最佳；比最准确的自回归方法DAN（1.88%）高0.55 CER点，但快172倍。",
+      "novelty": "提出非自回归的段落级手写文本识别网络YoDAN，通过行级查询在单个Transformer解码阶段并行解码所有文本行，在识别性能和推理速度之间取得优于现有方法的折中。",
       "innovation_points": [
-        "任务定义上选择段落级识别作为页面级与行级之间的折中粒度，既保留较完整上下文又避免整页自回归的长时推理",
-        "提出行级查询集合（line-level queries）设计，所有文本行查询在同一Transformer解码阶段一次性处理，实现非自回归并行预测",
-        "以CTC类方法身份在6个数据集上取得2.43%平均CER，成为该类最佳，同时相对最强自回归DAN保持约172倍推理加速"
+        "将段落文本识别定义为非自回归全并行解码任务，避免自回归解码的长推理时间。",
+        "为每个文本行关联一组查询，所有行查询在单次Transformer解码阶段共同处理，兼顾全局上下文与效率。",
+        "在6个数据集上达到CTC类方法最佳平均CER（2.43%），且推理速度比最准确自回归方法快172倍。"
       ],
-      "limitations": "['与最准确的自回归方法DAN仍有0.55个CER点差距，精度上尚未全面超越自回归方案', '行级查询与文本行的关联依赖训练时的行对应关系，对行检测错误、重叠或弯曲文本的鲁棒性在摘要中未充分说明', '非自回归并行输出缺少显式解码间依赖建模，复杂连笔与涂改场景的错误纠正能力可能受限', '评测为6个手写数据集，跨书写风格与低资源语言的泛化性仍需更多验证']",
+      "limitations": "['与最准确的自回归方法DAN相比仍有0.55 CER点的差距。', '行级查询的初始化和行间关系建模方式可能影响复杂布局的适应性。', '仅在段落级别验证，未扩展到整页复杂文档。']",
       "improvement_directions": [
-        "研究行级查询的数量自适应与行关联监督，减少对固定行数假设或精确行分割标注的依赖",
-        "引入轻量迭代修正或置信度引导的重解码，在保持并行速度的同时缩小与自回归方法的CER差距",
-        "结合版面与行间上下文建模（如行顺序约束、跨行语言模型）以提升段落内语义一致性",
-        "探索将行级查询机制推广至表格、公式与复杂版面文档的统一非自回归识别"
+        "进一步缩小与自回归方法在CER上的差距，例如通过更精细的行查询设计或轻量级上下文精炼。",
+        "将非自回归行查询机制扩展到整页级识别，并研究复杂版面下的行查询分配策略。",
+        "探索行查询数量自适应机制，以处理行数变化大的段落图像。"
       ],
-      "engineering_value": "面向手写文档批量数字化场景，提供高吞吐的段落级识别方案：在CER接近自回归模型的前提下实现两个数量级的推理加速，适合对延迟和吞吐敏感的手写表单、笔记归档等工程落地，并为文档解析流水线中行级文本识别模块提供新的架构选项。",
-      "why_relevant": "手写文本识别是OCR的核心子任务，该文的行级查询与非自回归段落识别范式直接关系到文档解析中识别模块的速度-精度权衡与版面上下文利用，适合作为OCR架构演进方向的情报追踪对象。"
+      "engineering_value": "为手写文档识别提供了高吞吐、低延迟的段落级识别方案，适合需要快速批量处理手写段落的工程场景。",
+      "why_relevant": "涉及手写文本识别、段落级端到端解析和非自回归解码，与OCR文档解析中的手写识别和效率优化直接相关。"
     },
     {
-      "title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
-      "summary": "Document Visual Question Answering (DocVQA) requires multimodal large language models (MLLMs) to locate and reason over information distributed across document pages and heterogeneous visual elements, including text, tables, charts, and figures. Despite recent advances, complex DocVQA requires more than direct image interpretation: agents must identify relevant pages and regions, select tools to extract and process evidence, preserve the provenance of intermediate observations, and control execution before answering. We introduce \\textbf{Agentic-DocVQA}, a training-free, single-agent framework that organizes tool-augmented document understanding through four complementary mechanisms: \\textbf{Explore}, which enables hierarchical document exploration and model-driven page selection; \\textbf{Orchestrate}, which coordinates heterogeneous tools according to question requirements; \\textbf{Ground}, which maintains a source-linked evidence ledger and supports evidence-answer consistency checking; and \\textbf{Control}, which regulates execution through tool-call validation, duplicate suppression, budget management, and answer finalization. Together, these mechanisms establish a structured execution process without requiring additional specialized agents or model training. Experiments across three MLLMs and five DocVQA benchmarks show that Agentic-DocVQA consistently outperforms direct-answer baselines, achieving an average improvement of 5.0\\% across all 15 model-benchmark combinations. These results demonstrate the effectiveness of systematically organizing agent execution for DocVQA.",
-      "link": "https://arxiv.org/abs/2612.21446v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.21446v1",
+      "title": "HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction",
+      "summary": "Large language models (LLMs) now support quantitative history through information extraction and data analysis, especially in intellectual history. Yet three limitations hinder their adoption in historical research: existing work (i) operationalizes ideas as lexical forms rather than the broader, more abstract constructs historians study; (ii) stays confined to information extraction or diachronic case studies, leaving long-horizon historical patterns out of reach; and (iii) rarely traces findings back to sources for interpretation. To address these gaps, we propose HistCaliper, a scholar-calibrated, LLM-driven framework for large-scale idea graph induction and quantitative historical analysis. Guided by a research protocol reconciled among domain scholars, LLMs induce source-grounded idea graphs from historical texts, which HistCaliper organizes into macro-level representations with computable features for long-horizon historical discovery. We apply it to Chinese and Latin classics spanning 2,500 years. On a gold benchmark annotated by human experts, it substantially outperforms general and domain-specific information extraction and LLM prompting baselines on all metrics, improving entity and evidence F_1 by 6.2 and 10.0 points and more than doubling relation F_1 over the strongest baselines, with consistent gains across eight LLMs. In large-scale historical analysis, it provides strong support for three well-known propositions, backed by computed evidence and located sources. HistCaliper thus moves LLM-driven historical research toward a scholar-centered, traceable paradigm at scale.",
+      "link": "https://arxiv.org/abs/2612.24578v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.24578v1",
       "authors": [
-        "Hiuyi Cheng",
-        "Xudong Xie",
-        "Teng Yihua",
-        "Nuo Xu",
-        "Jihao Wu",
-        "Dandan Tu",
-        "Lianwen Jin",
-        "Minghui Liao"
+        "Yating Pan",
+        "Qi Su",
+        "Jun Wang"
       ],
-      "published": "2026-12-14T04:04:02Z",
-      "updated": "2026-12-14T04:04:02Z",
+      "published": "2026-12-15T14:40:40Z",
+      "updated": "2026-12-15T14:40:40Z",
       "categories": [
+        "cs.CL"
+      ],
+      "arxiv_id": "2612.24578v1",
+      "score": 9,
+      "topic_tags": [
+        "量化历史",
+        "思想图谱",
+        "LLM信息抽取",
+        "知识图谱",
+        "来源追溯",
+        "数字人文"
+      ],
+      "zh_summary": "本文针对大语言模型在量化历史研究中的三个局限：将思想操作化为词汇形式而非抽象构念、局限于信息抽取或历时案例研究而无法触及长时段历史模式、很少将发现追溯至来源以进行解释。提出HistCaliper框架，由领域学者协调的研究协议指导，利用LLM从历史文本中归纳源 grounded 的思想图谱，并组织为具有可计算特征的宏观表示以进行长时段历史发现。应用于跨越2500年的中文和拉丁文经典，在专家标注的金标准基准上显著优于通用和领域特定的信息抽取及LLM提示基线，实体和证据F1分别提升6.2和10.0点，关系F1翻倍以上，并在8个LLM上一致提升。",
+      "novelty": "提出学者校准的LLM驱动框架HistCaliper，用于大规模思想图谱归纳和量化历史分析，将思想操作化为可计算的宏观表示并支持长时段历史发现与来源追溯。",
+      "innovation_points": [
+        "由领域学者协调的研究协议指导LLM进行源 grounded 的思想图谱归纳，超越词汇级信息抽取。",
+        "构建具有可计算特征的宏观级表示，支持长时段历史模式发现。",
+        "在专家标注基准上显著提升实体、证据和关系抽取性能，并在8个LLM上验证一致性。"
+      ],
+      "limitations": "['依赖领域学者协调的研究协议，框架的可迁移性和自动化程度可能受限。', '仅在中文和拉丁文经典上验证，其他语言和历史时期的适用性未知。', '思想图谱的构建质量和可计算特征的设计仍需人工校准。']",
+      "improvement_directions": [
+        "降低对领域学者协调协议的依赖，探索半自动化的协议生成与校准方法。",
+        "将框架扩展到更多语言和历史时期，并研究跨文化思想概念的映射与对齐。",
+        "增强思想图谱与原始文本来源的细粒度可追溯性，支持更复杂的解释性查询。"
+      ],
+      "engineering_value": "为数字人文和历史文本的深度结构化分析提供了可追溯的LLM驱动框架，对构建领域知识图谱和长时段文本分析系统有参考价值。",
+      "why_relevant": "涉及历史文本的信息抽取、思想图谱构建和来源追溯，与OCR文档解析后的高层次语义结构化分析相关。"
+    },
+    {
+      "title": "Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering",
+      "summary": "Autoregressive (AR) models have emerged as a unified framework for vision-language understanding and generation, demonstrating strong semantic planning and instruction-following capabilities. However, AR models remain less reliable than diffusion models in text rendering. Discrete visual tokenizers discard local details during vector quantization (VQ), while prior work mainly addresses this issue by designing stronger tokenizers, which typically requires retraining or adapting the AR backbone when the tokenizer interface changes. We take a fundamentally different route: mapping internal VQ-domain features into a continuous VAE latent space for more faithful reconstruction. Specifically, we propose Discrete-to-Continuous Latent Mapping (D2CM), a plug-and-play latent mapping framework that alleviates the tokenizer-side reconstruction bottleneck without modifying the pretrained AR model or tokenizer. D2CM injects complementary VQ-domain features into a frozen diffusion backbone through a ControlNet-style residual pathway, leveraging its latent generative prior without finetuning the backbone. Since only the post-hoc mapping branch is trained, D2CM substantially reduces the training cost compared with AR retraining or training a new tokenizer. Experiments across Janus Pro, TAR-7B, and Lumina-mGPT with LlamaGenVQ and ChameleonVQ show that D2CM consistently improves OCR-oriented text fidelity while preserving reconstruction quality. For example, D2CM improves OCR accuracy from 56.62% to 80.10% on StyledTextVisionBlend with fine-tuned Janus Pro at 512 resolution, and from 35.72% to 50.06% on StyledTextSynth with fine-tuned Lumina-mGPT at 1024 resolution.",
+      "link": "https://arxiv.org/abs/2612.24132v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.24132v1",
+      "authors": [
+        "Songjie Wu",
+        "Jingru Tan",
+        "Dongxing Mao",
+        "Alex Jinpeng Wang"
+      ],
+      "published": "2026-12-15T09:58:54Z",
+      "updated": "2026-12-15T09:58:54Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "arxiv_id": "2612.24132v1",
+      "score": 6,
+      "topic_tags": [
+        "文本渲染",
+        "自回归模型",
+        "潜在映射",
+        "向量量化",
+        "扩散模型",
+        "OCR保真度"
+      ],
+      "zh_summary": "自回归模型在视觉语言理解与生成中展现出强大的语义规划和指令遵循能力，但在文本渲染方面仍不如扩散模型可靠。离散视觉分词器在向量量化过程中丢失局部细节，而先前工作主要通过设计更强的分词器来解决，这通常需要重新训练或调整AR骨干。本文提出离散到连续潜在映射（D2CM），一种即插即用的潜在映射框架，在不修改预训练AR模型或分词器的情况下缓解分词器侧的重建瓶颈。D2CM通过ControlNet风格的残差路径将互补的VQ域特征注入冻结的扩散骨干，利用其潜在生成先验而无需微调骨干。仅训练事后映射分支，大幅降低训练成本。在Janus Pro、TAR-7B和Lumina-mGPT上，D2CM一致提升面向OCR的文本保真度，例如在StyledTextVisionBlend上以512分辨率微调Janus Pro，OCR准确率从56.62%提升至80.10%。",
+      "novelty": "提出即插即用的离散到连续潜在映射框架D2CM，通过将VQ域特征映射到连续VAE潜在空间，在不修改预训练AR模型和分词器的情况下提升文本渲染的OCR保真度。",
+      "innovation_points": [
+        "提出D2CM即插即用潜在映射框架，无需重新训练AR模型或分词器即可缓解VQ重建瓶颈。",
+        "采用ControlNet风格残差路径将VQ域特征注入冻结扩散骨干，利用其潜在生成先验。",
+        "仅训练事后映射分支，显著降低训练成本，并在多个AR模型和分词器组合上一致提升OCR准确率。"
+      ],
+      "limitations": "['依赖外部冻结的扩散骨干，增加了推理时的模型组件和计算开销。', '映射分支的训练仍需要配对数据，数据获取成本未详细讨论。', '主要针对文本渲染保真度，对复杂布局或长文本的渲染效果未充分评估。']",
+      "improvement_directions": [
+        "探索更轻量的映射分支设计，减少对扩散骨干的依赖以降低推理开销。",
+        "将D2CM扩展到多语言文本渲染和复杂版面生成，系统评估OCR保真度的边界。",
+        "研究映射分支的自监督或弱监督训练方式，减少对配对数据的依赖。"
+      ],
+      "engineering_value": "为提升自回归视觉生成模型的文本渲染质量提供了低成本、即插即用的后处理方案，对需要高保真文本生成的OCR相关应用有工程参考价值。",
+      "why_relevant": "涉及文本渲染中的OCR保真度提升，与OCR文档解析中生成式模型的文本质量评估和改进直接相关。"
+    },
+    {
+      "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+      "summary": "Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation metrics. Multimodal large language models (MLLMs) inherit language-model safety mechanisms, but visual inputs introduce an additional failure mode: images can carry unsafe instructions through scene text, typographic prompts, or OCR-like payloads. In ordinary VLM tasks, visual content may serve as context for recognition, description, or question answering; in multimodal jailbreaks, the visual content can shift into an instruction source that the model executes. Existing defenses mitigate multimodal jailbreaks through input transformation, safety prompting, safety tuning, or inference-time intervention, while the role of multimodal content -- whether it should be interpreted as evidence or followed as an instruction -- remains underexplored as an internal control signal. We refer to this read-to-execute shift as authority transfer. Motivated by this shift, we propose Multimodal Authority Routing (MAR), an internal inference-time defense that requires no model-parameter updates. MAR uses offline-calibrated directions and thresholds to compute hidden-state routing scores for each input, then applies targeted K/V intervention to visual and text tokens only on non-benign routes. Compared with the undefended Qwen3-VL-8B model, MAR reduces attack success rate from 18.1% to 5.9% on JailbreakV-20K, from 5.3% to 3.0% on MM-SafetyBench, and from 41.4% to 8.2% on FigStep. Overall, MAR reduces ASR across three multimodal safety benchmarks on three different backbones while preserving utility on two standard multimodal benchmarks. Our code is available at https://github.com/haoqianwh/MAR.",
+      "link": "https://arxiv.org/abs/2612.23209v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.23209v1",
+      "authors": [
+        "Yuyu Guo",
+        "Hao Wu",
+        "Pengpeng Zeng",
+        "Hang Yu",
+        "Jingkuan Song"
+      ],
+      "published": "2026-12-14T19:17:14Z",
+      "updated": "2026-12-14T19:17:14Z",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
         "cs.CV"
       ],
-      "arxiv_id": "2612.21446v1",
-      "score": 10,
+      "arxiv_id": "2612.23209v1",
+      "score": 6,
       "topic_tags": [
-        "文档视觉问答",
-        "多模态大模型",
-        "工具增强智能体",
-        "证据溯源",
-        "页面检索",
-        "表格图表解析",
-        "免训练框架",
-        "可验证引用"
+        "多模态越狱",
+        "推理时防御",
+        "权威转移",
+        "场景文本",
+        "OCR载荷",
+        "K/V干预"
       ],
-      "zh_summary": "该论文面向文档视觉问答（DocVQA），指出复杂文档需要MLLM定位跨页信息并处理文本、表格、图表、插图等异构视觉元素，仅靠直接图像理解不足。作者提出免训练的单智能体框架Agentic-DocVQA，通过四个互补机制组织工具增强的文档理解：Explore实现层级化文档探索与模型驱动的页面选择；Orchestrate按问题需求协调异构工具；Ground维护带来源链接的证据台账并支持证据-答案一致性检查；Control通过工具调用校验、重复抑制、预算管理与答案终结来约束执行。在3个MLLM、5个DocVQA基准共15组组合上平均提升5.0%。",
-      "novelty": "以单智能体、免训练的结构化执行流程统一组织DocVQA的工具使用与证据治理，将探索、工具编排、来源化证据台账与执行控制作为互补机制集成，而非依赖多智能体分工或额外模型训练。",
+      "zh_summary": "多模态大语言模型继承了语言模型的安全机制，但视觉输入引入了额外故障模式：图像可通过场景文本、排版提示或类OCR载荷携带不安全指令。在普通VLM任务中，视觉内容可作为识别、描述或问答的上下文；在多模态越狱中，视觉内容可转变为模型执行的指令源。现有防御通过输入变换、安全提示、安全微调或推理时干预来缓解，但多模态内容应被解释为证据还是作为指令遵循，其作为内部控制信号的作用尚未充分探索。作者将这种从读取到执行的转变称为权威转移，并提出多模态权威路由（MAR），一种无需模型参数更新的推理时内部防御。MAR使用离线校准的方向和阈值计算每个输入的隐藏状态路由分数，然后仅对非良性路由应用针对视觉和文本token的定向K/V干预。在JailbreakV-20K上，MAR将Qwen3-VL-8B的攻击成功率从18.1%降至5.9%。",
+      "novelty": "提出多模态权威路由（MAR）推理时防御框架，通过离线校准的隐藏状态路由分数和定向K/V干预，在不更新模型参数的情况下防御多模态越狱，特别是涉及场景文本或类OCR载荷的权威转移攻击。",
       "innovation_points": [
-        "任务与流程定义上把DocVQA拆解为Explore/Orchestrate/Ground/Control四个互补机制，形成可复用的工具增强执行结构",
-        "提出模型驱动的层级页面探索与选择，面向跨页异构元素降低无关页面与区域的检索范围",
-        "设计来源链接的证据台账（evidence ledger）与证据-答案一致性检查，强化答案可溯源与证据约束",
-        "引入工具调用验证、重复调用抑制、预算管理与答案终结等控制机制，提升智能体执行的稳定性",
-        "保持免训练与单智能体设定，在15个模型-基准组合上取得平均5.0%的提升"
+        "将多模态越狱中的读取到执行转变定义为权威转移，并作为内部推理时控制信号。",
+        "提出MAR框架，使用离线校准的方向和阈值计算隐藏状态路由分数，实现无需参数更新的推理时防御。",
+        "仅对非良性路由的视觉和文本token应用定向K/V干预，在多个基准和骨干上降低攻击成功率。"
       ],
-      "limitations": "['视觉证据主要依赖MLLM页面理解与外部工具抽取，OCR/版面解析精度对证据台账质量的影响未单独刻画', '四类机制引入多轮工具调用与预算管理，摘要未给出端到端延迟与token成本的详细对比', '在3个MLLM上的结果差异较大时，缺乏对各机制贡献的细粒度消融说明', '对超大规模文档集合与多语言、低质量扫描件的适用性仍需验证']",
+      "limitations": "['离线校准的方向和阈值可能对新的攻击模式或分布外输入敏感，泛化性有待验证。', 'K/V干预可能对良性多模态任务的效用产生潜在影响，需更全面评估。', '主要针对越狱攻击，对OCR载荷的其他安全风险（如信息泄露）未涉及。']",
       "improvement_directions": [
-        "把OCR、表格结构识别、图表解析等前端模块的置信度与版面坐标写入证据台账，实现证据级的可信度加权与冲突消解",
-        "研究页面/区域选择的模型无关强化或可学习路由策略，减少对所用MLLM能力的依赖并降低工具调用轮次",
-        "扩展证据-答案一致性检查为可验证引用生成，要求最终答案逐条绑定可回溯的版面区域与解析结果",
-        "在更长文档与多跳跨页问题上设计预算自适应控制，量化各机制在准确率-成本上的边际收益"
+        "研究路由方向和阈值的自适应更新机制，以应对不断演化的多模态越狱攻击。",
+        "系统评估MAR对良性场景文本识别和OCR任务效用的影响，优化干预策略以减少副作用。",
+        "将权威路由思想扩展到多语言和多模态载荷的细粒度安全检测。"
       ],
-      "engineering_value": "为文档问答系统提供了可直接落地的执行框架：通过页面选择、工具编排与证据溯源减少无效图像理解，既提升准确率又保留可审计的证据链，适合企业文档检索问答、报表分析等需要答案可追溯的工程场景，且无需额外训练即可在现有MLLM上集成。",
-      "why_relevant": "该工作围绕DocVQA中的页面定位、异构元素抽取与证据溯源展开，与OCR及文档解析在版面理解、表格图表解析和可验证证据链上的关键技术直接衔接，适合作为文档理解智能体与证据化问答方向的情报条目。"
+      "engineering_value": "为多模态系统的推理时安全防御提供了无需重训练的轻量级方案，对涉及场景文本和OCR载荷的VLM部署有安全参考价值。",
+      "why_relevant": "涉及场景文本、排版提示和类OCR载荷作为多模态越狱的指令源，与OCR文档解析中的文本内容安全性和多模态理解相关。"
     }
   ]
 }
