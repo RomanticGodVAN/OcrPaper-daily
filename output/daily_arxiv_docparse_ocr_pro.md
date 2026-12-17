@@ -1,58 +1,70 @@
-# OCR / 文档解析研究日报（2026-12-16）
+# OCR / 文档解析研究日报（2026-12-17）
 
 ## 报告说明
 
 - 检索源：arXiv API
 - 检索查询：`(all:"document parsing" OR all:"document understanding" OR all:"optical character recognition" OR all:OCR OR all:"layout analysis" OR all:"document layout analysis" OR all:"text recognition" OR all:"table recognition" OR all:"form understanding" OR all:"document intelligence" OR all:"page understanding" OR all:"scene text recognition" OR all:"handwritten text recognition" OR all:"information extraction") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)`
-- 生成时间（UTC）：`2026-12-16 12:20:10`
+- 生成时间（UTC）：`2026-12-17 07:14:08`
 - 大模型综合分析：`开启`
 
 ## 一、今日执行摘要
 
-> 今日论文显示OCR与文档解析领域在数据、模型效率和安全方面均有进展：利用网页抓取数据训练模块化OCR可媲美LVLM且资源效率更高；非自回归段落识别在速度与准确率间取得新平衡；自回归文本渲染的OCR保真度可通过即插即用映射提升；多模态安全方面出现针对场景文本/OCR载荷的推理时防御框架；数字人文领域则展示了LLM驱动的结构化思想图谱构建。整体趋势是追求更高效、更鲁棒、更安全的OCR与文档理解系统。
+> 今日论文围绕OCR与文档解析呈现三条主线：一是模块化OCR利用网页抓取数据在资源效率上抗衡甚至超越LVLM，为低成本部署提供新路径；二是VLM依赖上游定位提示（如边界框）的安全漏洞被揭示，亟需通用防御机制；三是信息抽取与文档解析向动态模式、多粒度决策和端到端自动化发展，同时文本渲染与OCR保真度的结合成为生成式文档处理的新兴方向。
 
 ## 二、今日趋势判断
 
-本日论文反映出三个主要趋势：一是训练数据的多样化和自动化获取（网页抓取、智能增强）成为提升模块化OCR泛化能力的关键；二是解码策略的革新（非自回归、行级查询）在保证性能的同时大幅降低推理延迟；三是多模态安全开始关注视觉文本载荷带来的指令注入风险，推理时轻量防御成为新方向。此外，文本渲染与OCR保真度的结合、领域知识图谱的构建也显示出跨任务融合的趋势。
+整体趋势显示，文档解析系统正从单一模型向模块化、混合架构和智能体工作流演进；数据来源从人工标注转向网页抓取和合成增强；安全与鲁棒性成为关注焦点；OCR与视觉语言模型、矢量图形生成、信息抽取的深度融合加速。
 
 ## 三、今日论文概览
 
-1. **Modular OCR Using Web Scraping Data** | 标签：模块化OCR、网页抓取数据、训练数据增强、单词定位、LVLM对比、资源效率
-2. **YoDAN: Non-autoregressive Handwritten Paragraph Recognition with Line-level Queries** | 标签：手写文本识别、段落识别、非自回归解码、行级查询、Transformer、推理效率
-3. **HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction** | 标签：量化历史、思想图谱、LLM信息抽取、知识图谱、来源追溯、数字人文
-4. **Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering** | 标签：文本渲染、自回归模型、潜在映射、向量量化、扩散模型、OCR保真度
-5. **Multimodal Authority Routing for Inference-Time Jailbreak Defense** | 标签：多模态越狱、推理时防御、权威转移、场景文本、OCR载荷、K/V干预
+1. **Modular OCR Using Web Scraping Data** | 标签：OCR、模块化OCR、网页抓取数据、LVLM、数据增强、资源效率
+2. **Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface** | 标签：VLM安全、逆向接地、边界框攻击、循环状态、免训练防御、文档理解
+3. **GlyphTune: Controlling Stroke Deformation for Chinese Semantic Typography** | 标签：中文语义排版、笔画变形、矢量优化、扩散模型、OCR准确率、SVG生成
+4. **HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction** | 标签：思想图谱、LLM、定量历史分析、信息抽取、可溯源、数字人文
+5. **LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models** | 标签：信息抽取、动态模式、令牌级预测、决策模型、后训练、文档解析
+6. **LLM-Agent Workflow for Automated Code-Compliant Preliminary Excavation Support Design with Cost-Effective Optimization** | 标签：LLM智能体、信息抽取、基坑支护设计、知识驱动、自动化设计、工程文档
+7. **Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering** | 标签：自回归视觉生成、文本渲染、向量量化、潜空间映射、扩散模型先验、OCR文本保真度、文档图像生成
 
 ## 四、今天 OCR / 文档解析论文里的主要创新点
 
-- 利用网页抓取数据结合智能增强生成多样化OCR训练集，降低对人工标注的依赖。
-- 采用非自回归或并行解码策略减少推理时间，同时利用全局上下文提升识别质量。
-- 通过即插即用的潜在映射或路由机制，在不重训练主干模型的情况下改善特定能力（文本渲染保真度、安全性）。
-- 将领域学者知识融入LLM流程，构建可追溯、可计算的结构化表示（思想图谱）。
+- 利用网页抓取和智能增强构建多样化训练数据，降低模块化OCR对人工标注的依赖。
+- 将上游定位提示（如边界框）视为安全接口并设计免训练防御，提升VLM在文档阅读中的鲁棒性。
+- 采用矢量路径优化与扩散先验结合，实现可控笔画变形并提升OCR对变形文字的识别率。
+- 通过学者校准协议和可计算特征表示，将信息抽取结果组织为可溯源的思想图谱。
+- 将候选匹配范式扩展到令牌级成员预测，支持动态模式下的信息抽取。
+- 编排领域知识（Agent Skills）与确定性计算工具，实现从勘察报告到设计图纸的端到端自动化。
+- 采用即插即用的离散到连续潜空间映射，在不重训AR模型的情况下提升文本渲染的OCR保真度。
 
 ## 五、后续 OCR 领域值得推进的改进方向
 
-- 研究从真实公共网站自动生成精确单词级标注的可扩展方法，并系统评估网页数据与合成数据、真实标注混合训练对OCR泛化能力的影响。
-- 将非自回归行级查询机制扩展到整页复杂文档识别，设计自适应行查询数量与布局感知的行间关系建模策略。
-- 探索更轻量的文本渲染映射分支，减少对扩散骨干的依赖，并研究自监督或弱监督训练以降低配对数据需求。
-- 开发针对场景文本/OCR载荷的自适应推理时防御机制，动态更新路由方向和阈值，并全面评估对良性OCR任务效用的影响。
-- 降低思想图谱构建对领域学者协调协议的依赖，研究半自动化协议生成与跨语言概念对齐方法。
-- 系统评估模块化OCR在多种噪声类型（模糊、透视畸变、低分辨率）下的鲁棒性边界，并与LVLM进行更全面的资源-性能对比。
+- 扩展网页数据源至真实公共网站，结合领域自适应和弱监督学习，提升模块化OCR在真实场景下的泛化能力。
+- 研究不依赖特定骨干架构的通用防御机制，在输入预处理或注意力层实现边界框提示的验证与过滤。
+- 将语义排版与OCR反馈闭环结合，自动优化笔画变形参数以提升变形文字的识别鲁棒性。
+- 开发协议自动校准方法，降低思想图谱构建对领域学者人工介入的依赖，并扩展至多语言历史文献。
+- 将令牌级动态模式抽取方法扩展到多模态文档输入，融合OCR文本与视觉布局信息进行联合抽取。
+- 构建勘察报告从扫描版到结构化信息的端到端OCR解析模块，与智能体工作流无缝集成。
+- 设计轻量化潜映射分支与自适应残差注入机制，降低D2CM推理开销并增强跨分词器泛化能力。
+- 建立分层OCR文本渲染基准（按字号、字体、排版复杂度），系统评估生成式文档图像的文本保真度。
 
 ## 六、工程落地启发
 
-- 在资源受限场景下，可考虑利用网页抓取数据训练模块化OCR流水线，以较低成本获得与LVLM相当的性能。
-- 对于需要高吞吐的手写段落识别，非自回归行级查询模型（如YoDAN）可提供172倍于自回归方法的推理速度，适合批量处理场景。
-- 自回归视觉生成模型可通过即插即用的D2CM映射分支显著提升文本渲染OCR准确率（如从56.62%到80.10%），且只需训练轻量映射分支。
-- 部署多模态系统时，应关注场景文本/OCR载荷带来的指令注入风险，可参考MAR框架进行无需参数更新的推理时K/V干预防御。
-- 在数字人文等垂直领域，采用学者校准的研究协议指导LLM构建可追溯的思想图谱，可显著提升信息抽取的实体、证据和关系F1。
+- 在资源受限场景下，模块化OCR流水线结合网页抓取数据可作为LVLM的高效替代方案。
+- 部署VLM文档阅读系统时需对上游边界框提示进行完整性校验或内容扰动防御，以降低安全风险。
+- 语义排版生成的SVG可直接编辑，为艺术字设计提供结构化输出，并间接提升OCR识别率。
+- 学者校准的信息抽取框架可产出可溯源的知识图谱，适用于数字人文等对证据链要求高的场景。
+- 令牌级决策头支持动态模式抽取，单次前向传播即可恢复跨度，便于集成到文档解析流水线。
+- LLM智能体编排领域知识和确定性计算工具，可大幅缩短工程设计周期，但需保证输入报告的结构化质量。
+- D2CM作为后处理模块可低成本提升自回归视觉生成模型的文本渲染OCR准确率，适合文档图像合成场景。
 
 ## 七、优先关注论文
 
-- **Modular OCR Using Web Scraping Data**：展示了网页抓取数据训练模块化OCR的可行性与资源效率优势，但需进一步验证在真实公共网站上的泛化性。
-- **YoDAN: Non-autoregressive Handwritten Paragraph Recognition with Line-level Queries**：在推理速度与准确率间取得优异折中，但需观察其扩展到整页复杂文档和自适应行查询的能力。
-- **Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering**：即插即用提升文本渲染OCR保真度的方法成本低，但依赖外部扩散骨干，需关注轻量化与多语言扩展进展。
-- **Multimodal Authority Routing for Inference-Time Jailbreak Defense**：针对场景文本/OCR载荷的推理时防御新思路，但需评估对良性OCR任务效用的影响及对演化攻击的适应性。
+- **Modular OCR Using Web Scraping Data**：模块化OCR在资源效率和鲁棒性上展现竞争力，其网页数据构建方法可能改变低成本OCR的训练范式。
+- **Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface**：首次揭示上游定位提示的安全攻击面，防御方法虽依赖特定架构，但问题定义对文档理解系统部署具有普遍警示意义。
+- **GlyphTune: Controlling Stroke Deformation for Chinese Semantic Typography**：将矢量优化与扩散引导结合，兼顾语义表达与OCR可识别性，为变形文字生成与识别提供新思路。
+- **HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction**：学者校准协议与可溯源思想图谱为历史文献信息抽取树立高质量标杆，其协议自动化值得跟踪。
+- **LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models**：令牌级成员预测支持动态模式抽取，统一决策层设计和后训练方法对文档解析中的信息抽取有直接借鉴价值。
+- **LLM-Agent Workflow for Automated Code-Compliant Preliminary Excavation Support Design with Cost-Effective Optimization**：智能体编排领域知识与计算工具实现端到端设计，展示了文档解析与工程决策自动化的结合潜力，但需关注样本规模限制。
+- **Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering**：即插即用的潜空间映射在不重训AR模型下显著提升OCR文本保真度，为文档图像生成提供低成本增强方案。
 
 ## 八、论文逐篇解析
 
@@ -64,39 +76,39 @@
 - 发布时间: 2026-12-15T09:45:37Z
 - 分类: cs.CV
 - 相关性评分: 20
-- 主题标签: 模块化OCR、网页抓取数据、训练数据增强、单词定位、LVLM对比、资源效率
+- 主题标签: OCR、模块化OCR、网页抓取数据、LVLM、数据增强、资源效率
 
 **中文摘要**
 
-> 本文探讨了传统模块化OCR流水线与大型视觉语言模型（LVLM）在鲁棒性、准确性和资源效率方面的对比。作者提出利用网页生成的数据集训练OCR系统，强调网页内容提供的布局、风格和语言变化的多样性。实验表明，通过智能增强的网页抓取可以生成多样化的OCR训练数据集，用于训练模块化OCR。尽管仅在面向开发者的设计网站模板上训练，该OCR流水线仍取得了与最先进LVLM模型相当甚至更优的结果，并在噪声和扭曲场景下表现更优，同时训练和推理所需的计算资源更少。
+> 本文探讨了传统模块化OCR流水线与大型视觉语言模型（LVLM）在鲁棒性、准确性和资源效率方面的对比。作者提出利用网络生成的数据集（通过网页抓取和智能增强）来训练模块化OCR系统，强调网页内容具有丰富的布局、风格和语言多样性。实验表明，尽管训练数据仅来自设计网站模板而非真实公共网站，该OCR流水线仍能达到与最先进LVLM竞争甚至更优的结果，并在噪声和扭曲场景下表现更佳，同时训练和推理所需的计算资源更少。
 
 **核心创新概述**
 
-> 提出利用网页抓取数据（特别是设计网站模板）结合智能增强来训练模块化OCR流水线，并首次探索了从网站截图获取精确单词定位以训练单词检测模型的方法，区别于LVLM的端到端全文提取训练范式。
+> 提出利用网页抓取数据结合智能增强来构建多样化的OCR训练数据集，并针对模块化OCR训练需要精确词定位的特点，探索了从网站截图获取训练数据的新途径。
 
 **创新点拆解**
 
-- 利用网页抓取和智能增强生成多样化OCR训练数据集，涵盖丰富的布局、样式和语言变体。
-- 针对模块化OCR训练，提出从网站截图进行精确单词定位的方法，以训练单词检测模型。
-- 在资源受限和噪声扭曲场景下验证了模块化OCR相对于LVLM的效率和性能优势。
+- 提出基于网页抓取和智能增强的模块化OCR训练数据生成方法，利用网页布局、样式和语言多样性。
+- 针对模块化OCR训练需求，设计了从网站截图进行精确词定位的数据获取流程。
+- 系统对比了模块化OCR与LVLM在鲁棒性、准确性和资源效率上的表现，验证了模块化管道在资源受限场景下的优势。
 
 **当前局限**
 
-> ['训练数据仅来自设计网站模板，未在真实公共网站上广泛验证，数据分布的泛化性有待进一步评估。', '未详细说明单词定位的具体技术细节和标注成本。', '实验对比的LVLM模型范围和具体配置未完全明确。']
+> ['训练数据仅来源于设计网站模板，而非真实公共网站，数据分布的泛化性有待进一步验证。', '未详细说明智能增强的具体策略及其对不同OCR子任务（检测、识别）的影响。', '实验评估主要集中于与LVLM的对比，缺乏与其它模块化OCR方法的横向比较。']
 
 **后续可改进方向**
 
-- 将网页抓取数据扩展到真实公共网站，并研究自动生成精确单词级标注的可扩展方法。
-- 探索网页数据与合成数据、真实标注数据的混合训练策略，以进一步提升模块化OCR的泛化能力。
-- 针对更多噪声类型（如模糊、透视畸变、低分辨率）系统评估模块化OCR的鲁棒性边界。
+- 扩展网页数据来源至真实公共网站，并研究领域自适应方法以提升模型在真实场景下的泛化能力。
+- 探索更精细的词级定位标注方法，降低网页截图数据标注成本，并研究弱监督或自监督训练范式。
+- 将模块化OCR流水线与LVLM进行混合架构设计，在保持效率的同时提升对复杂布局和罕见字符的鲁棒性。
 
 **工程启发**
 
-> 为资源受限场景下的OCR部署提供了低成本、高效率的模块化方案，并展示了利用网页数据构建训练集的可行性，对实际工程中数据获取和模型选型有参考价值。
+> 为资源受限环境下的OCR系统部署提供了低成本、高效率的解决方案，证明了模块化OCR在特定场景下可替代LVLM，具有较高的工程实用价值。
 
 **为什么值得关注**
 
-> 直接涉及OCR训练数据构建、模块化OCR与LVLM的对比，以及单词检测与定位，属于OCR文档解析的核心议题。
+> 直接涉及OCR训练数据构建、模块化OCR与LVLM的对比，以及资源效率问题，与OCR文档解析研究密切相关。
 
 **原始摘要**
 
@@ -118,67 +130,130 @@ OCR task, where modular pipelines excel in terms of efficiency and performance.
 
 ---
 
-### 2. YoDAN: Non-autoregressive Handwritten Paragraph Recognition with Line-level Queries
+### 2. Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface
 
-- arXiv: [2612.22602v1](https://arxiv.org/abs/2612.22602v1)
-- PDF: [下载链接](https://arxiv.org/pdf/2612.22602v1)
-- 作者: Denis Coquenet
-- 发布时间: 2026-12-14T16:19:46Z
-- 分类: cs.CV
-- 相关性评分: 10
-- 主题标签: 手写文本识别、段落识别、非自回归解码、行级查询、Transformer、推理效率
+- arXiv: [2612.25271v1](https://arxiv.org/abs/2612.25271v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.25271v1)
+- 作者: Mikhail Tregubov, Pavel Kuznetsov, Yaroslav Starikov
+- 发布时间: 2026-12-15T10:52:27Z
+- 分类: cs.CR, cs.CV, cs.LG
+- 相关性评分: 17
+- 主题标签: VLM安全、逆向接地、边界框攻击、循环状态、免训练防御、文档理解
 
 **中文摘要**
 
-> 手写文本识别传统上采用行级两阶段流水线（分割+识别），近期趋势是采用自回归解码的端到端页面级识别，但前者上下文有限，后者推理时间长。本文聚焦段落文本识别作为折中，提出YoDAN（You Decode All-at-once Network），通过非自回归预测阶段从段落图像识别全文。模型为每个文本行分配一组查询，所有行的查询在单个Transformer解码阶段一起处理，大幅减少推理时间并利用全局上下文。在6个数据集上平均字符错误率为2.43%，为CTC类方法最佳；比最准确的自回归方法DAN（1.88%）高0.55 CER点，但快172倍。
+> 本文研究了视觉语言模型（VLM）在文档阅读中依赖上游提供的定位提示（如OCR或布局模型给出的边界框）所带来的安全问题，称为“逆向接地”。攻击者仅控制边界框的四个整数即可显著降低VLM的问答准确率（如Qwen3.5-9B的ANLS从0.83降至0.41）。作者分析了边界框通过“权威性”和“内容”影响模型输出的机制，并提出一种无需训练的、保持范数的内容置换防御方法，在混合骨干网络的循环状态层面进行干预，保留正确边界框的益处同时减轻攻击损害。
 
 **核心创新概述**
 
-> 提出非自回归的段落级手写文本识别网络YoDAN，通过行级查询在单个Transformer解码阶段并行解码所有文本行，在识别性能和推理速度之间取得优于现有方法的折中。
+> 首次将VLM对上游定位提示的依赖定义为安全接口，并揭示了攻击者通过操纵边界框坐标即可破坏模型性能的机制，提出基于循环状态置换的免训练防御。
 
 **创新点拆解**
 
-- 将段落文本识别定义为非自回归全并行解码任务，避免自回归解码的长推理时间。
-- 为每个文本行关联一组查询，所有行查询在单次Transformer解码阶段共同处理，兼顾全局上下文与效率。
-- 在6个数据集上达到CTC类方法最佳平均CER（2.43%），且推理速度比最准确自回归方法快172倍。
+- 定义“逆向接地”概念，将上游边界框提示视为VLM的安全攻击面。
+- 分析边界框的权威性与内容对模型输出的不同影响路径，指出模型内部缺乏逐项信任信号。
+- 提出一种训练无关的、保持范数的内容置换防御，在混合骨干的循环状态中对提示内容进行重排，保留权威性并降低内容信息量。
 
 **当前局限**
 
-> ['与最准确的自回归方法DAN相比仍有0.55 CER点的差距。', '行级查询的初始化和行间关系建模方式可能影响复杂布局的适应性。', '仅在段落级别验证，未扩展到整页复杂文档。']
+> ['防御方法依赖于具有显式循环状态的混合骨干架构（如线性注意力层），对纯Transformer架构的适用性未验证。', '自适应攻击下仍保留62%的益处并恢复73%的损害，防御效果尚不完美。', '实验主要针对文档问答任务，对其他多模态任务的泛化性有待评估。']
 
 **后续可改进方向**
 
-- 进一步缩小与自回归方法在CER上的差距，例如通过更精细的行查询设计或轻量级上下文精炼。
-- 将非自回归行查询机制扩展到整页级识别，并研究复杂版面下的行查询分配策略。
-- 探索行查询数量自适应机制，以处理行数变化大的段落图像。
+- 研究不依赖特定骨干架构的通用防御机制，例如在输入预处理或注意力层进行提示验证与过滤。
+- 探索可学习的提示信任度估计模块，使模型能够逐项判断边界框内容的可靠性。
+- 将防御扩展到更多样化的文档解析任务（如表格理解、图表问答）和更多VLM架构中。
 
 **工程启发**
 
-> 为手写文档识别提供了高吞吐、低延迟的段落级识别方案，适合需要快速批量处理手写段落的工程场景。
+> 揭示了OCR/布局模型输出作为上游提示时的安全风险，为构建鲁棒的文档理解系统提供了防御思路，对实际部署中的安全防护有参考价值。
 
 **为什么值得关注**
 
-> 涉及手写文本识别、段落级端到端解析和非自回归解码，与OCR文档解析中的手写识别和效率优化直接相关。
+> 涉及OCR/布局模型输出与VLM的交互安全，属于文档解析系统安全性的重要研究方向。
 
 **原始摘要**
 
-The handwritten text recognition task is traditionally handled by a line-level two-stage pipeline,
-combining a segmentation stage and a recognition stage. A recent trend has focused on end-to-end
-page-level recognition by relying on autoregressive decoding strategies. While the former approach
-involves limited context and language modeling, the latter is prone to long inference times. This
-paper focuses on paragraph text recognition as a compromise. We propose YoDAN (You Decode All-at-
-once Network) that recognizes the whole text from a paragraph image through a non-autoregressive
-prediction stage, reaching a favorable trade-off between recognition performance and prediction time
-than the state-of-the-art approaches. The model associates a set of queries to each text line. The
-queries of all lines are processed all together in a single transformer decoding stage to
-drastically reduce the inference time while benefiting from the whole context. The proposed method
-reaches an average character error rate of 2.43\% across 6 datasets, the best among CTC-based
-approaches. It trails the most accurate autoregressive approach (DAN, 1.88\%) by 0.55 CER points,
-while being 172 times faster. Source code and trained models will be released upon acceptance.
+A vision-language model reading a document is routinely handed a localisation hint - a bounding box
+from an OCR or layout model upstream, or from an annotator - and treats it as evidence it did not
+verify. We call reading such a box inverse grounding and show that it is a security interface: an
+attacker who controls only those four integers breaks answers a VLM gives correctly without a box:
+on Qwen3.5-9B its ANLS falls from 0.83 with the correct box to 0.41. A box acts through its
+authority, which a correct and a random box share and an attack raises, and its content, which
+decides whether it helps or hurts; no signal we found inside the model tells per item which content
+to trust, so filtering boxes does little better than dropping them. We therefore defend inside the
+model. In hybrid backbones, whose linear-attention layers carry an explicit recurrent state, the
+hint is written at the keys of its own tokens and its influence reaches later reads only through
+their span, where authority is one direction and content a low-rank rest. A training-free, norm-
+preserving permutation of the content, drawn afresh per request, keeps the authority and makes the
+content less informative: the hint is moved rather than erased, and a correct box still helps.
+Against an adaptive attacker re-run on the defended model, on the same backbone it keeps 62% of the
+benefit while recovering 73% of the damage.
 
 ---
 
-### 3. HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction
+### 3. GlyphTune: Controlling Stroke Deformation for Chinese Semantic Typography
+
+- arXiv: [2612.26518v1](https://arxiv.org/abs/2612.26518v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.26518v1)
+- 作者: Kunchong Shi, Jing Zhang
+- 发布时间: 2026-12-16T12:58:13Z
+- 分类: cs.CV
+- 相关性评分: 12
+- 主题标签: 中文语义排版、笔画变形、矢量优化、扩散模型、OCR准确率、SVG生成
+
+**中文摘要**
+
+> 本文提出GlyphTune，一个用于中文语义排版的矢量优化框架，旨在控制笔画变形以在保持字符可识别结构的同时描绘物体。该方法在共享的可编辑贝塞尔路径上耦合了基于参考的几何正则化与基于扩散的语义引导。结构保持变形正则化（SPDR）结合点、骨架和区域级几何正则化；路径选择性分数蒸馏（PSSD）利用角色-笔画关联选择路径子集进行角色条件掩码蒸馏。实验表明GlyphTune在场景级和角色级图文对齐得分上优于对比方法，并将OCR准确率较ScDiff提升7.40个百分点。
+
+**核心创新概述**
+
+> 提出一个矢量优化框架，通过几何正则化与扩散语义引导的联合优化，实现可控的笔画变形，生成可编辑的SVG组件，兼顾语义表达与字符可识别性。
+
+**创新点拆解**
+
+- 设计结构保持变形正则化（SPDR），从点、骨架和区域三个层面约束控制点位置、笔画核心覆盖和前景占据。
+- 提出路径选择性分数蒸馏（PSSD），利用角色-笔画关联对路径子集进行独立渲染和掩码蒸馏，实现角色条件语义引导。
+- 将场景级扩散引导与可编辑矢量路径优化结合，生成可编辑的SVG语义排版结果，并验证了OCR准确率的提升。
+
+**当前局限**
+
+> ['方法依赖于预先提供的角色-笔画关联，自动化获取该关联的流程未详细说明。', '评估主要针对中文语义排版，对其他文字系统（如拉丁字母）的适用性未验证。', '扩散引导的计算成本可能较高，实时性未讨论。']
+
+**后续可改进方向**
+
+- 研究自动或半自动的角色-笔画关联学习方法，减少人工标注依赖。
+- 将框架扩展到多语言和多文字系统的语义排版，并评估跨语言泛化能力。
+- 优化扩散引导的效率，探索轻量化蒸馏或加速采样策略以支持交互式应用。
+
+**工程启发**
+
+> 为中文语义排版提供了一种可编辑、结构可控的矢量生成方法，可应用于艺术字设计、广告排版等场景，并间接提升OCR对变形文字的识别率。
+
+**为什么值得关注**
+
+> 涉及中文文字形变与OCR识别准确率，与OCR文档解析中的文字识别鲁棒性相关。
+
+**原始摘要**
+
+Scene-level Chinese semantic typography requires strokes to depict objects while retaining the
+structural cues for character recognition. We present GlyphTune, a vector optimization framework
+that couples reference-based geometric regularization with diffusion-based semantic guidance on
+shared editable Bezier paths. Structure-Preserving Deformation Regularization (SPDR) combines
+point-, skeleton-, and region-level geometric regularization to regulate control-point placement,
+stroke-core coverage, and regional foreground occupancy, respectively. Path-Selective Score
+Distillation (PSSD) uses supplied role--stroke associations to select and independently render path
+subsets for role-conditioned masked distillation, restricting each local branch's direct gradients
+to its selected paths. Joint optimization with scene-level diffusion guidance produces editable SVG
+components. Ablations support complementary roles for core coverage and occupancy control and show
+an incremental role-level alignment gain from PSSD. GlyphTune achieves the highest mean scene- and
+role-level image--text alignment scores among the evaluated methods and improves OCR accuracy over
+ScDiff by 7.40 percentage points. The code of GlyphTune is available at the following address:
+https://github.com/JingVIPLab/GlyphTune.
+
+---
+
+### 4. HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction
 
 - arXiv: [2612.24578v1](https://arxiv.org/abs/2612.24578v1)
 - PDF: [下载链接](https://arxiv.org/pdf/2612.24578v1)
@@ -186,39 +261,39 @@ while being 172 times faster. Source code and trained models will be released up
 - 发布时间: 2026-12-15T14:40:40Z
 - 分类: cs.CL
 - 相关性评分: 9
-- 主题标签: 量化历史、思想图谱、LLM信息抽取、知识图谱、来源追溯、数字人文
+- 主题标签: 思想图谱、LLM、定量历史分析、信息抽取、可溯源、数字人文
 
 **中文摘要**
 
-> 本文针对大语言模型在量化历史研究中的三个局限：将思想操作化为词汇形式而非抽象构念、局限于信息抽取或历时案例研究而无法触及长时段历史模式、很少将发现追溯至来源以进行解释。提出HistCaliper框架，由领域学者协调的研究协议指导，利用LLM从历史文本中归纳源 grounded 的思想图谱，并组织为具有可计算特征的宏观表示以进行长时段历史发现。应用于跨越2500年的中文和拉丁文经典，在专家标注的金标准基准上显著优于通用和领域特定的信息抽取及LLM提示基线，实体和证据F1分别提升6.2和10.0点，关系F1翻倍以上，并在8个LLM上一致提升。
+> 本文提出HistCaliper，一个由学者校准的LLM驱动框架，用于大规模思想图谱归纳和定量历史分析。针对现有工作将思想操作化为词汇形式、局限于信息抽取或历时案例研究、且难以溯源的问题，该框架在领域学者协调的研究协议指导下，从历史文本中归纳出基于来源的思想图谱，并组织为具有可计算特征的宏观表示。在跨越2500年的中文和拉丁文经典上应用，在人工标注的金标准基准上显著优于通用和领域特定的信息抽取及LLM提示基线，实体和证据F1分别提升6.2和10.0点，关系F1翻倍以上。
 
 **核心创新概述**
 
-> 提出学者校准的LLM驱动框架HistCaliper，用于大规模思想图谱归纳和量化历史分析，将思想操作化为可计算的宏观表示并支持长时段历史发现与来源追溯。
+> 提出学者校准的LLM驱动框架，将思想图谱归纳与定量历史分析结合，支持长时段历史模式的发现与溯源。
 
 **创新点拆解**
 
-- 由领域学者协调的研究协议指导LLM进行源 grounded 的思想图谱归纳，超越词汇级信息抽取。
-- 构建具有可计算特征的宏观级表示，支持长时段历史模式发现。
-- 在专家标注基准上显著提升实体、证据和关系抽取性能，并在8个LLM上验证一致性。
+- 构建学者校准的研究协议，指导LLM从历史文本中归纳基于来源的思想图谱。
+- 设计宏观层面的可计算特征表示，支持长时段历史模式的定量发现。
+- 在中文和拉丁文经典上验证，实体、证据和关系抽取F1显著优于基线，并提供可溯源的计算证据。
 
 **当前局限**
 
-> ['依赖领域学者协调的研究协议，框架的可迁移性和自动化程度可能受限。', '仅在中文和拉丁文经典上验证，其他语言和历史时期的适用性未知。', '思想图谱的构建质量和可计算特征的设计仍需人工校准。']
+> ['框架依赖于领域学者制定的研究协议，跨领域迁移可能需要重新校准。', '评估主要集中于思想史文本，对其他类型历史文献（如档案、碑刻）的适用性未充分验证。', '摘要未详细说明计算特征的具体定义和长时段模式的分析方法。']
 
 **后续可改进方向**
 
-- 降低对领域学者协调协议的依赖，探索半自动化的协议生成与校准方法。
-- 将框架扩展到更多语言和历史时期，并研究跨文化思想概念的映射与对齐。
-- 增强思想图谱与原始文本来源的细粒度可追溯性，支持更复杂的解释性查询。
+- 探索协议自动校准或半自动生成方法，降低对领域学者人工介入的依赖。
+- 扩展至多语言、多类型历史文献，并研究跨语言思想图谱对齐方法。
+- 将思想图谱与OCR/文档解析流程集成，实现从原始扫描文献到可计算图谱的端到端处理。
 
 **工程启发**
 
-> 为数字人文和历史文本的深度结构化分析提供了可追溯的LLM驱动框架，对构建领域知识图谱和长时段文本分析系统有参考价值。
+> 为数字人文研究提供了可溯源、可计算的定量分析工具，对历史文献的信息抽取与知识组织具有工程参考价值。
 
 **为什么值得关注**
 
-> 涉及历史文本的信息抽取、思想图谱构建和来源追溯，与OCR文档解析后的高层次语义结构化分析相关。
+> 涉及历史文献的信息抽取与结构化，与OCR文档解析后的知识提取任务相关。
 
 **原始摘要**
 
@@ -242,7 +317,133 @@ research toward a scholar-centered, traceable paradigm at scale.
 
 ---
 
-### 4. Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering
+### 5. LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models
+
+- arXiv: [2612.26357v1](https://arxiv.org/abs/2612.26357v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.26357v1)
+- 作者: Wenzhe Gu, Jiawei Liu, Shaokang Dong, Jingze Song, Longfei Liao, Hongwei Yuan, Shangge Liu, Yukun Chen, Minjin Xie, Ziting Li, Minghang Deng, Xiyang Du, Xianhui Lin, Qian Feng, Borui Kang, Weihong Lin, Peng Zhang
+- 发布时间: 2026-12-16T10:58:40Z
+- 分类: cs.AI
+- 相关性评分: 6
+- 主题标签: 信息抽取、动态模式、令牌级预测、决策模型、后训练、文档解析
+
+**中文摘要**
+
+> 本文提出LingDT-Decision-Extract，将基于候选匹配的直接决策模型扩展到动态模式下的信息抽取，通过令牌级成员预测判断源文本是否包含目标匹配及其位置。作者设计了竞争性和非竞争性决策头，分别处理每个令牌至多属于一个目标和允许跨目标重叠跨度的情况，并在单次骨干前向传播中恢复源跨度。研究比较了统一决策层（UniDecision）与任务特定决策头（SepDecision）在联合学习序列级判断和令牌级定位时的表现，并提出结构化决策后训练（SDPT）方法，先通过奖励引导学习优化完整抽取预测，再用教师标签分布细化局部成员决策。
+
+**核心创新概述**
+
+> 将候选匹配范式扩展到令牌级成员预测，实现动态模式下的信息抽取，并系统研究了序列级与令牌级联合学习的决策层设计。
+
+**创新点拆解**
+
+- 提出令牌级成员预测的决策头设计，支持竞争性和非竞争性两种模式，单次前向传播恢复源跨度。
+- 比较UniDecision与SepDecision在不同监督设置下的表现，揭示序列级监督对决策层设计排序的影响。
+- 提出结构化决策后训练（SDPT），结合奖励引导的完整预测优化与教师标签分布蒸馏，提升抽取Macro-F1。
+
+**当前局限**
+
+> ['实验主要在四个骨干模型上进行，未涵盖更大规模或更多样化的LLM架构。', '动态模式抽取的评估数据集和任务类型未在摘要中详细说明，泛化性证据有限。', 'SDPT的训练成本与推理开销未讨论。']
+
+**后续可改进方向**
+
+- 将方法扩展到多模态文档输入，结合OCR文本与视觉布局信息进行动态模式抽取。
+- 研究更高效的联合训练范式，减少对序列级标注的依赖，探索弱监督或自监督设置。
+- 在更多领域和语言上评估动态模式抽取的鲁棒性，并分析错误传播机制。
+
+**工程启发**
+
+> 为动态模式信息抽取提供了统一的令牌级决策框架，可应用于文档解析中的实体抽取、关系抽取等任务，具有较好的工程可集成性。
+
+**为什么值得关注**
+
+> 涉及信息抽取与文档结构化，与OCR文档解析后的信息提取任务直接相关。
+
+**原始摘要**
+
+Direct decision models based on candidate matching operate over explicit answer options in the
+input. Information extraction under dynamic schemas poses a different problem: the model must
+determine whether the source text contains a match for a given target, and how many matching spans
+exist and where they occur. We introduce LingDT-Decision-Extract, which extends candidate matching
+to token-level membership prediction. We develop competitive and non-competitive decision heads: the
+former assigns each token to at most one target, while the latter accommodates overlapping spans
+across targets. Both recover source spans in a single backbone forward pass. We investigate whether
+sequence-level judgment and token-level localization benefit from jointly learning a decision-layer
+matching function. Under non-competitive inside-outside (IO) labeling, we compare UniDecision, which
+unifies query and key projections across granularities, with SepDecision, which uses task-specific
+decision heads. With extraction-only supervised fine-tuning, SepDecision attains higher extraction
+Macro-F1 on three of four backbones; sequence-level supervision reverses the ranking on all three.
+Averaged across the four backbones, UniDecision moves from a 1.88-point deficit to a 3.27-point
+advantage. We further propose Structured Decision Post-Training (SDPT), which first optimizes
+complete extraction predictions via reward-guided learning and then refines local membership
+decisions using a teacher's label distributions. Relative to joint supervised fine-tuning, SDPT
+improves extraction Macro-F1 and Micro-F1 by averages of 3.24 and 3.01 points across eight
+configurations of the 4B and Tiny backbones. Although both stages train exclusively on extraction
+data and select models by extraction performance, mean single-choice accuracy improves in all eight
+configurations, with an average gain of 0.57 points.
+
+---
+
+### 6. LLM-Agent Workflow for Automated Code-Compliant Preliminary Excavation Support Design with Cost-Effective Optimization
+
+- arXiv: [2612.25975v1](https://arxiv.org/abs/2612.25975v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.25975v1)
+- 作者: Wen-Bo Chen, Jian-Da Deng, Yeui-Lung Lei, Pan Zhang, Dong Su, Wan-Huan Zhou, Xiang-Sheng Chen
+- 发布时间: 2026-12-16T06:20:54Z
+- 分类: cs.CE, cs.AI
+- 相关性评分: 6
+- 主题标签: LLM智能体、信息抽取、基坑支护设计、知识驱动、自动化设计、工程文档
+
+**中文摘要**
+
+> 本文提出PIT（基坑支护智能团队），一个知识驱动的LLM智能体工作流，用于自动化初步基坑支护系统设计。从岩土工程勘察报告中，PIT自动完成场地信息抽取、符合规范的方案生成、基于粒子群优化的成本优化、基于多准则决策的方案推荐、设计图纸生成和报告编制。领域知识通过任务特定的Agent Skills逐步传递，智能体编排确定性计算工具进行稳定性和变形验算及成本优化。在20份勘察报告上用两个独立开发的LLM评估，抽取F1超过0.98，设计通过率超过94%，图纸准确率超过97%，初步设计耗时约1小时，而人工需2-3个工作日。消融实验表明可靠性主要源于知识和计算围绕模型的组织方式，而非模型本身。
+
+**核心创新概述**
+
+> 提出知识驱动的LLM智能体工作流，将领域知识以Agent Skills形式逐步注入，并编排确定性计算工具完成规范合规的基坑支护设计全流程。
+
+**创新点拆解**
+
+- 设计任务特定的Agent Skills机制，逐步传递领域知识，实现知识驱动的方案生成。
+- 智能体编排粒子群优化和多准则决策等确定性计算工具，完成成本优化与方案推荐。
+- 实现从勘察报告信息抽取到设计图纸和报告生成的端到端自动化流程，并验证了高抽取F1和设计通过率。
+
+**当前局限**
+
+> ['评估仅基于20份勘察报告，样本规模有限，统计显著性未讨论。', '方法针对基坑支护设计这一特定工程领域，向其他工程设计的迁移需重新组织知识和工具。', '摘要未说明图纸生成的具体技术路线和错误处理机制。']
+
+**后续可改进方向**
+
+- 扩展评估数据集规模并涵盖更多地质条件和工程场景，验证工作流的鲁棒性。
+- 研究知识组织方式的自动化构建方法，降低Agent Skills的人工编写成本。
+- 将勘察报告的信息抽取模块与OCR/文档解析技术结合，支持从扫描版报告直接输入。
+
+**工程启发**
+
+> 展示了LLM智能体在工程设计中编排确定性工具和领域知识的可行性，可显著缩短设计周期，具有较高的工程应用潜力。
+
+**为什么值得关注**
+
+> 涉及勘察报告的信息抽取与文档解析，以及自动化设计报告生成，与OCR文档解析在工程领域的应用相关。
+
+**原始摘要**
+
+Excavation support system (ESS) design is a technically demanding, time-consuming, multi-stage task.
+This paper presents PIT (Pit-support Intelligent Team), a knowledge-driven LLM-agent workflow for
+preliminary ESS design. From a geotechnical investigation report, PIT automates site information
+extraction, code-compliant scheme generation, Particle Swarm Optimization-based cost optimization,
+multi-criteria decision-making-based scheme recommendation, design drawing generation, and report
+compilation. Domain knowledge is delivered progressively through task-specific Agent Skills, and the
+agents orchestrate deterministic calculation tools for stability and deformation checking and cost
+optimization. Evaluated on 20 geotechnical investigation reports with two independently developed
+LLMs, PIT achieved extraction F1 scores above 0.98, design pass rates above 94%, and drawing
+accuracies above 97%, completing preliminary design in approximately 1 h versus 2-3 working days
+manually. An ablation study indicates this reliability derives primarily from how knowledge and
+computation are organized around the model, rather than the model itself.
+
+---
+
+### 7. Discrete-to-Continuous Latent Mapping for Autoregressive Text Rendering
 
 - arXiv: [2612.24132v1](https://arxiv.org/abs/2612.24132v1)
 - PDF: [下载链接](https://arxiv.org/pdf/2612.24132v1)
@@ -250,39 +451,40 @@ research toward a scholar-centered, traceable paradigm at scale.
 - 发布时间: 2026-12-15T09:58:54Z
 - 分类: cs.CV, cs.AI
 - 相关性评分: 6
-- 主题标签: 文本渲染、自回归模型、潜在映射、向量量化、扩散模型、OCR保真度
+- 主题标签: 自回归视觉生成、文本渲染、向量量化、潜空间映射、扩散模型先验、OCR文本保真度、文档图像生成
 
 **中文摘要**
 
-> 自回归模型在视觉语言理解与生成中展现出强大的语义规划和指令遵循能力，但在文本渲染方面仍不如扩散模型可靠。离散视觉分词器在向量量化过程中丢失局部细节，而先前工作主要通过设计更强的分词器来解决，这通常需要重新训练或调整AR骨干。本文提出离散到连续潜在映射（D2CM），一种即插即用的潜在映射框架，在不修改预训练AR模型或分词器的情况下缓解分词器侧的重建瓶颈。D2CM通过ControlNet风格的残差路径将互补的VQ域特征注入冻结的扩散骨干，利用其潜在生成先验而无需微调骨干。仅训练事后映射分支，大幅降低训练成本。在Janus Pro、TAR-7B和Lumina-mGPT上，D2CM一致提升面向OCR的文本保真度，例如在StyledTextVisionBlend上以512分辨率微调Janus Pro，OCR准确率从56.62%提升至80.10%。
+> 论文针对自回归（AR）视觉生成模型在文本渲染上弱于扩散模型的问题，指出现有方法依赖改进视觉分词器并需重训或适配AR骨干。作者提出即插即用的离散到连续潜空间映射框架D2CM，将分词器内部VQ域特征通过ControlNet式残差通路注入冻结的扩散骨干，在不修改预训练AR模型与分词器的情况下缓解重建瓶颈。实验在Janus Pro、TAR-7B、Lumina-mGPT及LlamaGenVQ、ChameleonVQ上进行，称持续提升OCR导向的文本保真度，例如Janus Pro在512分辨率下OCR准确率由56.62%提升至80.10%。
 
 **核心创新概述**
 
-> 提出即插即用的离散到连续潜在映射框架D2CM，通过将VQ域特征映射到连续VAE潜在空间，在不修改预训练AR模型和分词器的情况下提升文本渲染的OCR保真度。
+> 提出不改动AR骨干和分词器的后处理潜空间映射范式，将VQ离散特征的细节补入连续VAE潜空间，用冻结扩散模型先验替代重训分词器或AR模型。
 
 **创新点拆解**
 
-- 提出D2CM即插即用潜在映射框架，无需重新训练AR模型或分词器即可缓解VQ重建瓶颈。
-- 采用ControlNet风格残差路径将VQ域特征注入冻结扩散骨干，利用其潜在生成先验。
-- 仅训练事后映射分支，显著降低训练成本，并在多个AR模型和分词器组合上一致提升OCR准确率。
+- 提出D2CM即插即用潜映射框架，把VQ域内部特征映射到连续VAE潜空间以补偿矢量量化造成的局部细节丢失
+- 采用ControlNet式残差通路向冻结扩散骨干注入VQ域特征，仅训练后处理映射分支，避免AR骨干微调
+- 将AR生成输出的离散token问题转化为连续潜空间精修任务，保持原有AR模型与分词器接口不变
 
 **当前局限**
 
-> ['依赖外部冻结的扩散骨干，增加了推理时的模型组件和计算开销。', '映射分支的训练仍需要配对数据，数据获取成本未详细讨论。', '主要针对文本渲染保真度，对复杂布局或长文本的渲染效果未充分评估。']
+> 仍依赖额外的冻结扩散骨干和后处理分支，推理链路更长；OCR收益主要在特定分辨率与测试集上报告；对结构化排版、小字号文本和复杂背景的鲁棒性仍需系统评估；VQ域特征选择与跨分词器泛化细节尚未充分展开。
 
 **后续可改进方向**
 
-- 探索更轻量的映射分支设计，减少对扩散骨干的依赖以降低推理开销。
-- 将D2CM扩展到多语言文本渲染和复杂版面生成，系统评估OCR保真度的边界。
-- 研究映射分支的自监督或弱监督训练方式，减少对配对数据的依赖。
+- 研究更轻量的潜映射分支与蒸馏式扩散先验，降低额外扩散骨干带来的推理开销
+- 探索可自动选择VQ域补充特征或自适应残差注入的机制，以提升不同分词器和AR模型的跨模型泛化
+- 将D2CM与版面感知解码、字符级约束或OCR反馈结合，针对小字号、密集文本和复杂背景增强文本保真度
+- 构建更全面的OCR文本渲染基准，按字号、字体、排版复杂度和分辨率分层报告误差与失败模式
 
 **工程启发**
 
-> 为提升自回归视觉生成模型的文本渲染质量提供了低成本、即插即用的后处理方案，对需要高保真文本生成的OCR相关应用有工程参考价值。
+> 提供无需重训AR模型或重新设计分词器的文本渲染增强方案，训练成本较低、接口侵入性小，适合作为现有自回归视觉生成系统的后处理模块，用于OCR场景下的高保真文本生成与文档图像合成。
 
 **为什么值得关注**
 
-> 涉及文本渲染中的OCR保真度提升，与OCR文档解析中生成式模型的文本质量评估和改进直接相关。
+> 该工作直接针对视觉生成中的OCR文本渲染可靠性问题，提出保留文本局部细节的潜空间映射方案，与OCR相关的生成式文档图像合成、文本保真度评估和视觉tokenizer瓶颈研究高度相关。
 
 **原始摘要**
 
@@ -304,70 +506,5 @@ consistently improves OCR-oriented text fidelity while preserving reconstruction
 example, D2CM improves OCR accuracy from 56.62% to 80.10% on StyledTextVisionBlend with fine-tuned
 Janus Pro at 512 resolution, and from 35.72% to 50.06% on StyledTextSynth with fine-tuned Lumina-
 mGPT at 1024 resolution.
-
----
-
-### 5. Multimodal Authority Routing for Inference-Time Jailbreak Defense
-
-- arXiv: [2612.23209v1](https://arxiv.org/abs/2612.23209v1)
-- PDF: [下载链接](https://arxiv.org/pdf/2612.23209v1)
-- 作者: Yuyu Guo, Hao Wu, Pengpeng Zeng, Hang Yu, Jingkuan Song
-- 发布时间: 2026-12-14T19:17:14Z
-- 分类: cs.CR, cs.AI, cs.CV
-- 相关性评分: 6
-- 主题标签: 多模态越狱、推理时防御、权威转移、场景文本、OCR载荷、K/V干预
-
-**中文摘要**
-
-> 多模态大语言模型继承了语言模型的安全机制，但视觉输入引入了额外故障模式：图像可通过场景文本、排版提示或类OCR载荷携带不安全指令。在普通VLM任务中，视觉内容可作为识别、描述或问答的上下文；在多模态越狱中，视觉内容可转变为模型执行的指令源。现有防御通过输入变换、安全提示、安全微调或推理时干预来缓解，但多模态内容应被解释为证据还是作为指令遵循，其作为内部控制信号的作用尚未充分探索。作者将这种从读取到执行的转变称为权威转移，并提出多模态权威路由（MAR），一种无需模型参数更新的推理时内部防御。MAR使用离线校准的方向和阈值计算每个输入的隐藏状态路由分数，然后仅对非良性路由应用针对视觉和文本token的定向K/V干预。在JailbreakV-20K上，MAR将Qwen3-VL-8B的攻击成功率从18.1%降至5.9%。
-
-**核心创新概述**
-
-> 提出多模态权威路由（MAR）推理时防御框架，通过离线校准的隐藏状态路由分数和定向K/V干预，在不更新模型参数的情况下防御多模态越狱，特别是涉及场景文本或类OCR载荷的权威转移攻击。
-
-**创新点拆解**
-
-- 将多模态越狱中的读取到执行转变定义为权威转移，并作为内部推理时控制信号。
-- 提出MAR框架，使用离线校准的方向和阈值计算隐藏状态路由分数，实现无需参数更新的推理时防御。
-- 仅对非良性路由的视觉和文本token应用定向K/V干预，在多个基准和骨干上降低攻击成功率。
-
-**当前局限**
-
-> ['离线校准的方向和阈值可能对新的攻击模式或分布外输入敏感，泛化性有待验证。', 'K/V干预可能对良性多模态任务的效用产生潜在影响，需更全面评估。', '主要针对越狱攻击，对OCR载荷的其他安全风险（如信息泄露）未涉及。']
-
-**后续可改进方向**
-
-- 研究路由方向和阈值的自适应更新机制，以应对不断演化的多模态越狱攻击。
-- 系统评估MAR对良性场景文本识别和OCR任务效用的影响，优化干预策略以减少副作用。
-- 将权威路由思想扩展到多语言和多模态载荷的细粒度安全检测。
-
-**工程启发**
-
-> 为多模态系统的推理时安全防御提供了无需重训练的轻量级方案，对涉及场景文本和OCR载荷的VLM部署有安全参考价值。
-
-**为什么值得关注**
-
-> 涉及场景文本、排版提示和类OCR载荷作为多模态越狱的指令源，与OCR文档解析中的文本内容安全性和多模态理解相关。
-
-**原始摘要**
-
-Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation
-metrics. Multimodal large language models (MLLMs) inherit language-model safety mechanisms, but
-visual inputs introduce an additional failure mode: images can carry unsafe instructions through
-scene text, typographic prompts, or OCR-like payloads. In ordinary VLM tasks, visual content may
-serve as context for recognition, description, or question answering; in multimodal jailbreaks, the
-visual content can shift into an instruction source that the model executes. Existing defenses
-mitigate multimodal jailbreaks through input transformation, safety prompting, safety tuning, or
-inference-time intervention, while the role of multimodal content -- whether it should be
-interpreted as evidence or followed as an instruction -- remains underexplored as an internal
-control signal. We refer to this read-to-execute shift as authority transfer. Motivated by this
-shift, we propose Multimodal Authority Routing (MAR), an internal inference-time defense that
-requires no model-parameter updates. MAR uses offline-calibrated directions and thresholds to
-compute hidden-state routing scores for each input, then applies targeted K/V intervention to visual
-and text tokens only on non-benign routes. Compared with the undefended Qwen3-VL-8B model, MAR
-reduces attack success rate from 18.1% to 5.9% on JailbreakV-20K, from 5.3% to 3.0% on MM-
-SafetyBench, and from 41.4% to 8.2% on FigStep. Overall, MAR reduces ASR across three multimodal
-safety benchmarks on three different backbones while preserving utility on two standard multimodal
-benchmarks. Our code is available at https://github.com/haoqianwh/MAR.
 
 ---
