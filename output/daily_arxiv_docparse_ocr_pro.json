@@ -1,57 +1,53 @@
 {
   "meta": {
-    "report_date": "2026-12-18",
-    "generated_at_utc": "2026-12-18 06:32:06",
+    "report_date": "2026-12-19",
+    "generated_at_utc": "2026-12-19 06:08:57",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 7
+    "count": 4
   },
   "synthesis": {
-    "executive_summary": "今日论文集中，零样本与无监督方法在OCR域适应、文档质量评估中展现潜力，多模态记忆与可解释性研究为文档理解系统提供新视角，中文语义排版与AI生成文档检测拓展了OCR的应用边界。工程上，多种方法无需标注即可部署，但需关注泛化性与效率。",
-    "trend_summary": "文档解析研究正从依赖标注数据转向利用预训练模型内部信号与半监督学习，强调低资源适应与可解释性；同时，多模态融合与生成内容检测成为新兴热点，反映文档理解系统向更鲁棒、可信方向发展。",
+    "executive_summary": "今日论文围绕OCR与文档解析的实际落地问题，覆盖多语种无标签域自适应、文档模型可解释性配置、多模态记忆中的OCR贡献量化以及高利害AI生成文本图像检测基准。共性在于利用预训练模型、伪标签、多模态互补和可解释性诊断来降低标注成本并提升系统鲁棒性；工程上可直接借鉴伪标签迭代、OCR表示用于解释和记忆压缩、以及用OCR辅助构建检测基准等做法。",
+    "trend_summary": "研究重心正从单一识别精度转向低标注成本下的域适应、模型行为可解释性、多模态信息融合效率以及面向高利害场景的鲁棒评测。伪标签与半监督训练继续在低资源语种上延伸，OCR作为结构化证据在解释、记忆和生成内容检测中扮演更核心角色，同时评测基准更强调场景覆盖与扰动鲁棒性。",
     "common_innovations": [
-      "利用预训练模型内部状态（如置信度、注意力）实现零样本或弱监督适应，减少对标注数据的依赖。",
-      "采用迭代半监督或自训练框架，结合伪标签筛选与一致性正则化提升跨域泛化能力。",
-      "将OCR文本作为结构化表示融入可解释性分析、信息抽取和多模态记忆，增强语义利用。",
-      "关注文档退化与生成内容检测，推动鲁棒性评估与基准构建。"
+      "利用预训练OCR模型生成伪标签并进行置信度筛选，实现无人工标注的跨域自适应训练。",
+      "将OCR输出的区域或文本作为中间表示，用于提升文档分类可解释性的稳定性。",
+      "量化屏幕、OCR、可访问性树等模态的互补贡献，并设计命题合并策略以压缩持续增长的记忆。",
+      "采用OCR辅助筛选结合人工复核构建大规模高利害文本图像检测基准，并标注提示文本与渲染文本差异。",
+      "在受控实验和基准评测中系统考察分割表示、扰动预算、生成模型版本等变量对模型可靠性的影响。"
     ],
     "future_directions": [
-      "研究跨语系OCR域适应的伪标签质量评估与自适应阈值方法，结合不确定性估计提升历史文档识别鲁棒性。",
-      "开发基于VLM内部信号的可读性评估与转录错误检测联合模型，并在多语言、多版式文档上验证信号普适性。",
-      "探索将token级信息抽取与OCR行/版面结构联合建模，解决跨行跨度定位与动态模式扩展问题。",
-      "设计文档图像分类的混合可解释性表示（视觉+文本），分离降维与语义贡献，并发展自适应LIME配置。",
-      "构建多语言文本丰富图像检测基准，研究利用OCR文本一致性特征的专用检测器及对抗鲁棒性。",
-      "研究桌面代理中自适应模态选择与记忆合并算法，平衡记忆完整性与计算开销，并评估端到端任务效用。"
+      "研究基于伪标签不确定性和字形一致性的噪声鲁棒损失，抑制印度语系退化文档迭代自训练中的错误累积。",
+      "设计控制表示维度的对照实验，将OCR语义结构优势与低维效应解耦，并评估OCR噪声对LIME解释稳定性的影响。",
+      "开发融合OCR置信度的模态选择与记忆去重机制，在桌面代理长时程运行中控制存储增长和信息漂移。",
+      "扩展HiTRI基准至跨语种、跨版式和低质量扫描场景，并建立随生成模型版本持续更新的防过拟合评测协议。",
+      "将OCR稳定性指标纳入文档分类模型训练与模型选择流程，形成可操作的审计准则。",
+      "探索多语种共享表示与语种自适应路由，在零标注条件下改善低资源印度语种的印刷OCR泛化边界。"
     ],
     "engineering_takeaways": [
-      "无标签域适应框架可低成本部署于历史档案数字化，但需验证源域与目标域差异对伪标签质量的影响。",
-      "零样本文档质量评估可直接集成OCR流水线，自动筛选低质量图像，无需训练或标注。",
-      "文档图像分类可解释性实践中，优先采用粗网格或OCR区域表示以提高LIME稳定性，但需注意其降维效应。",
-      "动态模式信息抽取可选用UniDecision统一决策头配合SDPT后训练，提升Macro-F1，并支持重叠跨度标注。",
-      "中文语义排版生成可编辑SVG时，结构保持正则化与路径选择性蒸馏能提升OCR可识别性，但计算成本较高。",
-      "AI生成文本图像检测在高风险场景需领域内训练数据，通用检测器迁移差距大，建议构建OCR辅助的筛选流程。"
+      "在历史档案和多语种印刷文档数字化中，可先部署置信度筛选的迭代伪标签流程，以较低标注成本获得域适应收益。",
+      "为文档图像分类器选择LIME解释配置时，优先考虑OCR派生的低维表示和较小的扰动预算，以提升解释稳定性并降低审计风险。",
+      "桌面代理的记忆系统可优先采用可访问性树与交互元数据组合，在算力受限下平衡记忆质量与计算效率，并对OCR失败做置信度感知回退。",
+      "高利害文档真实性检测应使用HiTRI类基准进行训练和选型，并针对压缩、缩放、模糊等实际扰动做鲁棒性验证。",
+      "在伪标签迭代中需监控置信度阈值与轮次对计算开销和错误累积的影响，设定可复现的早停与人工抽检策略。"
     ],
     "watchlist": [
       {
         "title": "Label-Free Adaptation of Indic Printed OCR",
-        "watch_reason": "无需标注的域适应框架对低资源语言历史文档数字化有直接工程价值，代码模型将公开，可复现性高。"
-      },
-      {
-        "title": "Zero-Shot Document Image Quality Assessment from a Vision-Language Model's Internal States",
-        "watch_reason": "利用VLM内部信号实现零样本质量评估，方法新颖且性能接近前沿模型，有望成为OCR流水线质量过滤组件。"
-      },
-      {
-        "title": "LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models",
-        "watch_reason": "统一序列级与token级信息抽取，SDPT后训练提升Macro-F1，适合集成到结构化抽取系统，需关注效率与扩展性。"
+        "watch_reason": "零标注域自适应与伪标签筛选管线对低资源多语种历史文档数字化有直接落地价值，需关注其量化提升与退化图像上的偏差控制。"
       },
       {
         "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
-        "watch_reason": "为文档分类模型可解释性提供配置指南，OCR区域表示稳定性优势值得工程借鉴，但需注意其语义贡献分离问题。"
+        "watch_reason": "揭示了OCR表示在解释稳定性上的优势部分源于低维效应，对文档模型审计配置有指导意义，但需验证跨数据集与OCR噪声条件下的泛化性。"
+      },
+      {
+        "title": "Quantifying Modality Contribution in Continuous User Memory",
+        "watch_reason": "为桌面代理的OCR模态选型和记忆压缩提供量化依据，后续需关注真实长时程轨迹上合并策略对检索准确率与存储增长的影响。"
       },
       {
         "title": "A Benchmark for Detecting AI-Generated Text-Rich Images in High-Stakes Applications",
-        "watch_reason": "首个大规模文本丰富图像检测基准，揭示迁移差距，对防伪与内容审核系统有参考价值，多语言扩展值得期待。"
+        "watch_reason": "HiTRI规模大、场景覆盖广，可作为凭证合同真实性检测的评测基准，但需跟踪生成模型演进导致的时效性下降和跨语种低质OCR表现。"
       }
     ]
   },
@@ -77,27 +73,30 @@
       "score": 20,
       "topic_tags": [
         "OCR",
-        "域适应",
+        "印度语系文字",
+        "无标签域自适应",
         "半监督学习",
-        "印度语系",
         "伪标签",
-        "历史文档"
+        "历史文档数字化"
       ],
-      "zh_summary": "该论文提出了一种针对印度语系印刷OCR的无标签域适应框架，无需人工标注即可适应未见字体、退化印刷质量和复杂背景的文档。方法采用迭代半监督训练流程，从预训练OCR模型开始，利用大规模无标注词图像语料生成高置信度伪标签进行细化，并通过基于置信度的选择机制过滤噪声预测。实验表明，该方法在退化、历史性文档上表现优异，支持多语言印度语系，适用于资源受限环境下的大规模数字化项目。代码和模型将公开。",
-      "novelty": "提出了一种完全无需标注的印度语系印刷OCR域适应框架，通过迭代半监督训练和置信度筛选伪标签实现跨域适应，特别针对历史文档和复杂退化条件。",
+      "zh_summary": "针对印度语系印刷体OCR在未见字体、退化印刷质量与复杂背景域中性能显著下降的问题，提出无需人工标注的无标签域自适应框架。该方法从预训练OCR模型出发，利用大规模无标注词图像语料生成高置信度伪标签，并通过基于置信度的筛选机制过滤噪声预测，进行迭代式半监督训练。在含多样印刷字体和多印度语种的历史退化文档上取得更优性能，适用于多语言、资源受限场景的大规模数字化项目。",
+      "novelty": "将迭代式半监督自训练与置信度筛选结合，用于印度语系印刷OCR的零标注跨域适应，面向历史档案退化文档。",
       "innovation_points": [
-        "设计迭代半监督训练范式，从预训练模型逐步细化，无需人工标注",
-        "引入基于置信度的伪标签选择机制，有效过滤噪声预测",
-        "针对多语言印度语系印刷文档的退化、历史字体和复杂背景进行域适应"
+        "提出零人工标注的印度语系印刷OCR域自适应框架",
+        "采用迭代式半监督训练管线，从预训练模型逐步细化",
+        "设计基于置信度的伪标签筛选机制以抑制噪声预测",
+        "面向多样字体、多种印度语种和退化历史文档的适配设定",
+        "强调大规模无标注词图像语料的可扩展利用"
       ],
-      "limitations": "['依赖初始预训练模型的质量，若源域与目标域差异过大可能影响伪标签质量', '未明确说明置信度阈值的选择策略及对训练稳定性的影响', '实验主要针对印度语系，跨语系泛化能力未验证']",
+      "limitations": "['摘要未给出具体数据集、基线对比与量化提升幅度', '伪标签置信度筛选可能在严重退化图像上仍引入系统性偏差', '未说明对低资源语种与未见字体的泛化边界', '迭代训练的计算开销与收敛性未量化']",
       "improvement_directions": [
-        "探索更鲁棒的伪标签筛选策略，如结合不确定性估计或一致性正则化",
-        "研究自适应置信度阈值调整方法，以适应不同退化程度和语言",
-        "将该框架扩展至其他低资源语系或手写体OCR场景"
+        "研究更细粒度的伪标签不确定性估计与噪声鲁棒损失，减少退化图像上的错误累积",
+        "引入字符级或字形级一致性约束，提升未见字体下的识别稳定性",
+        "探索多语种共享表示与语种自适应路由，改善低资源印度语种表现",
+        "系统分析迭代轮次、筛选阈值与计算成本的权衡，给出可复现配置"
       ],
-      "engineering_value": "为多语言历史档案的大规模数字化提供了一种低成本、可扩展的OCR适应方案，减少人工标注需求，适合资源受限环境部署。",
-      "why_relevant": "直接涉及印刷OCR的域适应和无监督学习，与OCR研究中的低资源场景和模型鲁棒性主题高度相关。"
+      "engineering_value": "可直接用于历史档案与低资源多语种印刷文档的大规模数字化流程，降低逐域标注成本，具备较强落地价值。",
+      "why_relevant": "该工作直接针对印刷OCR的域自适应与伪标签训练范式，与OCR鲁棒性及无标注数据利用高度相关。"
     },
     {
       "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
@@ -121,72 +120,31 @@
       "arxiv_id": "2612.28747v1",
       "score": 13,
       "topic_tags": [
-        "LIME",
-        "可解释性",
         "文档图像分类",
+        "可解释性",
+        "LIME",
         "OCR表示",
-        "事后解释",
-        "可靠性"
+        "RVL-CDIP",
+        "评估方法"
       ],
-      "zh_summary": "该论文对LIME在行政文档图像分类中的可靠性进行了初步研究，使用RVL-CDIP数据集和ResNet-50分类器，系统考察了分割方式、掩码基线、距离函数、核宽度、模型输出和扰动预算对解释一致性和局部保真度的影响。研究发现分割显著影响稳定性，粗网格和基于OCR的表示能以更少扰动获得稳定解释，且OCR区域与文档文本对齐，但其优势部分源于较低维度而非语义结构。",
-      "novelty": "首次联合考察LIME在文档图像分类中的多个设计选择对解释可靠性的影响，并比较了不同分割表示（超像素、粗网格、OCR区域）的效果。",
+      "zh_summary": "对RVL-CDIP行政文档图像分类中的LIME解释开展受控实证研究，使用ResNet-50分类器，联合考察分割方式、掩码基线、距离函数、核宽度、模型输出与扰动预算等设计选择，并从一致性、正确性与局部保真度评估解释质量。结果显示分割方式通过定义可解释表示及其维度强烈影响稳定性，扰动预算控制代理估计的变异性；粗网格与基于OCR的表示在更少扰动下即可获得稳定解释，且OCR区域与文档文本对齐，但其优势部分源于维度更低而非仅语义结构。",
+      "novelty": "系统联合考察LIME在文档图像上的多个配置维度，并量化分割表示维度对解释稳定性的影响。",
       "innovation_points": [
-        "系统性地评估LIME在文档图像分类中的多项超参数和表示选择",
-        "提出使用OCR衍生区域作为可解释表示，并分析其稳定性优势",
-        "通过一致性、正确性和局部保真度多维度评估解释质量"
+        "面向文档图像分类的LIME多因素受控实验设计",
+        "联合考察分割、掩码基线、距离函数、核宽度、输出与扰动预算",
+        "以一致性、正确性和局部保真度构建多维评估口径",
+        "比较粗网格、超像素、混合与OCR派生表示的解释稳定性",
+        "指出OCR表示的优势部分来自低维表示而非纯语义结构"
       ],
-      "limitations": "['仅针对RVL-CDIP和ResNet-50进行研究，泛化性有限', '未提出改进LIME本身的新方法，主要是经验性分析', 'OCR表示的优势部分归因于维度降低，语义贡献需进一步分离']",
+      "limitations": "['仅为初步研究，局限于RVL-CDIP单一数据集与ResNet-50单一分类器', '未覆盖其他后解释方法或端到端可解释模型对比', '结论是否可迁移到其他文档类型与OCR噪声条件尚不明确', 'OCR表示的低维效应与语义效应未被进一步解耦']",
       "improvement_directions": [
-        "开发针对文档图像的自适应LIME配置方法，自动选择分割和扰动预算",
-        "研究结合文本语义和视觉结构的混合解释表示，超越单纯降维带来的稳定性",
-        "将分析扩展到更多文档分类模型和数据集，验证结论的普适性"
+        "在更多文档数据集与多种分类器上验证分割与扰动预算的交互规律",
+        "设计控制表示维度的对照实验，解耦OCR语义结构与低维效应",
+        "研究OCR噪声、识别错误对解释稳定性的影响",
+        "将解释稳定性纳入文档模型训练或模型选择流程的可操作准则"
       ],
-      "engineering_value": "为文档图像分类模型的可解释性工程实践提供了配置指南，帮助选择更稳定和忠实的LIME参数，提升模型审计和调试效率。",
-      "why_relevant": "涉及OCR衍生表示在可解释AI中的应用，与文档图像理解和OCR下游任务的可解释性相关。"
-    },
-    {
-      "title": "Zero-Shot Document Image Quality Assessment from a Vision-Language Model's Internal States",
-      "summary": "Document Image Quality Assessment (DIQA) estimates how readable a captured document page is. Existing methods score the image itself, with handcrafted features from the pixels, a quality regressor trained on labels, or a vision-language model (VLM) prompted to rate the image. Instead of scoring the image, we ask the model to read the page and judge the reliability of that transcription from the model's own internal signals as it generates it. We hypothesize that a VLM asked simply to transcribe a page already encodes how readable that page is. One normal transcription pass yields per-token output confidence, image attention, and layer-wise signals, each reduced to one score per image, with no quality head trained, no labels at inference, and no rating prompted. We evaluate on SmartDocQA, choosing every configuration on a small labeled development split and building the readability label from three current open-weight readers. Pooling all test images, the model's output confidence over its first 128 generated tokens reaches a Spearman correlation of 0.77, above the same model's prompted quality rating (0.45) and close to a frontier model's rating (0.73). An equal-weight average of four internal signals reaches 0.86. Across six open models, output confidence is the most stable signal (0.65 to 0.81). We also find that the OCR-accuracy label shipped with the benchmark was produced by OCR engines run when it was released in 2015, and every zero-shot method, ours and prompted ratings alike, scores low against it (SRCC 0.23 to 0.46). Current readers recover more than half of the text on pages the shipped label scores zero, so we re-ground the label on current readers.",
-      "link": "https://arxiv.org/abs/2612.27669v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.27669v1",
-      "authors": [
-        "Gwang Gook Lee",
-        "Jay Mohta",
-        "Kenan Emir Ak",
-        "Yan Xu",
-        "Dimitrios Dimitriadis"
-      ],
-      "published": "2026-12-17T00:10:25Z",
-      "updated": "2026-12-17T00:10:25Z",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.27669v1",
-      "score": 13,
-      "topic_tags": [
-        "文档图像质量评估",
-        "视觉语言模型",
-        "零样本",
-        "内部状态",
-        "OCR置信度",
-        "SmartDocQA"
-      ],
-      "zh_summary": "该论文提出了一种零样本文档图像质量评估方法，利用视觉语言模型（VLM）在转录页面时的内部信号（如输出置信度、图像注意力和层级信号）来评估可读性，无需训练质量头或提示评分。在SmartDocQA上，输出置信度的Spearman相关系数达到0.77，四种内部信号等权平均达到0.86，优于同一模型的提示评分（0.45），接近前沿模型评分（0.73）。研究还发现基准自带的OCR准确率标签已过时，所有零样本方法与其相关性较低。",
-      "novelty": "首次利用VLM转录过程中的内部状态（输出置信度、注意力等）进行零样本文档图像质量评估，而非直接评分图像或依赖标注数据。",
-      "innovation_points": [
-        "提出从VLM转录生成的内部信号中提取质量评估指标，无需额外训练或提示",
-        "设计多信号融合策略（输出置信度、图像注意力、层级信号）提升评估性能",
-        "揭示基准标签过时问题，并基于现代开放权重阅读器构建新可读性标签"
-      ],
-      "limitations": "['依赖VLM的内部信号可获取性，不同模型架构的信号可用性和一致性需进一步验证', '评估仅基于SmartDocQA，跨数据集泛化能力未充分测试', '内部信号与人类可读性感知的对齐程度未直接验证']",
-      "improvement_directions": [
-        "探索更高效的多信号融合方法，如学习加权或轻量级校准，减少对开发集的依赖",
-        "将方法扩展到更多VLM架构和文档类型，验证信号普适性",
-        "结合OCR错误检测任务，研究内部信号对转录错误的预测能力"
-      ],
-      "engineering_value": "提供了一种无需训练和标注的文档质量评估方案，可集成到OCR流水线中自动筛选低质量图像，提升大规模文档处理效率。",
-      "why_relevant": "直接关联OCR转录过程中的置信度信号和文档图像质量评估，对OCR系统质量监控有实用价值。"
+      "engineering_value": "为文档图像分类器的可解释性配置提供实践指导，可降低审计场景中解释不稳定的风险。",
+      "why_relevant": "该研究涉及OCR派生表示在文档理解与解释中的作用，与OCR下游应用及可解释性评估相关。"
     },
     {
       "title": "Quantifying Modality Contribution in Continuous User Memory",
@@ -214,65 +172,28 @@
         "多模态记忆",
         "OCR文本",
         "桌面代理",
-        "模态贡献",
-        "记忆合并",
-        "个性化"
+        "记忆巩固",
+        "模态融合",
+        "效率权衡"
       ],
-      "zh_summary": "该论文量化了不同模态对持续用户记忆表示的贡献，并提出了将互补模态信息整合为紧凑高效组合的方法。评估了屏幕像素、OCR文本、无障碍树和交互元数据四种桌面模态及其组合，并比较了四种命题合并策略以减少冗余、融入时间信息并控制记忆增长。结果显示屏幕和OCR是准确且稳定的单模态，所有两两组合均有增益，而无障碍树与交互元数据组合在性能和计算效率间取得最佳平衡。",
-      "novelty": "系统量化了多模态桌面活动痕迹对用户记忆的贡献，并比较了模态组合与记忆合并策略，为个性化桌面代理的记忆设计提供实证依据。",
+      "zh_summary": "研究个性化桌面代理如何将连续多模态用户活动轨迹转化为紧凑且可检索的持久记忆，量化屏幕像素、OCR文本、可访问性树与交互元数据四种模态的贡献及其互补性，并比较四种命题合并策略以降低冗余、融入时间信息并控制记忆增长。结果表明屏幕与OCR是单模态中准确且稳定的来源，所有成对组合可进一步提升；可访问性树与交互元数据组合在性能与计算效率间取得最佳权衡。",
+      "novelty": "以量化方式比较桌面多模态观察对持久记忆的贡献，并提出模态组合与命题合并的记忆巩固方案。",
       "innovation_points": [
-        "首次量化比较屏幕像素、OCR文本、无障碍树和交互元数据对用户记忆的贡献",
-        "提出并比较四种命题合并策略，区分冗余、更新和周期性信息",
-        "揭示模态组合在性能与计算效率间的权衡关系"
+        "面向持续用户记忆的四种桌面模态贡献量化评估",
+        "系统性比较单模态与成对组合的性能与效率权衡",
+        "提出四种命题合并策略，区分冗余、更新与周期性信息",
+        "将时间信息纳入记忆巩固以控制增长",
+        "联合考量模态选择与记忆巩固对记忆质量的影响"
       ],
-      "limitations": "['实验限于桌面环境，未涵盖移动端或其他交互场景', '记忆合并策略的长期效果和可扩展性未充分验证', '用户记忆的评估指标可能未完全反映实际检索效用']",
+      "limitations": "['摘要未给出具体数据集规模与评测指标细节', '命题合并策略对长时程记忆漂移的影响未充分刻画', 'OCR模态在屏幕内容复杂或识别失败时的稳健性未展开', '个性化隐私与用户适应性问题未讨论']",
       "improvement_directions": [
-        "研究自适应模态选择策略，根据任务动态组合模态",
-        "改进记忆合并算法以更好处理时序更新和周期性模式",
-        "评估方法在真实个性化助理任务中的端到端效果"
+        "引入OCR置信度与识别失败感知的模态融合，提升记忆抽取稳健性",
+        "研究面向长期更新的记忆去重与版本化机制，抑制信息漂移",
+        "设计按任务与计算预算自适应的模态选择策略",
+        "在真实桌面轨迹上评估不同合并策略对检索准确率与存储增长的影响"
       ],
-      "engineering_value": "为个性化桌面代理的记忆系统设计提供模态选择和合并策略的指导，有助于平衡记忆的完整性与计算开销。",
-      "why_relevant": "涉及OCR文本作为多模态记忆输入之一，与OCR在用户活动理解和信息提取中的应用相关。"
-    },
-    {
-      "title": "GlyphTune: Controlling Stroke Deformation for Chinese Semantic Typography",
-      "summary": "Scene-level Chinese semantic typography requires strokes to depict objects while retaining the structural cues for character recognition. We present GlyphTune, a vector optimization framework that couples reference-based geometric regularization with diffusion-based semantic guidance on shared editable Bezier paths. Structure-Preserving Deformation Regularization (SPDR) combines point-, skeleton-, and region-level geometric regularization to regulate control-point placement, stroke-core coverage, and regional foreground occupancy, respectively. Path-Selective Score Distillation (PSSD) uses supplied role--stroke associations to select and independently render path subsets for role-conditioned masked distillation, restricting each local branch's direct gradients to its selected paths. Joint optimization with scene-level diffusion guidance produces editable SVG components. Ablations support complementary roles for core coverage and occupancy control and show an incremental role-level alignment gain from PSSD. GlyphTune achieves the highest mean scene- and role-level image--text alignment scores among the evaluated methods and improves OCR accuracy over ScDiff by 7.40 percentage points. The code of GlyphTune is available at the following address: https://github.com/JingVIPLab/GlyphTune.",
-      "link": "https://arxiv.org/abs/2612.26518v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.26518v1",
-      "authors": [
-        "Kunchong Shi",
-        "Jing Zhang"
-      ],
-      "published": "2026-12-16T12:58:13Z",
-      "updated": "2026-12-16T12:58:13Z",
-      "categories": [
-        "cs.CV"
-      ],
-      "arxiv_id": "2612.26518v1",
-      "score": 12,
-      "topic_tags": [
-        "语义排版",
-        "中文",
-        "矢量优化",
-        "OCR准确率",
-        "扩散模型",
-        "笔画变形"
-      ],
-      "zh_summary": "该论文提出GlyphTune，一种用于中文语义排版的矢量优化框架，通过共享可编辑贝塞尔路径将参考几何正则化与扩散语义引导相结合。结构保持变形正则化（SPDR）在点、骨架和区域层面调节控制点、笔画核心覆盖和前景占用；路径选择性分数蒸馏（PSSD）利用角色-笔画关联选择路径子集进行角色条件掩码蒸馏。联合优化生成可编辑SVG组件，在场景和角色级图文对齐得分上达到最优，OCR准确率较ScDiff提升7.40个百分点。",
-      "novelty": "提出了一种耦合几何正则化与扩散语义引导的矢量优化框架，在保持汉字结构可识别性的同时实现语义排版变形。",
-      "innovation_points": [
-        "设计结构保持变形正则化（SPDR），结合点、骨架和区域级几何约束",
-        "提出路径选择性分数蒸馏（PSSD），利用角色-笔画关联进行条件化掩码蒸馏",
-        "联合优化生成可编辑SVG组件，兼顾语义表达和OCR可识别性"
-      ],
-      "limitations": "['依赖角色-笔画关联的输入，关联质量影响蒸馏效果', '主要针对中文场景，其他文字系统的泛化性未验证', '优化过程计算成本较高，实时性未讨论']",
-      "improvement_directions": [
-        "自动化角色-笔画关联的生成，减少人工依赖",
-        "探索更轻量的优化策略以降低计算开销",
-        "将框架扩展到其他复杂文字系统或混合文字场景"
-      ],
-      "engineering_value": "为中文语义排版和艺术字生成提供了可编辑矢量输出方案，提升OCR可识别性，可应用于广告设计、教育材料等场景。",
-      "why_relevant": "涉及OCR准确率作为评估指标，并关注文字结构保持，与OCR在艺术字体和排版场景中的鲁棒性相关。"
+      "engineering_value": "为桌面代理的个性化记忆系统提供模态选型与记忆压缩依据，有助于在算力受限下构建可扩展记忆。",
+      "why_relevant": "OCR文本作为核心观察模态被量化评估，与OCR在多模态记忆与代理系统中的应用直接相关。"
     },
     {
       "title": "A Benchmark for Detecting AI-Generated Text-Rich Images in High-Stakes Applications",
@@ -302,85 +223,29 @@
       "topic_tags": [
         "AI生成图像检测",
         "文本丰富图像",
-        "基准",
-        "OCR辅助",
-        "高风险应用",
+        "OCR辅助标注",
+        "基准数据集",
+        "高利害场景",
         "鲁棒性"
       ],
-      "zh_summary": "该论文介绍了HiTRI基准，用于检测高风险应用中的AI生成文本丰富图像，包含38.8万+图像（28万+生成图像和10.8万+真实图像），覆盖六类应用场景和14个生成模型。结合OCR辅助筛选和人工审核，标注提示文本与渲染文本的差异，并划分训练和评估集。实验显示，通用数据集训练的检测器在HiTRI上平均准确率最高62.9%，而HiTRI训练的八种方法可达94.4%以上，且对压缩、缩放和模糊的鲁棒性因方法而异。",
-      "novelty": "构建了首个大规模高风险文本丰富图像检测基准，覆盖多样生成模型和应用场景，并揭示通用检测器在此类场景下的显著迁移差距。",
+      "zh_summary": "针对高利害场景中AI生成文本丰富图像（合同、交易记录、凭证等）检测覆盖不足的问题，提出HiTRI大规模基准，含38.8万以上图像（28万以上生成图像、10.8万以上真实图像），覆盖六类应用场景，生成子集横跨14个模型及版本。采用OCR辅助筛选与人工复核，标注提示文本与渲染文本差异，并划分检测器训练与评测集。实验显示通用数据集训练的检测器在HiTRI上平均准确率最高仅62.9%，而在HiTRI上训练后八种方法可达94.4%以上，并对压缩、缩放与模糊呈现方法依赖的敏感性。",
+      "novelty": "构建面向高利害文本丰富图像的大规模检测基准，并提供OCR辅助筛选与文本差异标注。",
       "innovation_points": [
-        "构建HiTRI基准，包含38.8万+图像，覆盖六类高风险场景和14个生成模型",
-        "采用OCR辅助筛选和人工审核，标注提示与渲染文本差异",
-        "揭示目标域训练对检测器性能的大幅提升，并提供鲁棒性评估"
+        "提出HiTRI大规模高利害文本丰富图像基准，规模达38.8万以上",
+        "覆盖六类高风险应用场景与14个生成模型及版本",
+        "采用OCR辅助筛查结合人工复核的构建流程",
+        "标注提示文本与渲染文本之间的差异",
+        "设置明确的检测器训练与评测划分并开展九种检测器系统评测"
       ],
-      "limitations": "['基准主要针对英文或特定语言文本丰富图像，多语言覆盖有限', '检测器实验集中于现有方法，未提出新的检测算法', '真实图像来源和生成图像分布可能引入偏差']",
+      "limitations": "['文本差异标注的覆盖范围与一致性未给出量化统计', '生成模型版本持续演进可能导致基准时效性下降', '鲁棒性测试仅涉及压缩、缩放与模糊等有限扰动', '对检测器在跨语种与低质OCR条件下的表现讨论有限']",
       "improvement_directions": [
-        "扩展基准至多语言和更多文档类型，如手写体和复杂版式",
-        "开发针对文本丰富图像的专用检测方法，利用OCR和文本一致性特征",
-        "研究检测器在对抗性攻击和未知生成模型下的鲁棒性"
+        "引入更系统的OCR文本一致性度量与细粒度差异标注协议",
+        "扩展跨语种、跨版式与低质量扫描条件下的评测子集",
+        "研究对生成模型新版本的持续更新与防过拟合评测设计",
+        "结合OCR文本证据设计检测器，提升对文本渲染异常的判别能力"
       ],
-      "engineering_value": "为高风险场景（如合同、证件）中的AI生成图像检测提供评估基准和训练数据，有助于开发更可靠的防伪和内容审核系统。",
-      "why_relevant": "涉及OCR辅助筛选和文本丰富图像检测，与OCR在文档真实性和生成内容识别中的应用相关。"
-    },
-    {
-      "title": "LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models",
-      "summary": "Direct decision models based on candidate matching operate over explicit answer options in the input. Information extraction under dynamic schemas poses a different problem: the model must determine whether the source text contains a match for a given target, and how many matching spans exist and where they occur. We introduce LingDT-Decision-Extract, which extends candidate matching to token-level membership prediction. We develop competitive and non-competitive decision heads: the former assigns each token to at most one target, while the latter accommodates overlapping spans across targets. Both recover source spans in a single backbone forward pass. We investigate whether sequence-level judgment and token-level localization benefit from jointly learning a decision-layer matching function. Under non-competitive inside-outside (IO) labeling, we compare UniDecision, which unifies query and key projections across granularities, with SepDecision, which uses task-specific decision heads. With extraction-only supervised fine-tuning, SepDecision attains higher extraction Macro-F1 on three of four backbones; sequence-level supervision reverses the ranking on all three. Averaged across the four backbones, UniDecision moves from a 1.88-point deficit to a 3.27-point advantage. We further propose Structured Decision Post-Training (SDPT), which first optimizes complete extraction predictions via reward-guided learning and then refines local membership decisions using a teacher's label distributions. Relative to joint supervised fine-tuning, SDPT improves extraction Macro-F1 and Micro-F1 by averages of 3.24 and 3.01 points across eight configurations of the 4B and Tiny backbones. Although both stages train exclusively on extraction data and select models by extraction performance, mean single-choice accuracy improves in all eight configurations, with an average gain of 0.57 points.",
-      "link": "https://arxiv.org/abs/2612.26357v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.26357v1",
-      "authors": [
-        "Wenzhe Gu",
-        "Jiawei Liu",
-        "Shaokang Dong",
-        "Jingze Song",
-        "Longfei Liao",
-        "Hongwei Yuan",
-        "Shangge Liu",
-        "Yukun Chen",
-        "Minjin Xie",
-        "Ziting Li",
-        "Minghang Deng",
-        "Xiyang Du",
-        "Xianhui Lin",
-        "Qian Feng",
-        "Borui Kang",
-        "Weihong Lin",
-        "Peng Zhang"
-      ],
-      "published": "2026-12-16T10:58:40Z",
-      "updated": "2026-12-16T10:58:40Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.26357v1",
-      "score": 6,
-      "topic_tags": [
-        "信息抽取",
-        "token级定位",
-        "多粒度学习",
-        "动态模式",
-        "决策模型",
-        "后训练",
-        "OCR后处理"
-      ],
-      "zh_summary": "该论文提出 LingDT-Decision-Extract，将基于候选匹配的直接决策模型扩展到 token 级成员预测，以处理动态模式下的信息抽取任务。模型通过竞争性和非竞争性决策头，在单次骨干网络前向传播中同时完成序列级判断和 token 级跨度定位。研究比较了统一决策头（UniDecision）与分离决策头（SepDecision）在联合学习序列级判断与 token 级定位时的表现，并提出了结构化决策后训练（SDPT）方法，先通过奖励引导学习优化完整抽取预测，再利用教师的标签分布细化局部成员决策。实验表明，在仅抽取监督微调下 SepDecision 在四个骨干中的三个上取得更高的抽取 Macro-F1，而加入序列级监督后排名反转，UniDecision 平均反超 3.27 分；SDPT 相比联合监督微调进一步提升了抽取 Macro-F1。",
-      "novelty": "将直接决策模型从候选匹配范式推进到 token 级成员预测，统一了序列级判断与 token 级跨度定位，并提出了结构化决策后训练范式。",
-      "innovation_points": [
-        "提出竞争性与非竞争性决策头，支持单目标唯一归属与跨目标重叠跨度两种标注场景。",
-        "设计 UniDecision 与 SepDecision 两种决策层结构，系统比较统一投影与任务特定头对多粒度联合学习的影响。",
-        "提出结构化决策后训练（SDPT），结合奖励引导的完整抽取优化与教师标签分布蒸馏。",
-        "在单次骨干前向传播中实现序列级存在性判断与 token 级位置定位。"
-      ],
-      "limitations": "['实验仅覆盖四种骨干模型，未涉及更大规模或更多样化的架构。', '摘要中未报告推理延迟、吞吐量等效率指标，单次前向传播的实际开销不明确。', 'SDPT 依赖教师模型标签分布，增加了训练阶段的复杂度与对教师质量的依赖。', '未说明在低资源或跨领域动态模式下的泛化表现。']",
-      "improvement_directions": [
-        "在更多骨干架构与更大规模模型上验证 UniDecision 与 SepDecision 的排名反转现象是否稳定。",
-        "探索无教师或自蒸馏版本的结构化后训练，降低对额外教师模型的依赖。",
-        "将 token 级成员预测与 OCR 文本行/版面结构结合，研究多行、跨行跨度的定位与后处理。",
-        "补充推理效率与延迟评测，评估单次前向传播在端到端文档解析流水线中的实际收益。",
-        "研究动态模式数量增长时决策头的扩展性与重叠跨度冲突的消解策略。"
-      ],
-      "engineering_value": "为动态模式信息抽取提供了一套可落地的统一决策框架，支持重叠跨度与单目标归属两种业务标注需求，SDPT 后训练流程可直接用于提升抽取模型的 Macro-F1，适合集成到文档解析与结构化抽取系统中。",
-      "why_relevant": "该工作涉及 token 级跨度定位与序列级判断的联合学习，与 OCR 后处理中的关键信息抽取、动态字段匹配和跨度定位任务直接相关，其决策头设计与后训练方法可为 OCR 下游结构化解析提供参考。"
+      "engineering_value": "可用于凭证、合同与交易记录等高利害文档的图像真实性检测模型训练与选型，支撑风控与内容审核。",
+      "why_relevant": "基准构建与评测依赖OCR辅助筛选及文本差异标注，与OCR在文档真实性检测中的应用相关。"
     }
   ]
 }
