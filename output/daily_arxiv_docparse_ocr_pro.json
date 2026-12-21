@@ -1,27 +1,18 @@
 {
   "meta": {
-    "report_date": "2026-12-20",
-    "generated_at_utc": "2026-12-20 06:14:35",
+    "report_date": "2026-12-21",
+    "generated_at_utc": "2026-12-21 07:13:15",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
     "count": 0
   },
   "synthesis": {
-    "executive_summary": "今日无新增 OCR / 文档解析相关论文情报，无法形成基于新证据的技术趋势判断；建议沿用上一期跟踪结论，并将本日作为信息空档记录，不引入推测性结论。",
-    "trend_summary": "本期输入论文清单为空，未观察到新的方法、数据集或评测进展，因此暂无趋势可总结；下一期需优先补齐缺失情报后再做趋势归纳。",
-    "common_innovations": [
-      "本期无论文输入，暂无可归纳的共同创新点。"
-    ],
-    "future_directions": [
-      "建立论文情报采集失败的兜底机制，在清单为空时自动追溯上一工作日未覆盖的 arXiv、会议和厂商技术报告来源，避免日报出现信息空档。",
-      "对缺失期设置“待补录”标记，并在下一期日报中对补录论文单独标注来段时间和影响范围，保证趋势判断可追溯。",
-      "围绕 OCR 与文档解析的评测基准维护最小化追踪清单，至少覆盖版面分析、表格结构识别、公式识别和多语言端到端解析四类指标，便于空档期后快速恢复对比。"
-    ],
-    "engineering_takeaways": [
-      "本期无新增论文，工程团队无需据此调整模型选型、训练数据或推理流水线。",
-      "建议将日报生成流程增加输入校验：当论文清单为空时显式输出空档提示，而非让下游误认为“无进展”。"
-    ],
+    "executive_summary": "今日论文清单为空，无法形成基于具体论文的结论；以下为占位性结论，待补充论文后再更新。",
+    "trend_summary": "无可用论文情报，今日不输出趋势判断。",
+    "common_innovations": [],
+    "future_directions": [],
+    "engineering_takeaways": [],
     "watchlist": []
   },
   "papers": []
