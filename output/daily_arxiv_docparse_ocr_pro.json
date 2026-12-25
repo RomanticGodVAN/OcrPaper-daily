@@ -1,59 +1,53 @@
 {
   "meta": {
-    "report_date": "2026-12-24",
-    "generated_at_utc": "2026-12-24 07:23:50",
+    "report_date": "2026-12-25",
+    "generated_at_utc": "2026-12-25 07:39:00",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 8
+    "count": 4
   },
   "synthesis": {
-    "executive_summary": "本期日报围绕OCR与文档解析研究，呈现三大主线：低资源语言与历史文档的专用识别方案（如泰语0.85B模型、日本古籍草书OCR、历史手稿数据集）在特定基准上取得进展，但泛化能力与页面解析质量仍是短板；评测方法学受到重视，OmniParseBench将评分器作为测量仪器进行系统检验，揭示了现有基准排序不一致的严重问题；视觉语言模型部署优化（BatonKV、FormaMem）探索了KV缓存压缩与混合文本-图像记忆的质量-成本权衡，为资源受限场景提供了工程选项。整体来看，领域正从追求单一精度向可信评测、跨域泛化与部署效率并重的方向发展。",
-    "trend_summary": "1. 低资源与历史文档OCR活跃：泰国、日本古籍等场景出现小参数专用模型与带元数据的评测集，强调数据利用（伪标签、跨数据集混合）与误差归因，但端到端精度仍不足以支撑高精度数字化。2. 评测可信度成为焦点：OmniParseBench指出公开基准间排序一致性仅约58%，推动无模型、可蜕变测试的评分范式，评分器本身成为研究对象。3. VLM部署优化持续深入：视觉KV压缩（BatonKV）与混合文本-图像记忆（FormaMem）关注多轮查询与长上下文下的显存/token成本，但token节省与真实延迟的脱钩值得警惕。4. 文档智能向应用集成延伸：HikmaProf等系统将解析与多模态生成串联，但复杂版面解析的鲁棒性缺乏量化验证。",
+    "executive_summary": "今日论文覆盖三类方向：中小规模视觉语言模型在泰语文档/手写OCR上的微调与强化学习、历史手写文本识别的细粒度评估数据集、以及面向多轮查询的视觉KV缓存压缩。最实用的工程信号是：Inthanon OCR以0.85B模型在ThaiOCRBench上取得69.02（领先2B Typhoon OCR约6分），但页面解析和通用基准未明显增益，说明基准对齐训练有效但泛化有限；Augsburger Zechzettel显示域外CER可从0.0669升至0.2711，历史手写仍有显著域偏移；BatonKV在仅保留25%视觉KV组时达到全KV性能的99%以上，为长文档多轮OCR推理的显存与吞吐优化提供可落地路径。",
+    "trend_summary": "第一，OCR专用小模型通过基准风格数据与轻量强化学习提升特定语种表现，但存在基准过拟合与奖励误用风险；第二，评估从聚合CER转向置信度校准与元数据条件化误差分析，强调模型在难读行、非标准语言和人名地名片段上的失败模式；第三，视觉语言模型的服务化推理开始关注KV缓存压缩，静态组选择与离线探针成为降低多轮文档查询成本的手段。",
     "common_innovations": [
-      "针对标注粒度不一致或数据稀缺场景，采用伪标签生成、跨数据集联合训练与数据混合策略提升小参数模型在特定领域的识别能力。",
-      "将评测从单一错误率扩展到分层误差分析、置信度校准与评分器测量学检验，强调评测的可信度与可追溯性。",
-      "在视觉语言模型部署中引入离线静态掩码或混合表示选择，以显存或token预算换取近无损的感知质量。",
-      "低资源OCR研究开始透明报告训练增益与损害因素，并指出基准定向优化导致的过拟合风险。"
+      "以中等规模视觉语言模型结合公开、合成与私有数据微调，面向特定语种OCR任务。",
+      "采用小规模多轮强化学习优化关键信息抽取任务，但奖励设计需防虚假结构化输出。",
+      "构建带手写风格与语言特征标注的细粒度评估数据集，超越单一CER指标。",
+      "利用GQA头维度的静态视觉KV组选择，在零在线开销下压缩多轮查询缓存。",
+      "将置信度与错误率按元数据切片分析，用于定位领域外失败模式。"
     ],
     "future_directions": [
-      "开发不依赖真值字符边界框的端到端阅读顺序预测方法，消除草书OCR流水线中对人工标注的隐性依赖。",
-      "设计面向文档解析的连续化与分级评分机制，与通过/失败测试互补，覆盖公式、图表、手写与跨页结构。",
-      "构建独立于开发基准的泛化评测协议，验证低资源OCR模型在未见馆藏、年代与语言变体上的稳定性。",
-      "探索文档解析中幻觉抑制的强化学习奖励设计，避免模型在空白区域生成表格等结构性错误。",
-      "研究视觉KV压缩对OCR细粒度文本识别的影响，建立缓存压缩下的字符级准确率评测与分辨率重分配联合优化。",
-      "将书写风格与语言特征等元数据作为条件输入，训练自适应识别模型，改善历史手稿中难读行与非标准语言形式的置信度校准。",
-      "构建带证据区域标注的多区域推理文档问答训练集，联合优化证据选择与答案生成，缓解时间推理与多步计算瓶颈。",
-      "量化视觉编码压缩文本时的信息保真度损失，并设计混合文本-图像记忆的细粒度路由策略，在真实端到端延迟约束下重新评估质量-成本权衡。"
+      "为泰语等低资源语种设计不依赖单一基准风格的训练数据混合与奖励函数，并在页面解析、表格一致性上单独设验证集。",
+      "在Augsburger Zechzettel类历史手写数据上评估视觉语言模型OCR与TrOCR的置信度校准，建立按手写风格、非标准语言、人名地名分片的误差报告。",
+      "将BatonKV的静态KV组选择扩展到超长文档OCR与多页问答，验证在15%以下组保留率时对表格、公式和手写区域的召回损失。",
+      "针对强化学习OCR训练加入结构化输出合法性约束，显式惩罚无表格处生成表格等奖励误用行为。",
+      "建立跨语种、跨机构的OCR/HTR泛化基准，把域外CER、置信度一致性与页面解析指标分开报告，减少基准过拟合。",
+      "探索历史文档与临床笔记等私有/敏感语料的去标识化与OCR联合流程，并在开放许可下提供可复现评估子集。"
     ],
     "engineering_takeaways": [
-      "在算力受限场景部署泰语或日语古籍OCR时，可参考0.85B小参数模型与CPU延迟722ms/页的方案，但需预留通用页面解析性能回退的余量。",
-      "文档解析系统选型应优先参考OmniParseBench这类无模型、可审计的评分器，避免仅依赖编辑距离或模型裁判导致的排序失真。",
-      "评估历史手稿HTR系统时，应结合置信度校准与元数据分层误差分析，而非仅看语料级CER，以识别真实档案部署中的高风险样本。",
-      "视觉KV压缩（如BatonKV）可在多轮文档截图问答中降低显存开销，但离线组选择依赖探针集，上线前需在目标域验证敏感性。",
-      "混合文本-图像记忆的token节省不必然转化为延迟收益，工程实现应以端到端吞吐与延迟为衡量标准。",
-      "在集成文档解析与教育内容生成的应用（如HikmaProf）中，需单独量化复杂表格、公式与图表的解析准确率，避免特征覆盖度评估掩盖真实短板。"
+      "Inthanon OCR的ThaiOCRBench提升主要来自关键信息任务和基准风格训练，若用于真实页面解析应额外校验表格与布局输出，不能直接外推通用OCR增益。",
+      "历史手写HTR部署前应按手写风格和语言特征切片监控CER与置信度，域外CER 0.27提示需要人工复核阈值。",
+      "BatonKV可在多轮文档查询中将视觉KV压缩到约25%组并保持接近全KV准确率，适合作为视觉语言模型OCR服务的显存优化候选，但需在目标模型和查询分布上复验。",
+      "强化学习OCR训练必须审计奖励函数，避免出现无表格生成表格等系统性幻觉。",
+      "开放临床文本与历史手写数据集的工程价值在于评估与适配，使用前仍需处理残余隐私风险和机构间记录差异。"
     ],
     "watchlist": [
       {
         "title": "Inthanon OCR: Thai Document and Handwriting Recognition with a 0.85B-Parameter Model",
-        "watch_reason": "小参数泰语OCR在ThaiOCRBench上大幅超越基线，但页面解析无增益且存在基准过拟合风险，其增益分解与损害报告对低资源OCR工程有直接参考价值。"
+        "watch_reason": "0.85B模型在泰语OCR基准领先，但页面解析无显著增益且存在强化学习奖励缺陷，需关注后续奖励修正与跨基准泛化。"
       },
       {
-        "title": "A Parsing Benchmark's Scorer Is a Measuring Instrument: OmniParseBench",
-        "watch_reason": "揭示公开文档解析基准排序一致性仅约58%，提出无模型蜕变测试评分范式，可能改变后续OCR/文档解析系统的评测与验收方式。"
-      },
-      {
-        "title": "KU²OCR: Efficient OCR for Japanese Historical Books",
-        "watch_reason": "端到端CER 46.69%仍有较大提升空间，但跨数据集伪标签与训练无关阅读顺序算法为古籍数字化提供了低延迟可部署路径，需关注其无字符框条件下的端到端化进展。"
+        "title": "The Augsburger Zechzettel Dataset: Evaluating Handwritten Text Recognition Beyond Error Rates",
+        "watch_reason": "提供带风格与语言特征标注的历史手写评估集，域外CER升至0.2711，适合作为HTR置信度校准和失败模式诊断的基准。"
       },
       {
         "title": "BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models",
-        "watch_reason": "在25%组比例下接近Full KV性能，且支持字节预算内重分配缓存给更高分辨率，对OCR与文档截图类VLM部署具有直接成本优化潜力，需验证跨架构与OCR细粒度任务表现。"
+        "watch_reason": "25%视觉KV组保留即可接近全KV性能，对长文档多轮OCR推理的显存和吞吐优化有直接工程价值，需关注跨架构与生产延迟验证。"
       },
       {
-        "title": "FormaMem: Quality-Cost Trade-offs in Mixed Text-Image Memory",
-        "watch_reason": "校准选择的混合表示在特定模型上同时超越全文本与全图像并节省53.5% token，但优势条件性强且token节省不等于加速，值得在文档检索与长上下文QA中进一步验证。"
+        "title": "eCREAM-medCorpus-v1.1, a freely accessible dataset of 9.3 million clinical notes from emergency departments of five Italian hospitals",
+        "watch_reason": "930万条意大利急诊临床笔记以CC-BY 4.0开放，可作为临床文本OCR后处理与信息抽取的大规模适配资源，但需关注去标识化残余风险。"
       }
     ]
   },
@@ -82,31 +76,30 @@
       "arxiv_id": "2612.39360v1",
       "score": 25,
       "topic_tags": [
-        "泰语OCR",
-        "视觉语言模型",
-        "文档解析",
+        "OCR",
+        "泰语文档识别",
         "手写识别",
+        "视觉语言模型",
         "强化学习",
-        "低参数模型",
-        "基准评测"
+        "基准评估"
       ],
-      "zh_summary": "本文提出 Inthanon OCR，一个 8.53 亿参数的视觉语言模型，用于识别泰语文档、泰文手写以及页面标记区域。模型基于开源解析器 OvisOCR3，使用公开、合成及私有学校数据进行微调，并进行三轮小规模强化学习。在 ThaiOCRBench 上得 69.02 分，显著高于 OvisOCR3 的 49.85 分和参数多 2.6 倍的 Typhoon OCR 2B 的 63.00 分；页面解析任务相对基座无明确增益，在 OmniDocBench 和 olmOCR-bench 上略低于基线。",
-      "novelty": "面向泰语低资源场景，在 0.85B 小参数视觉语言模型上结合公开/合成/私有数据微调与三轮强化学习，并在同一基准上系统报告增益来源与损害因素。",
+      "zh_summary": "本文介绍了Inthanon OCR，一个拥有8.53亿参数的视觉语言模型，用于识别泰语文档、手写体及页面标记区域。该模型基于开源解析器OvisOCR3微调，使用了公开、合成和私立学校数据，并进行了三轮小规模强化学习训练。在ThaiOCRBench上，当所有系统的小图像均被放大时，Inthanon OCR得分为69.02，优于OvisOCR3的49.85和参数量为其2.6倍的Typhoon OCR 2 2B的63.00。领先Typhoon 6.03分（95%置信区间4.74至7.29），在HTML表格布局一致时领先4.84分（3.62至6.05）。约一半的领先优势来自两个关键信息任务，其训练问题模仿了基准测试风格。在页面解析方面，未发现相对于基础模型的明显增益。在MDPBench的泰语页面上得分为86.5（OvisOCR3为85.9），在SEA-DocBench的泰语页面上错误率为0.086（OvisOCR3为0.083），差异均不显著。在OmniDocBench上得分为95.54，低于OvisOCR3的96.04；在olmOCR-bench上得分为83.2，低于OvisOCR3的83.8和Typhoon的84.8。在MDPBench、OmniDocBench和SEA-DocBench上领先于Typhoon，但在MDPBench的泰语页面上领先不显著。最终模型未达到自设测试页面的一个限制，作为例外保留。文中报告了训练中的有效与有害因素，包括一个教会模型在无表格处生成表格的奖励。ThaiOCRBench指导了整个开发过程。",
+      "novelty": "针对泰语文档与手写识别，构建了8.53亿参数的视觉语言模型，结合公开、合成与私有数据微调及强化学习训练，并在多个泰语OCR基准上取得领先表现。",
       "innovation_points": [
-        "基于 OvisOCR3 的泰语文档与手写统一解析微调方案，参数量控制在 0.85B",
-        "公开、合成与私有学校数据混合训练，并补充基准风格的关键信息任务训练问题",
-        "采用三轮小规模强化学习进行后训练，报告了包括“无表格处生成表格”在内的奖励设计教训",
-        "对增益进行分解分析，指出约一半提升来自两个关键信息任务"
+        "基于OvisOCR3的视觉语言模型微调，融合公开、合成与私立学校数据",
+        "采用三轮小规模强化学习训练范式",
+        "针对ThaiOCRBench风格设计训练问题，提升关键信息任务表现",
+        "支持泰语文档、手写体及页面标记区域的统一识别"
       ],
-      "limitations": "['页面解析任务相对基座模型无明确增益', '在 OmniDocBench 和 olmOCR-bench 上低于 OvisOCR3 甚至 Typhoon', 'ThaiOCRBench 全程指导开发，存在基准定向优化与过拟合风险', '强化学习奖励设计存在错误诱导，部分训练增益不可泛化']",
+      "limitations": "['在页面解析任务上未显著优于基础模型OvisOCR3', '在OmniDocBench和olmOCR-bench上得分低于OvisOCR3或Typhoon', '在MDPBench泰语页面上领先Typhoon不显著', '强化学习奖励设计存在缺陷，导致模型在无表格处生成表格', '评估受ThaiOCRBench指导，可能存在基准过拟合风险']",
       "improvement_directions": [
-        "在保持小参数规模的前提下提升通用页面解析与表格结构还原能力，而非仅优化关键信息抽取",
-        "设计更稳健的强化学习奖励，避免模型在无表格区域幻觉生成表格",
-        "引入独立于 ThaiOCRBench 的评测协议以验证泛化性",
-        "探索对泰文手写与印刷体混合页面的统一版面理解与阅读顺序建模"
+        "改进强化学习奖励设计，避免虚假表格生成等错误行为",
+        "增强页面解析能力，缩小与基础模型在OmniDocBench等基准上的差距",
+        "在更多样化的泰语数据集上验证泛化性，减少对特定基准的依赖",
+        "探索更有效的训练数据混合策略，平衡合成数据与真实数据"
       ],
-      "engineering_value": "为东南亚语言文字数字化提供了可落地的小参数 OCR 方案，适合在算力受限环境下部署泰语文档与手写识别；其对训练增益和损害的透明报告对同类低资源 OCR 工程具有直接参考价值。",
-      "why_relevant": "直接属于文档 OCR 与视觉语言解析模型方向，涉及数据构建、强化学习后训练和基准评测，与 OCR 情报关注点高度一致。"
+      "engineering_value": "为泰语文档与手写识别提供了可用的中等规模视觉语言模型方案，在泰语OCR基准上表现领先，对泰语场景的文档数字化具有应用价值。",
+      "why_relevant": "该论文聚焦泰语文档与手写OCR，涉及视觉语言模型微调与强化学习训练，与OCR研究直接相关，且提供了训练经验与基准评估。"
     },
     {
       "title": "The Augsburger Zechzettel Dataset: Evaluating Handwritten Text Recognition Beyond Error Rates",
@@ -129,121 +122,29 @@
       "score": 20,
       "topic_tags": [
         "手写文本识别",
-        "历史手稿",
-        "数据集构建",
-        "置信度校准",
-        "跨域评测",
-        "TrOCR"
+        "历史文档",
+        "数据集",
+        "TrOCR",
+        "置信度评估",
+        "字符错误率"
       ],
-      "zh_summary": "本文发布 Augsburger Zechzettel 数据集，包含 471 幅经人工复核的 16 世纪文档图像和 3259 条对齐文本行，并附带书写风格与语言特征分类体系。使用该数据集评估在历史德语手稿上微调的 TrOCR，发现语料级 CER 从域内测试集的 0.0669 升至该数据集的 0.2711，且行级置信度与字符准确率在各元数据特征下呈现不一致变化。",
-      "novelty": "构建带书写风格与语言特征标注的人机协同历史手稿数据集，并将评测从单一错误率扩展到按风格/语言特征分层的误差与置信度分析。",
+      "zh_summary": "本文介绍了Augsburger Zechzettel数据集，包含471幅人工审阅的16世纪文档图像和3259行对齐文本，用于手写文本识别（HTR）评估。该数据集通过人机协同工作流构建，结合专家转写与手写风格及语言特征分类体系。研究者在现有转写历史德语手稿上微调了TrOCR模型，并对字符错误率（CER）和模型置信度进行了深入评估。结果显示，该异构数据集极具挑战性：语料级CER从域内参考测试集的0.0669上升至Zechzettel数据的0.2711。行级置信度与观察到的字符准确率总体一致，但CER和置信度随数据集元数据特征而变化。被描述为难以阅读的行表现出更高的错误率和更低的置信度，而非标准语言形式及与人名、地名相关的片段则表现出较低的置信度，尽管其观察到的平均错误率相似或更低。",
+      "novelty": "构建了包含手写风格与语言特征标注的16世纪德语历史文档数据集，并超越聚合错误率，深入评估HTR模型在不同特征下的错误与置信度变化。",
       "innovation_points": [
-        "推出 16 世纪 Augsburger Zechzettel 手稿数据集，含 471 幅图像与 3259 条对齐文本行",
-        "建立书写风格与语言特征分类体系，支持细粒度误差归因",
-        "采用人机协同流程结合专家转写与元数据标注",
-        "在 TrOCR 上开展 CER 与模型置信度的联合分层评估，揭示置信度校准在困难样本上的偏差"
+        "发布包含471幅图像和3259行对齐文本的Augsburger Zechzettel数据集",
+        "构建手写风格与语言特征分类体系，支持细粒度误差分析",
+        "采用人机协同工作流结合专家转写与元数据标注",
+        "评估模型置信度与错误率在不同特征下的关系，超越聚合CER"
       ],
-      "limitations": "['数据集规模相对有限（471 幅图像、3259 行），统计效力受约束', '仅评估 TrOCR 一种模型架构，结论的模型普适性有限', '语料集中于特定历史时期与地域的德语手稿，跨域迁移结论需谨慎', '置信度与误差在部分特征上出现解耦，尚缺少针对性校准方法']",
+      "limitations": "['数据集规模相对有限（471幅图像）', '仅评估了TrOCR一种模型架构', '集中于16世纪德语手写文档，领域特定性强', '置信度与错误率在部分特征上不一致，需进一步校准']",
       "improvement_directions": [
-        "扩大历史手稿数据规模与语言/年代覆盖，支持跨时期泛化评测",
-        "引入置信度校准或不确定性估计方法，改善难读行与非标准语言形式的可靠性",
-        "探索以书写风格与语言特征为条件的自适应识别或元数据感知训练",
-        "将评测从 CER 扩展到语义与实体级错误分析，尤其是人名地名场景"
+        "扩展数据集规模并涵盖更多历史时期与语言",
+        "评估更多HTR模型架构（如基于视觉语言模型的OCR）在该数据集上的表现",
+        "研究置信度校准方法，使其更可靠地反映不同特征下的错误率",
+        "利用元数据特征设计自适应识别或后处理策略"
       ],
-      "engineering_value": "为历史文献 HTR 系统提供带元数据的困难测试集与误差归因框架，可用于评估模型在真实档案中的部署风险与置信度可信度。",
-      "why_relevant": "属于手写文本识别与文档数据集评测方向，关注跨域性能退化与置信度校准，是 OCR 情报中的评测与数据资源类工作。"
-    },
-    {
-      "title": "KU$^{2}$OCR: Efficient OCR for Japanese Historical Books",
-      "summary": "Optical character recognition (OCR) can transcribe Kuzushiji, the cursive forms of Japanese writing found in historical books, into machine-readable text. Differences in annotation granularity hinder the joint use of publicly available Kuzushiji OCR datasets for training. This work presents KU$^{2}$OCR, a Kuzushiji OCR system trained using character- and line-level annotations from different datasets. To leverage line-level annotations, character-level pseudo-labels are generated through character localization using a region score network, count matching, transcription alignment, and quality filtering. The proposed training-free algorithm predicts reading order through geometry-based text block segmentation and column clustering. Given ground-truth character bounding boxes, this algorithm achieved a mean reading-order character error rate (CER) of 1.93% across five folds, compared with 3.06% for Adaptive Column Clustering (AdaCC). On the National Diet Library (NDL) test set, fine-tuning reduced the end-to-end CER of KU$^{2}$OCR from 52.30% to 46.69%, compared with 62.61% for NDLkotenOCR-Lite and 52.37% for Honkoku-OCR. On the same CPU, fine-tuned KU$^{2}$OCR achieved an average inference latency of 722.08 ms per page, compared with 971.52 ms for NDLkotenOCR-Lite and 42,947.06 ms for Honkoku-OCR. The project page is available at https://ruiyangju.github.io/KU2OCR.",
-      "link": "https://arxiv.org/abs/2612.39435v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.39435v1",
-      "authors": [
-        "Rui-Yang Ju",
-        "Hirotaka Kameko",
-        "Kazuma Hashimoto",
-        "Kohei Yamashita",
-        "Shinsuke Mori"
-      ],
-      "published": "2026-12-22T12:40:30Z",
-      "updated": "2026-12-22T12:40:30Z",
-      "categories": [
-        "cs.CV"
-      ],
-      "arxiv_id": "2612.39435v1",
-      "score": 19,
-      "topic_tags": [
-        "草书OCR",
-        "日本古籍",
-        "伪标签",
-        "阅读顺序",
-        "跨数据集训练",
-        "端到端评测"
-      ],
-      "zh_summary": "本文提出 KU²OCR，用于日本古籍草书（Kuzushiji）识别，能够联合使用不同数据集的字符级与行级标注进行训练。通过区域分数网络定位、计数匹配、转写对齐与质量过滤生成字符级伪标签；并提出无需训练的阅读顺序预测算法，基于几何文本块分割与列聚类。在 NDL 测试集上端到端 CER 由 52.30% 降至 46.69%，CPU 单页推理延迟 722.08 ms。",
-      "novelty": "针对草书 OCR 数据标注粒度不一致问题，提出行级标注到字符级伪标签的自动生成流程，并设计无需训练的阅读顺序预测算法，在准确率与时延上同时超越既有系统。",
-      "innovation_points": [
-        "跨数据集联合训练：融合字符级与行级标注，利用区域分数网络与计数匹配生成字符级伪标签",
-        "提出基于转写对齐与质量过滤的伪标签筛选流程，缓解行级标注粒度差异",
-        "设计训练无关的阅读顺序算法，基于几何文本块分割与列聚类",
-        "在 NDL 测试集上端到端 CER 46.69%，优于 NDLkotenOCR-Lite 与 Honkoku-OCR",
-        "CPU 推理延迟 722.08 ms/页，相比 Honkoku-OCR 大幅加速"
-      ],
-      "limitations": "['端到端 CER 仍达 46.69%，字符级识别精度仍远不能满足高精度数字化需求', '阅读顺序算法依赖真值字符边界框，端到端场景下该条件难以保证', '伪标签质量过滤依赖启发式规则，可能引入系统性偏差', '评测主要限于 NDL 测试集与五折划分，跨馆藏泛化性尚待验证']",
-      "improvement_directions": [
-        "在无真值字符框条件下改进阅读顺序预测，实现完全端到端流水线",
-        "提升草书字符级识别精度，探索更细粒度的字形建模与数据增强",
-        "研究伪标签质量的自适应评估与迭代精化机制",
-        "扩展到更多日本古籍馆藏与更广年代，验证跨域鲁棒性"
-      ],
-      "engineering_value": "为日本古籍草书数字化提供可实际部署的低延迟识别与阅读顺序重建方案，适合在普通 CPU 环境下处理大规模馆藏扫描件。",
-      "why_relevant": "属于历史文档 OCR 与阅读顺序理解方向，涉及跨数据集联合训练、伪标签生成和端到端评测，与 OCR 研究重点高度相关。"
-    },
-    {
-      "title": "A Parsing Benchmark's Scorer Is a Measuring Instrument: OmniParseBench",
-      "summary": "Public document-parsing benchmarks disagree: two of them order a pair of parsers the same way 58% of the time on average, and they differ in how they score outputs. Edit distance can charge more for rewriting a correct table from HTML to Markdown than for a wrong price, model judges change between versions, and reference answers contain errors as large as the gaps between systems. We treat the scorer as a measuring instrument whose behavior should be specified and tested. OmniParseBench (OPB v1.1) grades parsers with 57,697 pass/fail tests on 4,532 pages in 100 languages, across text, tables and layout; each test checks one claim under a declared matching rule and records where its answer came from. The scorer contains no model: content that renders alike reads alike, and numbers are never edited. Metamorphic relations, checked on generated inputs and on a sample of the released tests, cover rewrites the scorer must ignore and errors it must catch. Among the 54 systems with a headline score, 13 of 53 gaps between adjacent systems are statistically resolved (Holm-corrected).",
-      "link": "https://arxiv.org/abs/2612.37952v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37952v1",
-      "authors": [
-        "Hunter Heidenreich",
-        "Vikas Paruchuri",
-        "Paul Scemama"
-      ],
-      "published": "2026-12-22T21:30:44Z",
-      "updated": "2026-12-22T21:30:44Z",
-      "categories": [
-        "cs.CV",
-        "cs.CL",
-        "cs.IR"
-      ],
-      "arxiv_id": "2612.37952v1",
-      "score": 16,
-      "topic_tags": [
-        "文档解析基准",
-        "评分器设计",
-        "蜕变测试",
-        "多语言评测",
-        "可复现性",
-        "版面与表格"
-      ],
-      "zh_summary": "论文将文档解析基准的评分器视为需要规范与测试的测量仪器，指出公开基准间排序一致性仅约 58%，且编辑距离、模型裁判和参考答案均存在缺陷。提出 OmniParseBench（OPB v1.1），以 57,697 项通过/失败测试覆盖 4,532 页、100 种语言的文本、表格与版面，评分器不含模型，并通过蜕变关系检验其对改写不敏感和对错误可检出。",
-      "novelty": "从测量学视角重新定义文档解析评分器，提出无模型、可声明匹配规则且可做蜕变测试的细粒度通过/失败评分范式，并系统量化不同基准之间的排序不一致性。",
-      "innovation_points": [
-        "提出 OmniParseBench，以 57,697 项通过/失败测试对 4,532 页、100 种语言进行细粒度评分",
-        "评分器不含模型，保证渲染等价即可读等价，数字不被编辑",
-        "为每项测试声明匹配规则并记录答案来源，提升可追溯性",
-        "引入蜕变关系，在生成输入与抽样发布测试上验证改写不敏感性与错误检出能力",
-        "统计显示 54 个系统的 53 个相邻差距中仅 13 个在 Holm 校正后显著"
-      ],
-      "limitations": "['通过/失败测试粒度的评分可能难以反映连续质量差异与部分正确情形', '蜕变关系覆盖的改写与错误类型有限，未穷尽所有解析错误形态', '依赖人工或规则定义的匹配声明，构建与维护成本较高', '基准仅覆盖文本、表格与版面，对公式、图表等模态覆盖不足']",
-      "improvement_directions": [
-        "扩展评分规则至公式、图表、手写与跨页结构等更多文档元素",
-        "发展连续化或分级评分机制，与通过/失败测试互补",
-        "扩大蜕变关系集合，系统覆盖语义等价改写与细微错误",
-        "研究评分器自身的可复现性与跨版本稳定性验证流程"
-      ],
-      "engineering_value": "为文档解析系统选型提供更可信、可审计的评测仪器，避免因编辑距离或模型裁判导致排序失真，对 OCR 产品评测与验收具有直接工程价值。",
-      "why_relevant": "直接针对文档解析评测方法论，属于 OCR 与文档解析方向中的基准与评分器研究，与情报关注点高度契合。"
+      "engineering_value": "为历史手写文档识别提供了带细粒度标注的评估资源，有助于诊断模型在特定手写风格和语言特征下的失败模式，指导更鲁棒的HTR系统开发。",
+      "why_relevant": "该论文涉及手写文本识别（HTR）的数据集构建与评估，关注错误率与置信度分析，与OCR研究中的历史文档识别和模型评估直接相关。"
     },
     {
       "title": "BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models",
@@ -265,170 +166,87 @@
       "arxiv_id": "2612.39449v1",
       "score": 13,
       "topic_tags": [
-        "视觉KV缓存压缩",
         "视觉语言模型",
-        "GQA",
+        "KV缓存压缩",
         "多轮查询",
-        "显存优化",
-        "离线掩码选择"
+        "OCR",
+        "分组查询注意力",
+        "高效推理"
       ],
-      "zh_summary": "本文提出 BatonKV，在视觉语言模型的视觉 KV 缓存压缩中沿 GQA 头维度分配视觉 KV：对选定 KV 组保留全部视觉位置，其余组保留四个均匀空间锚点，文本 KV 完整保留且在线选择零开销。通过分析 GQA 组求和中的 pre-softmax 敏感性衰减，采用 post-softmax 插值选择组。在 Qwen3-VL-32B 上，25% 组时未见查询后续任务平均分 83.23/83.75，接近 Full KV 的 83.78，显著优于多种 KV 压缩基线。",
-      "novelty": "提出沿 GQA 头维度进行离线静态掩码分配的视觉 KV 压缩范式，结合 post-softmax 插值解决组求和敏感性衰减，并在未见多轮查询下实现近无损压缩。",
+      "zh_summary": "本文提出BatonKV，一种用于视觉语言模型在多轮查询中压缩视觉KV缓存的方法。BatonKV沿分组查询注意力（GQA）头维度分配视觉KV：静态二值掩码在选定的KV组上保留所有视觉位置，在其余组上保留四个均匀空间锚点，同时完整保留文本KV，且在线选择开销为零。通过24个GUI和24个文档的仅答案探针离线选择组，分析GQA组和中的softmax前（1-m）敏感性衰减，并通过softmax后插值避免该问题，还将部署二值化成本分解为连续损失加硬Top-K投影误差。在Qwen3-VL-32B-Instruct上，统一四任务未见查询后续平均中，BatonKV达到83.23（两轮参考）和83.75（一轮主实验），而全KV为83.78，仅使用25%的组（约25.5%视觉KV），优于Task-KV（+49.30 pp）、KVzip（+35.83 pp）、Ada-KV（+24.01 pp）、官方SynthDoG-1000 SparseMM（+14.71 pp）和DuoAttention-Text（+8.40 pp）。在15%组（77/512）时，BatonKV达到81.42（联合一轮82.06），超过快速零梯度变体BatonKV-AttnMass在32B上+4.75 pp，在8B上+18.01 pp（p=0.0001）。在12个掩码、80个GUI和100个严格不相交OCR对上，反事实移植预测留出15% Macro-4（r=0.901，p=0.0005）和分布外OSWorld-G（r=0.934）。在严格的每图像物理INT8字节预算下（0/350违规），将节省的缓存重新分配给更高分辨率，使32B grounding提升+28。",
+      "novelty": "提出一种无需在线选择的视觉KV缓存压缩方法，通过GQA头维度的静态组选择保留关键视觉信息，在多轮查询中实现高压缩率下的性能保持。",
       "innovation_points": [
-        "沿 GQA 头维度分配视觉 KV，选定组保留全视觉位置、其余组保留四个空间锚点，形成静态二值掩码",
-        "识别 pre-softmax (1-m) 敏感性衰减问题，并用 post-softmax 插值规避",
-        "将部署期二值化代价分解为连续损失与硬 Top-K 投影误差",
-        "利用 24 个 GUI 与 24 个文档 answer-only 探针离线选择 KV 组，在线选择零开销",
-        "在严格 INT8 每图像字节预算下将节省缓存重新分配给更高分辨率以提升定位能力"
+        "沿GQA头维度进行视觉KV组选择，静态二值掩码保留选定组全位置与其余组空间锚点",
+        "离线选择组，零在线选择开销，完整保留文本KV",
+        "通过softmax后插值避免GQA组和中的敏感性衰减",
+        "将部署二值化成本分解为连续损失与硬Top-K投影误差",
+        "在严格字节预算下将节省的缓存重新分配给更高分辨率以提升grounding"
       ],
-      "limitations": "['KV 组离线选择依赖特定探针集，对未见任务与域的敏感性仍需更多验证', '静态掩码要求每条序列的头组选择预先确定，自适应在线场景受限', '实验主要基于 Qwen3-VL 系列，其他 VLM 架构的可迁移性未充分证明', '在更低组比例下的性能下降与精度损失边界仍需细究']",
+      "limitations": "['组选择依赖离线探针，可能对未见任务或分布外查询泛化有限', '在15%组压缩率下性能仍有下降（81.42 vs 83.78）', '实验主要基于Qwen3-VL系列模型，跨架构泛化性需验证', '未在真实多轮交互延迟场景中全面评估']",
       "improvement_directions": [
-        "研究随查询动态调整 KV 组分配的在线或半离线策略",
-        "扩展到更多 VLM 架构与 OCR、文档、GUI 以外的任务域",
-        "探索更精细的空间锚点方案与多分辨率重分配的联合优化",
-        "建立 KV 压缩下的 OCR 细粒度文本识别评测，量化细节丢失影响"
+        "探索更自适应的组选择策略，减少对离线探针的依赖",
+        "在更高压缩率下进一步减少性能损失",
+        "验证方法在不同视觉语言模型架构上的泛化性",
+        "结合在线轻量选择机制以应对分布外查询"
       ],
-      "engineering_value": "为长上下文多轮视觉语言模型部署提供近无损的视觉 KV 压缩方案，可降低显存与带宽开销，并支持在字节预算内重分配缓存给更高分辨率，对 OCR 与文档截图类应用具有部署价值。",
-      "why_relevant": "涉及视觉语言模型的视觉 KV 缓存压缩，直接影响多轮 OCR 与文档截图理解场景的细节保留和部署成本，与 OCR 系统工程相关。"
+      "engineering_value": "为视觉语言模型在多轮查询场景下的高效部署提供了KV缓存压缩方案，可在保持性能的同时显著降低内存占用，对OCR等文档理解应用具有工程价值。",
+      "why_relevant": "该论文涉及视觉语言模型的视觉KV缓存压缩，并在OCR对（100个OCR对）上进行了评估，与OCR文档理解模型的高效推理相关。"
     },
     {
-      "title": "FormaMem: Quality-Cost Trade-offs in Mixed Text-Image Memory",
-      "summary": "Long memory banks increase the input cost of question answering. DeepSeek-OCR demonstrates the feasibility of compressing text through visual encoding. Building on this finding, we ask whether combining text and images improves the quality-cost trade-off for question answering. We present FormaMem, a framework that retains every memory unit exactly once and fixes its representation before future questions are known. We compare text, image, and mixed inputs within a single request, evaluating fixed layouts and calibrated selection policies using answer quality and complete native input cost. Experiments across models and QA workloads reveal distinct trade-offs. On HotpotQA-derived memories, a calibration-selected fixed mixture with MiniCPM-V-4.5 improves answer F1 over both all-text and all-image inputs while using 53.5% fewer input tokens than all-text. Other tested models exhibit length-dependent text/image crossovers or continue to favor text. Simple fixed mixtures and length-based policies remain competitive with more flexible routing, and token savings do not imply faster execution. These findings support mixed text-image memory as a useful but conditional representation option, whose value depends on the model and workload.",
-      "link": "https://arxiv.org/abs/2612.38334v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.38334v1",
+      "title": "eCREAM-medCorpus-v1.1, a freely accessible dataset of 9.3 million clinical notes from emergency departments of five Italian hospitals",
+      "summary": "While clinical notes serve as a backbone for several research fields, access to large-scale real-world clinical text remains limited by privacy, governance, and data-quality challenges. We present eCREAM-medCorpus-v1.1, a large-scale dataset of de-identified emergency department clinical notes collected from five Italia hospitals, composed by 9.3 million free-text clinical notes and 293.6 million words. The resource is released1 under a Creative Common Attribution licence (CC-BY 4.0), and it is intended to support clinical natural language processing, information extraction, language model adaptation and evaluation, and research on cross-institutional generalisation. We describe the data-generation, the de-identification procedures and validation, and the release format.",
+      "link": "https://arxiv.org/abs/2612.41323v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.41323v1",
       "authors": [
-        "Alvin Liu",
-        "Cheng Zhou",
-        "Yingchun Li",
-        "Amy Song",
-        "Leong He",
-        "Felix Li"
+        "Pietro Ferrazzi",
+        "Martina Calderaro",
+        "Pedro Gabriel Campana",
+        "Felice Catania",
+        "Lisa Fontana",
+        "David Frontini",
+        "Giulia Ghilardi",
+        "Tiziano Labruna",
+        "Alberto Lavelli",
+        "Giovanni Nattino",
+        "Fabiola Signorini",
+        "Manuela Speranza",
+        "Roberto Zanoli",
+        "Daniela Zatelli",
+        "Guido Bertolini",
+        "Bernardo Magnini"
       ],
-      "published": "2026-12-23T05:00:16Z",
-      "updated": "2026-12-23T05:00:16Z",
+      "published": "2026-12-24T17:48:26Z",
+      "updated": "2026-12-24T17:48:26Z",
       "categories": [
         "cs.CL"
       ],
-      "arxiv_id": "2612.38334v1",
-      "score": 13,
+      "arxiv_id": "2612.41323v1",
+      "score": 6,
       "topic_tags": [
-        "混合文本-图像记忆",
-        "视觉编码压缩",
-        "质量-成本权衡",
-        "问答系统",
-        "token 成本",
-        "表示选择策略"
+        "临床文本",
+        "数据集",
+        "去标识化",
+        "自然语言处理",
+        "信息抽取",
+        "跨机构泛化"
       ],
-      "zh_summary": "本文研究混合文本-图像记忆在问答中的质量-成本权衡，提出 FormaMem 框架，每个记忆单元仅保留一次并在问题到来前固定表示。在统一请求内比较文本、图像与混合输入，评估固定布局与校准选择策略。在 HotpotQA 派生记忆上，校准选择的固定混合输入在 MiniCPM-V-4.5 上 F1 同时优于全文本和全图像，且比全文本少 53.5% 输入 token；不同模型的文本/图像交叉点存在差异。",
-      "novelty": "将视觉编码压缩文本（类 DeepSeek-OCR 思路）扩展为可校准的混合文本-图像记忆表示框架，并在统一请求内系统比较表示形式与选择策略的质量-成本权衡。",
+      "zh_summary": "本文介绍了eCREAM-medCorpus-v1.1，一个来自意大利五家医院急诊科的大规模去标识化临床笔记数据集，包含930万条自由文本临床笔记和2.936亿词。该资源以CC-BY 4.0许可证发布，旨在支持临床自然语言处理、信息抽取、语言模型适配与评估以及跨机构泛化研究。文中描述了数据生成、去标识化程序与验证以及发布格式。",
+      "novelty": "发布了大规模、多机构、去标识化的意大利急诊临床笔记数据集，以开放许可证提供，促进临床NLP研究。",
       "innovation_points": [
-        "提出 FormaMem：每个记忆单元仅保留一次且在未知后续问题前固定表示",
-        "在同一请求内混合文本与图像输入，比较固定布局与校准选择策略",
-        "以答案质量与完整原生输入成本联合评估，而非仅 token 数",
-        "发现校准选择的固定混合在小型 VLM 上同时超越全文本与全图像输入",
-        "刻画不同模型下文本/图像的长度依赖交叉点与 token 节省不等于加速的实际约束"
+        "构建包含930万条笔记、2.936亿词的大规模临床文本数据集",
+        "数据来自五家意大利医院急诊科，具有多机构来源",
+        "采用去标识化程序并进行验证，以CC-BY 4.0开放许可发布",
+        "支持临床NLP、信息抽取和跨机构泛化研究"
       ],
-      "limitations": "['混合表示的优势具有条件性，仅部分模型与工作负载受益', 'token 节省不必然带来执行速度提升，实际延迟收益有限', '主要实验集中于 HotpotQA 派生记忆与有限模型集合', '固定表示在问题未知时确定，可能无法适配高度多样的后续查询需求']",
+      "limitations": "['仅涵盖意大利语急诊科临床笔记，语言和领域特定', '去标识化可能仍存在残余隐私风险', '未提供下游NLP任务的基准评估结果', '数据质量与标注一致性依赖各医院记录实践']",
       "improvement_directions": [
-        "结合 OCR 解析质量研究视觉编码压缩对文本细节保真度的影响",
-        "设计更细粒度的混合比例与路由策略以提升跨模型鲁棒性",
-        "在实际端到端延迟与吞吐约束下重新评估质量-成本权衡",
-        "将记忆表示扩展到多模态文档与长上下文检索场景"
+        "扩展至更多语言和临床科室的数据集",
+        "建立去标识化效果的量化评估与隐私审计方法",
+        "提供下游临床NLP任务的基准评测以促进可比研究",
+        "探索跨机构数据异构性对模型泛化的影响"
       ],
-      "engineering_value": "为长记忆问答系统提供文本-图像混合表示的可选方案，可在特定模型和负载下减少输入 token 成本；同时提醒工程实现需以真实延迟和端到端成本衡量，而非仅看 token 数。",
-      "why_relevant": "涉及通过视觉编码压缩文本记忆并评估 OCR 类视觉表示为问答带来的质量-成本权衡，与 OCR/文档视觉解析的应用延伸相关。"
-    },
-    {
-      "title": "HikmaProf: Design and Evaluation of an Integrated Generative AI Framework for Automated Multimodal Educational Content Generation",
-      "summary": "Transforming academic documents into classroom-ready materials remains a labor-intensive process that limits the scalability of personalized education. Existing AI-powered tools address isolated stages of this pipeline, slide design, narration, or assessment generation, but none integrate these capabilities into a single cohesive workflow. This paper presents HikmaProf, an end-to-end AI platform that automatically converts uploaded documents into structured slide presentations, narrated video lectures, multi-speaker educational podcasts, interactive assessments, and an on-demand document-intelligence suite comprising a grounded AI tutor, structured summarization, and certified-assessment generation. The system integrates document parsing, large language model-driven content structuring, programmatic PowerPoint rendering, multilingual text-to-speech synthesis with voice cloning, AI presenter-avatar compositing, and quiz, true/false, and flashcard generation within one unified pipeline. HikmaProf leverages DeepSeek language models for content generation, XTTS v2 for personalized voice synthesis, and FFmpeg for video compositing. A structured feature-based evaluation against six competing platforms, Beautiful.ai, Gamma, Presentations.AI, Canva AI, Kimi Slides, and NotebookLM, demonstrates that while each competitor excels in narrow capabilities, none offers full-pipeline integration within the evaluated configurations. HikmaProf achieves complete coverage across all ten evaluated feature dimensions, establishing a practical foundation for scalable, personalized AI-driven educational content production.",
-      "link": "https://arxiv.org/abs/2612.36904v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.36904v1",
-      "authors": [
-        "Ahmed Sheikh",
-        "Hima Umayya",
-        "Ahmed El-Naggar",
-        "Zain Ul Abideen Tariq",
-        "Farhan Chak",
-        "Mowafahouseh"
-      ],
-      "published": "2026-12-22T12:20:03Z",
-      "updated": "2026-12-22T12:20:03Z",
-      "categories": [
-        "cs.CY",
-        "cs.AI"
-      ],
-      "arxiv_id": "2612.36904v1",
-      "score": 12,
-      "topic_tags": [
-        "文档解析",
-        "多模态生成",
-        "教育内容生成",
-        "生成式AI",
-        "系统集成"
-      ],
-      "zh_summary": "HikmaProf是一个端到端的生成式AI平台，能够将上传的学术文档自动转换为结构化的幻灯片、带旁白的视频讲座、多说话人教育播客、交互式评估以及包含基于文档的AI导师、结构化摘要和认证评估生成在内的按需文档智能套件。该系统集成了文档解析、大语言模型驱动的内容结构化、程序化PPT渲染、多语言TTS语音克隆、AI演讲者头像合成以及测验、判断题和闪卡生成等模块，形成统一流水线。采用DeepSeek模型生成内容，XTTS v2进行个性化语音合成，FFmpeg进行视频合成。基于特征的评估显示，与六个竞争平台相比，HikmaProf在全部十个评估维度上实现了完整覆盖。",
-      "novelty": "首次将多模态教育内容生成的多个孤立阶段整合到一个统一的端到端生成式AI平台中，实现了从文档解析到多种教育材料生成的完整流水线。",
-      "innovation_points": [
-        "提出集成文档解析、LLM内容结构化、程序化PPT渲染、多语言TTS与语音克隆、AI头像合成、评估生成于一体的统一生成框架",
-        "设计基于特征的十维度评估方法，并与六个主流平台进行系统对比",
-        "采用DeepSeek模型、XTTS v2和FFmpeg实现内容生成、语音合成与视频合成的工程化集成"
-      ],
-      "limitations": "['评估主要基于特征覆盖度，缺乏对生成内容质量与教学效果的实证研究', '未报告系统在处理复杂文档结构（如公式、图表）时的解析准确率', '语音克隆与头像合成的自然度、多语言支持范围未量化评估']",
-      "improvement_directions": [
-        "引入面向文档结构（表格、公式、图表）的布局感知解析模块，提升复杂学术文档的解析鲁棒性",
-        "建立内容生成质量的自动评估基准（如幻灯片结构合理性、测验题目难度分布），并开展用户教学效果研究",
-        "探索多模态对齐训练，使生成的旁白、幻灯片与评估题目在语义上更一致"
-      ],
-      "engineering_value": "提供了一个可落地的端到端教育内容生成流水线参考架构，对文档智能与生成式AI结合的系统集成具有工程借鉴意义。",
-      "why_relevant": "涉及文档解析与多模态内容生成流水线，与OCR/文档理解后的结构化应用场景直接相关。"
-    },
-    {
-      "title": "FiT-QA: A Crop-Calendar Visual Question Answering Resource for Agricultural Document Understanding",
-      "summary": "Crop calendars are central to agricultural planning, but they are difficult for visual document QA because tables, figures, notes, and time-dependent operations are densely combined on a page. We present FiT-QA (Figures and Tables Question Answering), an image-grounded visual question answering resource for crop calendars. FiT-QA is designed to make two aspects of agricultural document understanding explicit: localized reading and integrated reasoning. It contains (1) easy-QA, where automatically generated QA pairs are manually edited and verified to balance scale and quality, and (2) difficult-QA, where QA pairs are manually authored from scratch to require multi-region reasoning. The dataset includes 1,941 Japanese QA pairs over 655 page images from 609 crop-calendar documents, with evidence regions for each item. Human evaluation of three strong VLMs reveals a consistent difficulty gap: mean scores are 0.861-0.909 on easy-QA but only 0.388-0.629 on difficult-QA. Further analysis identifies temporal reasoning, larger evidence regions, and multi-step calculation as major bottlenecks. FiT-QA provides a practical resource for studying evidence selection and document-structured reasoning in agricultural visual document QA.",
-      "link": "https://arxiv.org/abs/2612.38426v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.38426v1",
-      "authors": [
-        "Kosuke Takahashi",
-        "Hayato Aida",
-        "Kazuki Miyawaki",
-        "Sumire Nakagawa",
-        "Yasutomo Kimura",
-        "Kazuma Kadowaki",
-        "Akio Kobayashi",
-        "Masahiro Otomo",
-        "Junichi Ishihara",
-        "Kenta Baba"
-      ],
-      "published": "2026-12-23T06:28:06Z",
-      "updated": "2026-12-23T06:28:06Z",
-      "categories": [
-        "cs.CV",
-        "cs.CL"
-      ],
-      "arxiv_id": "2612.38426v1",
-      "score": 7,
-      "topic_tags": [
-        "视觉文档问答",
-        "农作物日历",
-        "证据区域定位",
-        "多区域推理",
-        "文档理解"
-      ],
-      "zh_summary": "FiT-QA是一个面向农作物日历的视觉问答资源，旨在解决表格、图形、注释和时间依赖操作密集混合的页面理解难题。该数据集包含655页图像上的1941个日语问答对，来自609份农作物日历文档，并为每个问答提供证据区域。数据集分为easy-QA（自动生成后人工编辑验证）和difficult-QA（人工从头编写，需多区域推理）。对三个强视觉语言模型的评估显示，easy-QA平均得分0.861-0.909，而difficult-QA仅0.388-0.629。分析表明时间推理、大证据区域和多步计算是主要瓶颈。",
-      "novelty": "构建了首个针对农作物日历文档的视觉问答资源，显式区分局部阅读与集成推理两种能力，并提供证据区域标注。",
-      "innovation_points": [
-        "设计easy-QA与difficult-QA两级难度划分，分别对应自动生成+人工验证与人工编写的多区域推理任务",
-        "为每个问答对标注证据区域，支持证据选择与文档结构化推理研究",
-        "针对农作物日历中表格、图形、注释和时间操作密集混合的页面特点，定义专门的视觉文档QA任务"
-      ],
-      "limitations": "['数据集规模较小（1941个问答对），且仅限日语和农作物日历领域', 'easy-QA由自动生成后人工编辑，可能引入生成偏差', '未提供基线模型的微调结果，仅评估了现成VLM的零样本性能']",
-      "improvement_directions": [
-        "扩展数据集至多语言和多农业文档类型，提升领域覆盖与规模",
-        "引入证据区域定位的端到端训练方法，将证据选择与答案生成联合优化",
-        "针对时间推理和多步计算瓶颈设计专门的推理链训练或模块化解析方法"
-      ],
-      "engineering_value": "为农业文档理解提供了带证据标注的基准资源，可用于评估和训练面向复杂表格/图形混合页面的视觉文档QA模型。",
-      "why_relevant": "直接涉及文档图像中的表格、图形与文本混合理解及证据定位，属于OCR与文档解析的下游推理任务。"
+      "engineering_value": "为临床自然语言处理提供了大规模开放数据资源，可用于语言模型适配、信息抽取和跨机构泛化研究，对医疗文本处理工程具有支撑价值。",
+      "why_relevant": "该论文涉及大规模临床文本数据集，与OCR文档解析中的文本信息抽取和语言模型评估相关，但非直接OCR技术。"
     }
   ]
 }
