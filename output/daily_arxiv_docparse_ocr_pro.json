@@ -1,94 +1,148 @@
 {
   "meta": {
-    "report_date": "2026-12-29",
-    "generated_at_utc": "2026-12-29 08:17:28",
+    "report_date": "2026-12-30",
+    "generated_at_utc": "2026-12-30 07:52:53",
     "query": "(all:\"document parsing\" OR all:\"document understanding\" OR all:\"optical character recognition\" OR all:OCR OR all:\"layout analysis\" OR all:\"document layout analysis\" OR all:\"text recognition\" OR all:\"table recognition\" OR all:\"form understanding\" OR all:\"document intelligence\" OR all:\"page understanding\" OR all:\"scene text recognition\" OR all:\"handwritten text recognition\" OR all:\"information extraction\") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)",
     "llm_enabled": true,
     "llm_note": null,
-    "count": 1
+    "count": 2
   },
   "synthesis": {
-    "executive_summary": "SealSense 系统通过字符级几何标注合成数据与空间监督 Patch Attention 的结合，实现了印章文本的无定位、无校正识别，在真实业务中将人工反馈错误率从15.25%降至4.45%，且单张延迟低于220ms，展示了合成数据驱动空间监督在特定OCR场景的工程可行性。",
-    "trend_summary": "本期论文反映出OCR研究正从通用场景向垂直领域深度优化，强调利用合成数据注入几何先验、轻量化空间注意力机制以及后处理约束纠错来提升鲁棒性，同时注重推理效率与业务落地。",
+    "executive_summary": "今日两篇工作分别面向教育场景开放题评分与长尾文字系统OCR，共同指向VLM在OCR/文档理解中的“评测+训练流程”闭环。OpenGradeBench把无参考评分拆解为细则提出与逐项核验，最佳模型准确率72.2%，阶段归因显示75.6%分歧集中在细则环节；PanGlyph/WOCR以63语言、25文字系统基准和合成微调、工具调用RL与权重平均，将非拉丁字符准确率由86.8%提升至95.9%。两者都提示工程重点正从单点识别转向可归因的评分/识别流程与低资源迁移能力。",
+    "trend_summary": "OCR与文档解析研究正从识别精度扩展到复杂任务流程：教育开放题评分引入教师细则与证据核验，长尾文字系统则用合成数据、工具调用和强化学习补齐覆盖。评测上更强调语言平行、任务族拆解与阶段归因；训练上倾向把小规模高质量合成数据、工具使用策略与多能力融合结合，并关注OCR/版面错误对下游推理的影响。",
     "common_innovations": [
-      "采用几何感知的合成数据生成流程，自动提供字符级空间标注，为模型训练提供显式监督信号。",
-      "设计轻量级空间注意力机制（如Patch Attention），使模型在推理时无需显式文本定位或几何校正步骤。",
-      "融合多方向预测结果以缓解旋转与方向歧义，提升对非规则文本的适应能力。",
-      "引入结合置信度、编辑距离与字形相似度的约束实体纠错后处理，利用领域先验消解字符歧义。"
+      "都把OCR与版面信息作为下游理解/评分任务的输入，强调识别错误会传导到最终判定。",
+      "都采用细粒度任务拆解：评分侧拆为细则提出与细则应用，OCR侧拆为直接阅读与工具辅助阅读。",
+      "都通过训练流程创新提升能力：评分器用混合数据训练，VLM用合成页面微调与工具调用强化学习。",
+      "都提供可复用的基准或归因框架，用于定位系统瓶颈而非只报告端到端分数。"
     ],
     "future_directions": [
-      "研发不依赖预置机构名录的通用实体纠错方法，结合字符级置信度与轻量语言模型实现自适应纠错。",
-      "探索单次前向即可处理方向不确定性的网络架构，压缩多方向融合带来的推理开销。",
-      "将字符级空间监督思路推广至弯曲文本、透视畸变等更广泛的OCR场景。",
-      "构建覆盖日期、编号、职务章等多类别印章文本的系统化真实退化基准，并加强域适应策略。",
-      "研究合成数据与真实退化图像之间的域差距量化方法，并设计针对极端模糊、重叠场景的鲁棒性增强技术。"
+      "将OCR字符错误率、版面解析错误与下游评分/判定误差建立联合归因模型，量化识别错误对开放题评分的贡献。",
+      "在细则优先评分框架中显式接入OCR置信度与版面区域证据，设计可回退到人工复核的校准流程。",
+      "扩展OpenGradeBench到多语言、多学段及理科图形推理开放题，验证细则提出与实际作答操作的跨域迁移。",
+      "用更低标注成本构建评分细则自动生成与自我一致性检查，减少细则提出阶段的系统性偏差。",
+      "将PanGlyph的工具调用策略从旋转、裁剪、增强扩展到表格、多栏、公式与手写混合页面的序列规划。",
+      "在WOCR基础上增加阅读顺序与结构还原指标，形成字符识别、阅读顺序、结构解析三层可分离评测。",
+      "研究持续学习或自训练流程，把低资源文字系统的真实扫描件反馈回合成页面微调管线，缩小域偏移。",
+      "系统比较策略蒸馏、参数高效适配与权重平均等多能力融合方案，评估对模型规模和融合比例的敏感性。"
     ],
     "engineering_takeaways": [
-      "在垂直OCR场景中，利用合成数据提供字符级空间监督可有效降低对推理阶段定位与校正模块的依赖，简化部署流水线。",
-      "后处理实体纠错模块应结合置信度、编辑距离与字形相似度，并考虑知识库更新机制以应对新机构名称。",
-      "多方向融合策略虽提升鲁棒性，但需评估其对批量处理吞吐量的影响，可探索方向分类与识别联合优化。",
-      "实际部署中应持续收集人工反馈并迭代合成数据与模型，以缩小合成与真实数据的分布差异。"
+      "教育批改系统可复用OpenGradeBench的四类判定、证据关联方式与阶段归因方法，用于自动评分和人工复核排序。",
+      "评分器训练可采用开放题与确定性样本混合的数据配比，但应在上线前补做配比与数据质量消融。",
+      "低资源文字系统OCR可先以合成页面微调视觉编码器与语言模型，再用RL训练旋转/裁剪/增强工具调用。",
+      "多能力融合可先用权重平均快速验证，随后用策略蒸馏或参数高效适配替代以降低敏感性。",
+      "评测时应把OCR与版面信息纳入任务定义，并单独跟踪字符、阅读顺序与结构还原三类指标。"
     ],
     "watchlist": [
       {
-        "title": "SealSense: Spatially Supervised Seal Text Recognition with Constrained Entity Correction",
-        "watch_reason": "该系统已在阿里巴巴智能业务平台部署并显著降低错误率，其合成数据驱动空间监督与约束纠错的设计思路对印章及其他垂直OCR场景有直接借鉴意义，且延迟满足实时要求，值得关注其后续泛化与优化。"
+        "title": "OpenGradeBench: A Teacher-Rubric Benchmark for Multimodal Open-Ended Response Grading",
+        "watch_reason": "提供手写中文K-12开放题无参考评分基准与细则优先流程，可直接指导教育批改系统的评分器训练、错误归因与人工复核设计。"
+      },
+      {
+        "title": "PanGlyph: Expanding VLMs to the long tail of writing systems",
+        "watch_reason": "WOCR覆盖63语言、25文字系统，合成微调+工具RL+权重平均的流程可作为低资源文字OCR工程模板，且增益显示可迁移到真实文档与更小模型。"
       }
     ]
   },
   "papers": [
     {
-      "title": "SealSense: Spatially Supervised Seal Text Recognition with Constrained Entity Correction",
-      "summary": "Enterprise document workflows often require exact recognition of the organization names inscribed on seals. However, irregular character layouts, degraded impressions, and overlapping document content make reliable seal-title recognition challenging. We present SealSense, a geometry-aware system for accurate and efficient seal-title recognition across heterogeneous seal appearances. SealSense introduces a geometry-aware synthesis pipeline that generates diverse training images with character-level geometric annotations. These annotations provide explicit spatial supervision for a lightweight Patch Attention mechanism that emphasizes title-bearing regions without requiring text localization or geometric rectification at inference. To further resolve orientation and character ambiguities, SealSense combines predictions across multiple image orientations and exploits organization-name knowledge through entity correction constrained by recognition confidence, edit distance, and glyph similarity. Extensive experiments on real-world and synthetic benchmarks demonstrate that SealSense outperforms the strongest baselines by at least 5 percentage points in exact-match accuracy while reducing character error rates by over 50%, with an average recognition latency below 220 ms per seal image on both benchmarks. SealSense has been deployed on Alibaba's intelligent business platform, where the human-reported recognition error rate decreased from 15.25% to 4.45%, representing a relative reduction of 70.8%.",
-      "link": "https://arxiv.org/abs/2612.44173v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.44173v1",
+      "title": "OpenGradeBench: A Teacher-Rubric Benchmark for Multimodal Open-Ended Response Grading",
+      "summary": "Evaluating open-ended responses is central to LLM-as-a-Judge systems, process reward modeling, and educational grading. Valid answers can differ in both reasoning and content: a student may pose a different valid question about a chart, defend an unexpected position, or identify only one of two emotions in a poem. Comparing the response with a single solution cannot reliably distinguish these cases. We introduce OpenGradeBench, a reference-free benchmark for grading handwritten Chinese K-12 responses from images. Its nine-subject taxonomy organizes 45 answer operations into three task families, where experienced teachers use curriculum guides to link four verdicts (correct, incorrect, partially correct, and unanswered) to credited evidence, errors, and omissions. On 1,302 answered targets with OCR and layout permitted, the best-performing model achieves 72.2% accuracy. Across the two base models, rubric proposal and application account for 603 of 798 stage-attributed disagreements (75.6%). To address this gap, we propose a rubric-first grading framework in which the grader first proposes explicit item-specific scoring rubrics and then verifies the student's response point by point against each criterion to assign calibrated credit. Building on this framework, we construct a 250K mixed training dataset (158K open-response and 92K determinate examples) and train compact 35B and 125B graders. With the same open-response prompt before and after training, accuracy rises from 55.6% to 68.4% at 35B and from 59.5% to 68.6% at 125B. Code and data: https://anonymous.4open.science/r/OpenGradeBench.",
+      "link": "https://arxiv.org/abs/2612.46110v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.46110v1",
       "authors": [
-        "Fanwei Zhu",
-        "Chaosheng Zhu",
-        "Junhao Ji",
-        "Zulong Chen",
-        "Zhangfeng Huang",
-        "Zhibo Yang",
-        "Zhao Li",
-        "Hong Wen",
-        "Jianfeng Dong"
+        "Hehao Qin",
+        "Zhuo Sun",
+        "Rui Su",
+        "Yang Yang",
+        "Guanjun Jiang",
+        "Ni Ji"
       ],
-      "published": "2026-12-28T03:21:49Z",
-      "updated": "2026-12-28T03:21:49Z",
+      "published": "2026-12-29T07:26:05Z",
+      "updated": "2026-12-29T07:26:05Z",
       "categories": [
-        "cs.CV",
-        "cs.AI"
+        "cs.CL",
+        "cs.CV"
       ],
-      "arxiv_id": "2612.44173v1",
-      "score": 16,
+      "arxiv_id": "2612.46110v1",
+      "score": 15,
       "topic_tags": [
         "OCR",
-        "印章文本识别",
-        "空间监督",
-        "Patch Attention",
-        "实体纠错",
-        "数据合成",
-        "多方向融合",
-        "企业文档处理"
+        "手写中文识别",
+        "无参考评分",
+        "LLM-as-a-Judge",
+        "教育评测",
+        "评分细则",
+        "多模态基准",
+        "K-12"
       ],
-      "zh_summary": "该论文提出 SealSense 系统，用于企业文档中印章上机构名称的精确识别。系统包含几何感知合成流程，生成带字符级几何标注的多样训练图像，为轻量级 Patch Attention 机制提供显式空间监督，使模型在推理时无需文本定位或几何校正即可聚焦标题区域；同时融合多方向图像预测，并基于识别置信度、编辑距离和字形相似度进行受约束的实体纠错，以消解方向和字符歧义。在真实与合成基准上，精确匹配准确率比最强基线高至少 5 个百分点，字符错误率降低超过 50%，单张印章图像平均识别延迟低于 220 ms；已在阿里巴巴智能业务平台部署，人工反馈的识别错误率从 15.25% 降至 4.45%，相对降低 70.8%。",
-      "novelty": "将字符级几何标注驱动的合成数据与空间监督 Patch Attention 结合，实现印章标题区域的无定位、无校正聚焦识别；并设计多方向预测融合与置信度—编辑距离—字形相似度约束的实体纠错后处理。",
+      "zh_summary": "论文提出OpenGradeBench，一个面向手写中文K-12开放题作答图像的无参考答案评分基准。基准按九大学科分类，将45种作答操作归为三类任务族，并由资深教师依据课程指南把正确、错误、部分正确、未作答四种判定与得分证据、错误和遗漏关联。在1302个允许使用OCR与版面信息的目标上，最佳模型准确率为72.2%。在两个基座模型上，评分细则提出与细则应用两类问题占798个阶段归因分歧中的603个，即75.6%。为此作者提出先提细则再逐项核验的评分框架，构建25万条混合训练数据（15.8万开放题与9.2万确定性样本），训练35B与125B评分器；在相同开放题提示下，35B准确率从55.6%升至68.4%，125B从59.5%升至68.6%。",
+      "novelty": "将无参考开放题评分从单一答案比对推进到“教师细则—证据—判定”可追溯的评分范式，并把评分错误阶段归因到细则提出与细则应用两个环节，据此设计训练数据与模型。",
       "innovation_points": [
-        "提出几何感知的印章图像合成流程，自动生成带字符级几何标注的多样化训练数据",
-        "以字符级几何标注作为显式空间监督训练轻量级 Patch Attention，使推理阶段无需文本定位和几何校正",
-        "设计多方向图像预测融合策略，缓解印章旋转与方向歧义",
-        "引入基于识别置信度、编辑距离与字形相似度约束的组织名实体纠错机制，利用机构名称先验消解字符歧义"
+        "提出无参考答案的手写中文K-12开放题评分基准OpenGradeBench，包含九学科分类、45种作答操作与四类判定，并以课程指南约束评分证据、错误与遗漏的对应关系。",
+        "提出阶段归因分析，量化细则提出与细则应用是主要评分分歧来源，占798个分歧中的603个。",
+        "设计细则优先评分框架：评分器先生成题目特定评分细则，再逐项核验学生作答并给出校准后的得分。",
+        "构建25万条混合训练数据（15.8万开放题与9.2万确定性样本），并训练35B与125B紧凑评分器，在相同提示下验证训练带来的提升。",
+        "评估中允许使用OCR与版面信息，将手写答案的图像理解与评分推理纳入同一任务定义。"
       ],
-      "limitations": "['实体纠错依赖组织名称知识库，对未收录或新设机构名称的泛化能力可能受限', '多方向图像融合会增加推理开销，虽延迟已控制在 220 ms 以内，但对超大规模批量处理仍有优化空间', '实验主要面向组织名称类印章标题，对其他类型印章文本的适用性尚未充分验证', '合成数据与真实退化印章之间仍可能存在域差距，极端模糊或重叠场景下的鲁棒性需进一步评估']",
+      "limitations": "['最佳模型在1302个目标上准确率72.2%，开放题评分仍有较大提升空间。', '基准限定于手写中文K-12场景与四类判定体系，向其他语言、学段和更细粒度评分标准的迁移性未验证。', '训练数据规模为25万条且以混合方式构建，开放题与确定性样本的配比及数据质量对结果的影响缺少充分消融。', '阶段归因基于分歧样本的统计，对细则提出与应用之外的误差来源（如OCR识别错误、版面解析错误）刻画有限。']",
       "improvement_directions": [
-        "研究不依赖预置机构名录的通用实体纠错方法，例如结合字符级置信度与语言模型的自适应纠错",
-        "进一步压缩 Patch Attention 与多方向融合的计算量，探索单次前向即可处理方向不确定性的架构设计",
-        "扩展至多类别印章文本（如日期、编号、职务章）并构建更系统的真实退化基准",
-        "引入更强的真实数据增强与域适应策略，缩小合成标注数据与真实印章图像之间的分布差异",
-        "将字符级空间监督思路推广至弯曲文本、透视畸变文档等更广泛的 OCR 场景"
+        "将细则生成的显式证据与OCR/版面识别结果联合建模，定位并纠正由文本识别错误导致的错误评分。",
+        "在基准中引入更细粒度的部分给分标准与多判分者一致性指标，评估细则提出质量与评分校准度。",
+        "扩展到多语言、多学段与理科图形推理场景，验证细则优先框架的跨域迁移能力。",
+        "研究开放题与确定性样本的动态配比与课程式训练策略，降低对大规模标注的依赖。",
+        "探索评分细则的自动验证与自我一致性检查机制，减少细则提出阶段的系统性偏差。"
       ],
-      "engineering_value": "系统已在阿里智能业务平台落地，人工报告错误率由 15.25% 降至 4.45%（相对降低 70.8%），精确匹配准确率提升至少 5 个百分点、字符错误率降低超过 50%，且平均延迟低于 220 ms，具备直接服务企业文档自动化流程的工程可行性。",
-      "why_relevant": "该工作针对印章标题这一特殊 OCR 场景，提出可复用的几何监督、多方向融合与受约束实体纠错方案，对 OCR 研究中的退化文本识别、空间监督标注与后处理纠错均有参考价值，且有明确生产部署效果。"
+      "engineering_value": "面向教育场景的AI批改系统可直接复用其评价体系、阶段归因方法与细则优先评分流程，用于小学到高中开放题自动评分、人工复核优先级排序以及评分器训练数据构建。",
+      "why_relevant": "该工作直接涉及OCR与版面信息条件下的手写文本理解，并将识别结果接入评分推理链条，对OCR下游的文档理解与自动批改有参考价值。"
+    },
+    {
+      "title": "PanGlyph: Expanding VLMs to the long tail of writing systems",
+      "summary": "Much of the world's writing lives in printed documents, which offer a breadth and quality of data that web pages sometimes lack. Yet most vision-language models (VLMs) read fewer than ten scripts well, and OCR evaluation rarely goes beyond Latin and Chinese. We introduce WOCR, a language-parallel OCR benchmark in 63 languages and 25 scripts, and a recipe that extends a VLM to 25 scripts while improving how it reads hard pages with dense text, deformations or other artefacts. We fine-tune the vision encoder and language model on synthetic pages of the new scripts, separately train the model with reinforcement learning to use a tool that rotates, crops and enhances the image, and average the two models' weights to keep both skills. Applied to Gemma 4, the recipe raises character accuracy on the non-Latin subset of WOCR from 86.8% to 95.9%, on par with Gemini-3.8-Flash, and improves tool-assisted reading of real document pages by 8 points. The gains carry over to real documents in low-resource scripts, to a smaller model and to another model family.",
+      "link": "https://arxiv.org/abs/2612.45915v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.45915v1",
+      "authors": [
+        "Raphael Merx",
+        "Richa Tiwari",
+        "Trevor Cohn",
+        "Raj Dabre"
+      ],
+      "published": "2026-12-29T04:28:48Z",
+      "updated": "2026-12-29T04:28:48Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "arxiv_id": "2612.45915v1",
+      "score": 13,
+      "topic_tags": [
+        "OCR",
+        "多文字系统",
+        "视觉语言模型",
+        "低资源语言",
+        "工具调用",
+        "强化学习",
+        "多语言基准",
+        "文档理解"
+      ],
+      "zh_summary": "论文提出WOCR，一个覆盖63种语言、25种文字系统的语言平行OCR基准，并给出将视觉语言模型扩展到25种文字系统的训练方案。方案在新文字系统的合成页面上微调视觉编码器与语言模型，单独用强化学习训练模型调用旋转、裁剪、增强图像的工具，再对两个模型权重取平均以保留两项能力。应用于Gemma 4后，非拉丁子集字符准确率从86.8%提升至95.9%，与Gemini-3.8-Flash相当，真实文档页面的工具辅助阅读提升8个百分点。增益可迁移到低资源文字系统的真实文档、更小模型及另一模型家族。",
+      "novelty": "以语言平行的多文字OCR基准补足现有评测集中于拉丁与中文的空白，并通过合成页面微调、工具使用强化学习与权重平均的组合方案，将VLM的OCR能力扩展到长尾文字系统。",
+      "innovation_points": [
+        "提出WOCR基准，覆盖63种语言与25种文字系统，强调语言平行评测，使不同文字系统的OCR能力可直接比较。",
+        "构建面向新文字系统的合成页面微调流程，同时更新视觉编码器与语言模型。",
+        "设计强化学习训练模型调用旋转、裁剪与图像增强工具，以处理密集文本、形变等困难页面。",
+        "通过两个模型的权重平均融合直接阅读与工具辅助阅读能力，避免单一技能退化。",
+        "在Gemma 4上验证非拉丁子集字符准确率从86.8%到95.9%，并在真实文档页面上获得8个百分点的工具辅助阅读提升。"
+      ],
+      "limitations": "['合成页面与新文字系统微调可能带来与真实扫描件分布之间的域偏移，低资源文字系统的真实文档覆盖仍有限。', '工具使用强化学习的奖励设计与调用稳定性依赖具体任务设定，复杂版面下的工具序列规划能力未充分展开。', '权重平均方式虽然保留两项能力，但对融合比例与模型规模的敏感性缺少系统分析。', '基准以字符准确率为主，对手写、遮挡、多栏版面与表格结构的识别评测尚不充分。']",
+      "improvement_directions": [
+        "将工具调用策略与版面解析联合优化，扩展到表格、多栏、公式与手写混合页面。",
+        "引入真实低资源文档的持续学习或自训练流程，缩小合成数据与真实扫描件的差距。",
+        "设计更细粒度的OCR评测指标，区分字符识别、阅读顺序与结构还原三类能力。",
+        "研究更稳定的多能力融合方法，如策略蒸馏或参数高效适配，替代简单的权重平均。",
+        "扩展基准到更多文字系统与纵向书写、连写等特殊书写形式，完善长尾覆盖。"
+      ],
+      "engineering_value": "其合成页面微调、工具调用强化学习与权重平均的组合流程，可作为将多模态模型扩展到低资源文字OCR的工程模板，适用于文档数字化、跨语言文档理解与历史档案处理。",
+      "why_relevant": "论文主体是面向长尾文字系统的OCR能力扩展与基准建设，直接关联OCR识别、文档图像处理与多语言评测，是OCR研究的重要参考。"
     }
   ]
 }
