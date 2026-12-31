@@ -1,184 +1,180 @@
-# OCR / 文档解析研究日报（2026-12-30）
+# OCR / 文档解析研究日报（2026-12-31）
 
 ## 报告说明
 
 - 检索源：arXiv API
 - 检索查询：`(all:"document parsing" OR all:"document understanding" OR all:"optical character recognition" OR all:OCR OR all:"layout analysis" OR all:"document layout analysis" OR all:"text recognition" OR all:"table recognition" OR all:"form understanding" OR all:"document intelligence" OR all:"page understanding" OR all:"scene text recognition" OR all:"handwritten text recognition" OR all:"information extraction") AND (cat:cs.CV OR cat:cs.AI OR cat:cs.CL OR cat:eess.IV)`
-- 生成时间（UTC）：`2026-12-30 07:52:53`
+- 生成时间（UTC）：`2026-12-31 07:55:54`
 - 大模型综合分析：`开启`
 
 ## 一、今日执行摘要
 
-> 今日两篇工作分别面向教育场景开放题评分与长尾文字系统OCR，共同指向VLM在OCR/文档理解中的“评测+训练流程”闭环。OpenGradeBench把无参考评分拆解为细则提出与逐项核验，最佳模型准确率72.2%，阶段归因显示75.6%分歧集中在细则环节；PanGlyph/WOCR以63语言、25文字系统基准和合成微调、工具调用RL与权重平均，将非拉丁字符准确率由86.8%提升至95.9%。两者都提示工程重点正从单点识别转向可归因的评分/识别流程与低资源迁移能力。
+> 今日两篇论文分别从可解释性与可靠性两个维度推进OCR/文档解析：一篇以纯经典图像处理回归透明可追溯的OCR路径，在部分任务上超越Tesseract但整体精度仍有差距；另一篇以0.8B小模型结合证据grounding智能体与推测解码，在金融文档全页转录上取得86.57分并实现3.54倍推理加速，同时构建了递归自改进流水线。整体看，研究重心正从单纯追求精度转向可审计、可追溯、可进化的文档理解系统。
 
 ## 二、今日趋势判断
 
-OCR与文档解析研究正从识别精度扩展到复杂任务流程：教育开放题评分引入教师细则与证据核验，长尾文字系统则用合成数据、工具调用和强化学习补齐覆盖。评测上更强调语言平行、任务族拆解与阶段归因；训练上倾向把小规模高质量合成数据、工具使用策略与多能力融合结合，并关注OCR/版面错误对下游推理的影响。
+OCR与文档解析研究呈现两条并行趋势：一是可解释性回归，探索非神经或混合架构以支持错误追溯与审计；二是面向高可靠场景的解析-理解一体化，将小参数解析模型与智能体框架、引用验证、自改进流水线结合，并通过推测解码压缩推理成本。金融等高风险文档成为可靠性验证的主要试验场。
 
 ## 三、今日论文概览
 
-1. **OpenGradeBench: A Teacher-Rubric Benchmark for Multimodal Open-Ended Response Grading** | 标签：OCR、手写中文识别、无参考评分、LLM-as-a-Judge、教育评测、评分细则、多模态基准、K-12
-2. **PanGlyph: Expanding VLMs to the long tail of writing systems** | 标签：OCR、多文字系统、视觉语言模型、低资源语言、工具调用、强化学习、多语言基准、文档理解
+1. **OCR Without Neural Nets** | 标签：OCR、可解释性、经典图像处理、字符分割、字体训练
+2. **FinixDoc 2.0: Reliable Parsing and Evidence-Grounded Understanding of Financial Documents** | 标签：文档解析、金融文档、证据 grounding、智能体框架、推测解码、自改进流水线
 
 ## 四、今天 OCR / 文档解析论文里的主要创新点
 
-- 都把OCR与版面信息作为下游理解/评分任务的输入，强调识别错误会传导到最终判定。
-- 都采用细粒度任务拆解：评分侧拆为细则提出与细则应用，OCR侧拆为直接阅读与工具辅助阅读。
-- 都通过训练流程创新提升能力：评分器用混合数据训练，VLM用合成页面微调与工具调用强化学习。
-- 都提供可复用的基准或归因框架，用于定位系统瓶颈而非只报告端到端分数。
+- 均在各自场景下强调输出可审计与可追溯，而非仅报告端到端精度
+- 都采用小规模或轻量组件（经典图像处理算子、0.8B解析模型）以换取可控性与部署效率
+- 均提供开源实现或公开基准，支持复现与后续评估
+- 都关注错误来源的显式定位与归因，便于工程调试与质量闭环
 
 ## 五、后续 OCR 领域值得推进的改进方向
 
-- 将OCR字符错误率、版面解析错误与下游评分/判定误差建立联合归因模型，量化识别错误对开放题评分的贡献。
-- 在细则优先评分框架中显式接入OCR置信度与版面区域证据，设计可回退到人工复核的校准流程。
-- 扩展OpenGradeBench到多语言、多学段及理科图形推理开放题，验证细则提出与实际作答操作的跨域迁移。
-- 用更低标注成本构建评分细则自动生成与自我一致性检查，减少细则提出阶段的系统性偏差。
-- 将PanGlyph的工具调用策略从旋转、裁剪、增强扩展到表格、多栏、公式与手写混合页面的序列规划。
-- 在WOCR基础上增加阅读顺序与结构还原指标，形成字符识别、阅读顺序、结构解析三层可分离评测。
-- 研究持续学习或自训练流程，把低资源文字系统的真实扫描件反馈回合成页面微调管线，缩小域偏移。
-- 系统比较策略蒸馏、参数高效适配与权重平均等多能力融合方案，评估对模型规模和融合比例的敏感性。
+- 探索经典图像处理与轻量神经模块的混合OCR架构，在保持可解释性的同时缩小与Tesseract的精度差距
+- 将FinixDoc 2.0的引用验证扩展到表格、公式等复杂结构的细粒度grounding，并研究解析与智能体的端到端联合优化以减少错误传播
+- 系统评估递归自改进流水线的长期稳定性与token成本，建立在线-离线协同进化的收敛性指标
+- 在自然场景文本、低质量图像、手写体与非标准字体上评估两类方法的泛化边界，补齐当前未覆盖的退化场景
+- 设计统一的错误归因与可视化工具链，支持从字符分割错误到引用验证失败的跨层调试
+- 扩展金融文档基准至多语言、多版式，并引入审计级评测指标（如引用可验证率、答案可回溯率）
 
 ## 六、工程落地启发
 
-- 教育批改系统可复用OpenGradeBench的四类判定、证据关联方式与阶段归因方法，用于自动评分和人工复核排序。
-- 评分器训练可采用开放题与确定性样本混合的数据配比，但应在上线前补做配比与数据质量消融。
-- 低资源文字系统OCR可先以合成页面微调视觉编码器与语言模型，再用RL训练旋转/裁剪/增强工具调用。
-- 多能力融合可先用权重平均快速验证，随后用策略蒸馏或参数高效适配替代以降低敏感性。
-- 评测时应把OCR与版面信息纳入任务定义，并单独跟踪字符、阅读顺序与结构还原三类指标。
+- 需要审计能力的法律、金融文档场景可优先评估纯经典或混合OCR方案，以可解释性换取可控风险
+- 0.8B级解析模型加推测解码的部署组合在成本敏感场景具备可行性，3.54倍加速可作为推理优化的参考基线
+- 引用提交时验证与源文档位置链接应作为文档理解系统的默认工程约束，而非可选后处理
+- 递归自改进流水线在引入前需明确token预算与长期稳定性监控，避免以成本换精度的失控
+- 开源实现与浏览器演示降低了可解释OCR的复现门槛，适合作为内部调试与错误归因的试验平台
 
 ## 七、优先关注论文
 
-- **OpenGradeBench: A Teacher-Rubric Benchmark for Multimodal Open-Ended Response Grading**：提供手写中文K-12开放题无参考评分基准与细则优先流程，可直接指导教育批改系统的评分器训练、错误归因与人工复核设计。
-- **PanGlyph: Expanding VLMs to the long tail of writing systems**：WOCR覆盖63语言、25文字系统，合成微调+工具RL+权重平均的流程可作为低资源文字OCR工程模板，且增益显示可迁移到真实文档与更小模型。
+- **OCR Without Neural Nets**：唯一公开的纯经典图像处理可解释OCR实现，16/35任务优于Tesseract，可作为审计型OCR的对照基线，但需跟踪其对复杂场景与非标准字体的后续扩展。
+- **FinixDoc 2.0: Reliable Parsing and Evidence-Grounded Understanding of Financial Documents**：0.8B模型在FinixDocBench取得86.57分并实现3.54倍加速，且发布复杂金融文档基准与智能体引用验证机制，其错误传播与自改进流水线长期稳定性值得持续跟踪。
 
 ## 八、论文逐篇解析
 
-### 1. OpenGradeBench: A Teacher-Rubric Benchmark for Multimodal Open-Ended Response Grading
+### 1. OCR Without Neural Nets
 
-- arXiv: [2612.46110v1](https://arxiv.org/abs/2612.46110v1)
-- PDF: [下载链接](https://arxiv.org/pdf/2612.46110v1)
-- 作者: Hehao Qin, Zhuo Sun, Rui Su, Yang Yang, Guanjun Jiang, Ni Ji
-- 发布时间: 2026-12-29T07:26:05Z
-- 分类: cs.CL, cs.CV
-- 相关性评分: 15
-- 主题标签: OCR、手写中文识别、无参考评分、LLM-as-a-Judge、教育评测、评分细则、多模态基准、K-12
+- arXiv: [2612.47867v1](https://arxiv.org/abs/2612.47867v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.47867v1)
+- 作者: Xingsong Ye, Yanglin Huang, Pinxuan Chen, Yuanjie Chen, Zhixian Li, Jinzheng Li, Zhiheng Li, Chenyu Mu, Linnan Zhao, Haojie Zhang, Chenmin Yu, Weiyao Zhang, Yunyan Xiao, Conghan Yue, Shijie Li
+- 发布时间: 2026-12-30T06:40:15Z
+- 分类: cs.CV, cs.AI
+- 相关性评分: 16
+- 主题标签: OCR、可解释性、经典图像处理、字符分割、字体训练
 
 **中文摘要**
 
-> 论文提出OpenGradeBench，一个面向手写中文K-12开放题作答图像的无参考答案评分基准。基准按九大学科分类，将45种作答操作归为三类任务族，并由资深教师依据课程指南把正确、错误、部分正确、未作答四种判定与得分证据、错误和遗漏关联。在1302个允许使用OCR与版面信息的目标上，最佳模型准确率为72.2%。在两个基座模型上，评分细则提出与细则应用两类问题占798个阶段归因分歧中的603个，即75.6%。为此作者提出先提细则再逐项核验的评分框架，构建25万条混合训练数据（15.8万开放题与9.2万确定性样本），训练35B与125B评分器；在相同开放题提示下，35B准确率从55.6%升至68.4%，125B从59.5%升至68.6%。
+> 本文提出一种不依赖神经网络的OCR方法，回归经典图像处理，利用字符形状与间距的视觉直觉进行字符分割与识别。仅以字体数据作为训练数据，在三个公开基准的35项任务中，有16项优于Tesseract，但整体仍落后于Tesseract。该方法的优势在于模型完全可解释，能够追溯转录结果至图像并分析错误原因。作者发布了完整实现和浏览器演示。
 
 **核心创新概述**
 
-> 将无参考开放题评分从单一答案比对推进到“教师细则—证据—判定”可追溯的评分范式，并把评分错误阶段归因到细则提出与细则应用两个环节，据此设计训练数据与模型。
+> 探索了无神经网络的可解释OCR路径，强调通过经典图像处理实现透明化识别，而非追求绝对精度领先。
 
 **创新点拆解**
 
-- 提出无参考答案的手写中文K-12开放题评分基准OpenGradeBench，包含九学科分类、45种作答操作与四类判定，并以课程指南约束评分证据、错误与遗漏的对应关系。
-- 提出阶段归因分析，量化细则提出与细则应用是主要评分分歧来源，占798个分歧中的603个。
-- 设计细则优先评分框架：评分器先生成题目特定评分细则，再逐项核验学生作答并给出校准后的得分。
-- 构建25万条混合训练数据（15.8万开放题与9.2万确定性样本），并训练35B与125B紧凑评分器，在相同提示下验证训练带来的提升。
-- 评估中允许使用OCR与版面信息，将手写答案的图像理解与评分推理纳入同一任务定义。
+- 采用纯经典图像处理方法构建OCR流程，避免黑箱神经网络
+- 仅使用字体数据作为训练数据，降低对标注数据的依赖
+- 提供错误可追溯与竞争性解释测试的显式模型机制
+- 开源实现与浏览器演示，促进可解释性研究
 
 **当前局限**
 
-> ['最佳模型在1302个目标上准确率72.2%，开放题评分仍有较大提升空间。', '基准限定于手写中文K-12场景与四类判定体系，向其他语言、学段和更细粒度评分标准的迁移性未验证。', '训练数据规模为25万条且以混合方式构建，开放题与确定性样本的配比及数据质量对结果的影响缺少充分消融。', '阶段归因基于分歧样本的统计，对细则提出与应用之外的误差来源（如OCR识别错误、版面解析错误）刻画有限。']
+> ['整体性能仍不及Tesseract，仅在部分任务上占优', '未说明对复杂场景（如自然场景文本、低质量图像）的适应性', '依赖字体数据可能限制对非标准字体的泛化能力']
 
 **后续可改进方向**
 
-- 将细则生成的显式证据与OCR/版面识别结果联合建模，定位并纠正由文本识别错误导致的错误评分。
-- 在基准中引入更细粒度的部分给分标准与多判分者一致性指标，评估细则提出质量与评分校准度。
-- 扩展到多语言、多学段与理科图形推理场景，验证细则优先框架的跨域迁移能力。
-- 研究开放题与确定性样本的动态配比与课程式训练策略，降低对大规模标注的依赖。
-- 探索评分细则的自动验证与自我一致性检查机制，减少细则提出阶段的系统性偏差。
+- 探索经典方法与轻量神经模块的混合架构，在保持可解释性的同时提升精度
+- 扩展训练数据至多字体、多语言及退化图像，增强泛化性
+- 设计更系统的错误归因与可视化工具，支持细粒度调试
+- 在文档版面分析、手写体等更广泛OCR任务上评估该方法
 
 **工程启发**
 
-> 面向教育场景的AI批改系统可直接复用其评价体系、阶段归因方法与细则优先评分流程，用于小学到高中开放题自动评分、人工复核优先级排序以及评分器训练数据构建。
+> 为需要高可解释性与审计能力的OCR应用（如法律、金融文档处理）提供了一种透明化替代方案，并开源了可复现的实验平台。
 
 **为什么值得关注**
 
-> 该工作直接涉及OCR与版面信息条件下的手写文本理解，并将识别结果接入评分推理链条，对OCR下游的文档理解与自动批改有参考价值。
+> 该工作直接挑战OCR领域对神经网络的依赖，强调可解释性与显式建模，对OCR研究中的模型透明化与错误分析具有参考价值。
 
 **原始摘要**
 
-Evaluating open-ended responses is central to LLM-as-a-Judge systems, process reward modeling, and
-educational grading. Valid answers can differ in both reasoning and content: a student may pose a
-different valid question about a chart, defend an unexpected position, or identify only one of two
-emotions in a poem. Comparing the response with a single solution cannot reliably distinguish these
-cases. We introduce OpenGradeBench, a reference-free benchmark for grading handwritten Chinese K-12
-responses from images. Its nine-subject taxonomy organizes 45 answer operations into three task
-families, where experienced teachers use curriculum guides to link four verdicts (correct,
-incorrect, partially correct, and unanswered) to credited evidence, errors, and omissions. On 1,302
-answered targets with OCR and layout permitted, the best-performing model achieves 72.2% accuracy.
-Across the two base models, rubric proposal and application account for 603 of 798 stage-attributed
-disagreements (75.6%). To address this gap, we propose a rubric-first grading framework in which the
-grader first proposes explicit item-specific scoring rubrics and then verifies the student's
-response point by point against each criterion to assign calibrated credit. Building on this
-framework, we construct a 250K mixed training dataset (158K open-response and 92K determinate
-examples) and train compact 35B and 125B graders. With the same open-response prompt before and
-after training, accuracy rises from 55.6% to 68.4% at 35B and from 59.5% to 68.6% at 125B. Code and
-data: https://anonymous.4open.science/r/OpenGradeBench.
+Deep learning has transformed optical character recognition (OCR), yet much of the process by which
+a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious
+experiment in making the entire act of reading open to inspection. We return to classical image
+processing to explore how far we can take a simple visual intuition. The shapes of characters and
+the spaces between them provide clues to both what we are reading and where one character ends and
+the next begins. With fonts as its only training data, our reader outperforms Tesseract on 16 of 35
+tasks across three public benchmarks, while Tesseract leads overall. The value of an explicit model
+extends beyond its accuracy. We can trace a transcription back to the image and test competing
+explanations for an error. We release the full implementation and a browser demo so that anyone can
+study how the system works and build on it.
 
 ---
 
-### 2. PanGlyph: Expanding VLMs to the long tail of writing systems
+### 2. FinixDoc 2.0: Reliable Parsing and Evidence-Grounded Understanding of Financial Documents
 
-- arXiv: [2612.45915v1](https://arxiv.org/abs/2612.45915v1)
-- PDF: [下载链接](https://arxiv.org/pdf/2612.45915v1)
-- 作者: Raphael Merx, Richa Tiwari, Trevor Cohn, Raj Dabre
-- 发布时间: 2026-12-29T04:28:48Z
-- 分类: cs.CL
-- 相关性评分: 13
-- 主题标签: OCR、多文字系统、视觉语言模型、低资源语言、工具调用、强化学习、多语言基准、文档理解
+- arXiv: [2612.47992v1](https://arxiv.org/abs/2612.47992v1)
+- PDF: [下载链接](https://arxiv.org/pdf/2612.47992v1)
+- 作者: Guoliang Xu, Pengyue Lu, Zhuoran Zhao, Yunfei Du, Hang Wang, Yadong Li, Wenkang Huang, Xingzhong Xu, Xiao Xu
+- 发布时间: 2026-12-30T08:27:03Z
+- 分类: cs.AI
+- 相关性评分: 15
+- 主题标签: 文档解析、金融文档、证据 grounding、智能体框架、推测解码、自改进流水线
 
 **中文摘要**
 
-> 论文提出WOCR，一个覆盖63种语言、25种文字系统的语言平行OCR基准，并给出将视觉语言模型扩展到25种文字系统的训练方案。方案在新文字系统的合成页面上微调视觉编码器与语言模型，单独用强化学习训练模型调用旋转、裁剪、增强图像的工具，再对两个模型权重取平均以保留两项能力。应用于Gemma 4后，非拉丁子集字符准确率从86.8%提升至95.9%，与Gemini-3.8-Flash相当，真实文档页面的工具辅助阅读提升8个百分点。增益可迁移到低资源文字系统的真实文档、更小模型及另一模型家族。
+> 本文提出FinixDoc 2.0，面向金融文档的可靠解析与证据 grounding 理解。系统结合文档解析模型FinixDoc-VL与智能体框架Agentic FinixDoc。FinixDoc-VL通过增强后训练并针对全页转录中的重复生成问题进行优化，在FinixDocBench上以0.8B参数取得86.57分（满分100），排名第一。推理时采用推测解码策略，较自回归解码加速3.54倍。通过离线案例评估与在线解析器构成递归自改进流水线，以token换取精度，实现在线与离线协同进化。Agentic FinixDoc将引用的段落和计算数值链接至源文档位置，并在提交答案时验证引用，确保结论与计算步骤可审计、可追溯。作者发布了复杂金融文档基准。
 
 **核心创新概述**
 
-> 以语言平行的多文字OCR基准补足现有评测集中于拉丁与中文的空白，并通过合成页面微调、工具使用强化学习与权重平均的组合方案，将VLM的OCR能力扩展到长尾文字系统。
+> 针对金融文档的高可靠性需求，将解析模型与证据 grounding 的智能体框架结合，并引入递归自改进训练流水线与推测解码加速。
 
 **创新点拆解**
 
-- 提出WOCR基准，覆盖63种语言与25种文字系统，强调语言平行评测，使不同文字系统的OCR能力可直接比较。
-- 构建面向新文字系统的合成页面微调流程，同时更新视觉编码器与语言模型。
-- 设计强化学习训练模型调用旋转、裁剪与图像增强工具，以处理密集文本、形变等困难页面。
-- 通过两个模型的权重平均融合直接阅读与工具辅助阅读能力，避免单一技能退化。
-- 在Gemma 4上验证非拉丁子集字符准确率从86.8%到95.9%，并在真实文档页面上获得8个百分点的工具辅助阅读提升。
+- 提出FinixDoc-VL解析模型，通过后训练与重复生成抑制提升全页转录质量
+- 设计Agentic FinixDoc智能体框架，实现引用与数值的源文档位置链接及提交时验证
+- 构建离线评估与在线解析器递归自改进流水线，实现在线与离线协同进化
+- 应用推测解码策略，实现3.54倍推理加速
+- 发布复杂金融文档基准FinixDocBench
 
 **当前局限**
 
-> ['合成页面与新文字系统微调可能带来与真实扫描件分布之间的域偏移，低资源文字系统的真实文档覆盖仍有限。', '工具使用强化学习的奖励设计与调用稳定性依赖具体任务设定，复杂版面下的工具序列规划能力未充分展开。', '权重平均方式虽然保留两项能力，但对融合比例与模型规模的敏感性缺少系统分析。', '基准以字符准确率为主，对手写、遮挡、多栏版面与表格结构的识别评测尚不充分。']
+> ['模型规模较小（0.8B），在更复杂文档类型上的泛化能力有待验证', '智能体框架的引用验证依赖解析输出质量，错误传播风险仍存在', '递归自改进流水线的长期稳定性与token成本未充分讨论']
 
 **后续可改进方向**
 
-- 将工具调用策略与版面解析联合优化，扩展到表格、多栏、公式与手写混合页面。
-- 引入真实低资源文档的持续学习或自训练流程，缩小合成数据与真实扫描件的差距。
-- 设计更细粒度的OCR评测指标，区分字符识别、阅读顺序与结构还原三类能力。
-- 研究更稳定的多能力融合方法，如策略蒸馏或参数高效适配，替代简单的权重平均。
-- 扩展基准到更多文字系统与纵向书写、连写等特殊书写形式，完善长尾覆盖。
+- 扩展基准至多语言、多版式金融文档，评估跨领域鲁棒性
+- 研究解析与智能体框架的端到端联合优化，减少错误传播
+- 探索更高效的推测解码与自改进策略，降低token消耗
+- 增强引用验证机制，支持表格、公式等复杂结构的细粒度 grounding
 
 **工程启发**
 
-> 其合成页面微调、工具调用强化学习与权重平均的组合流程，可作为将多模态模型扩展到低资源文字OCR的工程模板，适用于文档数字化、跨语言文档理解与历史档案处理。
+> 为金融文档处理提供了高精度、可审计的解析与理解方案，推测解码加速与自改进流水线具备实际部署价值。
 
 **为什么值得关注**
 
-> 论文主体是面向长尾文字系统的OCR能力扩展与基准建设，直接关联OCR识别、文档图像处理与多语言评测，是OCR研究的重要参考。
+> 该工作聚焦OCR/文档解析在金融领域的可靠性与证据可追溯性，涉及后训练、推理加速与智能体框架，对OCR文档理解研究有直接参考意义。
 
 **原始摘要**
 
-Much of the world's writing lives in printed documents, which offer a breadth and quality of data
-that web pages sometimes lack. Yet most vision-language models (VLMs) read fewer than ten scripts
-well, and OCR evaluation rarely goes beyond Latin and Chinese. We introduce WOCR, a language-
-parallel OCR benchmark in 63 languages and 25 scripts, and a recipe that extends a VLM to 25 scripts
-while improving how it reads hard pages with dense text, deformations or other artefacts. We fine-
-tune the vision encoder and language model on synthetic pages of the new scripts, separately train
-the model with reinforcement learning to use a tool that rotates, crops and enhances the image, and
-average the two models' weights to keep both skills. Applied to Gemma 4, the recipe raises character
-accuracy on the non-Latin subset of WOCR from 86.8% to 95.9%, on par with Gemini-3.8-Flash, and
-improves tool-assisted reading of real document pages by 8 points. The gains carry over to real
-documents in low-resource scripts, to a smaller model and to another model family.
+Misreading content or mismatching evidence in financial documents---where numbers and clauses carry
+strict business meanings---can distort analytical conclusions. Effective processing must therefore
+faithfully preserve the original content and structure while grounding downstream judgments and
+calculations in traceable source evidence. We propose FinixDoc 2.0, which combines the document
+parsing model FinixDoc-VL with Agentic FinixDoc, an agent execution framework for complex financial
+document understanding, balancing reliable parsing with evidence-grounded comprehension. In version
+2.0, FinixDoc-VL strengthens post-training and targets repetitive generation in full-page
+transcription. On FinixDocBench, the 0.8B-parameter FinixDoc-VL achieves an overall score of 86.57
+(out of 100), ranking first among the compared models. For inference performance, we apply a
+speculative decoding strategy for acceleration, achieving a 3.54$\times$ speedup over autoregressive
+decoding. To enhance hard-case training and speed up model iteration, offline case evaluation and
+online parser are organized into a recursive self-improvement pipeline that trades tokens for
+accuracy, enabling co-evolution between online and offline stages. In addition, built upon FinixDoc-
+VL's transcription outputs, Agentic FinixDoc links every cited passage and numerical value used in
+calculations to its location in the source document, and verifies citations upon answer submission
+so that both conclusions and computation steps are auditable and traceable. We release a complex
+financial document benchmark covering ultra-long insurance policy terms and massive cash-value
+tables. Compared with other general-purpose agent architectures, Agentic FinixDoc balances answer
+accuracy and evidence completeness on this benchmark.
 
 ---
